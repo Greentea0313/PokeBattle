@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "r2-data",
+  "iteration": 1,
+  "agent": "Claude Opus (PM self-review, same session as Maker)",
+  "role": "dynamic-test",
+  "base_sha": "763c27c44b0d45de3e387e2161b20ae118d17c6e",
+  "target_sha": "12dd46401a19c010aded80c58bb05a8c9347484b",
+  "status": "passed",
+  "created_at": "2026-12-13T11:25:22Z",
+  "finished_at": "2026-12-13T11:26:21Z",
+  "sandbox": "unavailable",
+  "redactions_applied": false,
+  "tests": [
+    { "name": "TypeScript", "command": "npm run typecheck", "status": "passed", "exit_code": 0, "log_path": null },
+    { "name": "ESLint", "command": "npm run lint", "status": "passed", "exit_code": 0, "log_path": null },
+    { "name": "Vitest (7 files, 27 tests incl. data integrity)", "command": "npm test", "status": "passed", "exit_code": 0, "log_path": null },
+    { "name": "Static export build", "command": "npm run build", "status": "passed", "exit_code": 0, "log_path": null },
+    { "name": "Data CLI from cache, mapping report clean", "command": "node scripts/data/cli.mts --skip-sprites", "status": "passed", "exit_code": 0, "log_path": null }
+  ]
+}
