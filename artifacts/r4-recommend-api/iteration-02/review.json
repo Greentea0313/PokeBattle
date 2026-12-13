@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "run_id": "r4-recommend-api",
+  "iteration": 2,
+  "agent": "Claude Opus (PM self-review, same session as Maker; planned reviewer Gemini 4 Argon pending)",
+  "role": "static-review",
+  "base_sha": "824de77d725ea246adaafe98a884fd27a75d3a9d",
+  "target_sha": "d229acd291d94b6e8bcf69f2c274afa275443146",
+  "status": "findings",
+  "created_at": "2026-12-13T12:12:00Z",
+  "findings": [
+    {
+      "id": "R4-P2-1",
+      "severity": "P2",
+      "file": "functions/lib/gemini.ts",
+      "line": 5,
+      "evidence": "Every Gemini path is tested with a mocked fetch only. No real generateContent call has been made, because no API key is available in this session, and the default model alias 'gemini-flash-latest' and its responseSchema support were not confirmed against the live API.",
+      "impact": "If the alias, the schema fields (minItems, propertyOrdering, enum) or the 8 s budget do not fit the live model, every request silently becomes a fallback response; the service still works but never shows AI explanations.",
+      "recommendation": "After the user registers GEMINI_API_KEY, run npm run preview, send one request and check the log line shows outcome 'ai'. If not, set GEMINI_MODEL in wrangler.toml to a current Flash model."
+    },
+    {
+      "id": "R4-P3-1",
+      "severity": "P3",
+      "file": "functions/lib/validator.ts",
+      "line": 88,
+      "evidence": "V-07 checks names Gemini marks with 「」 plus unmarked Korean names of 4+ characters. Short unmarked names (방어, 위협, 도발) are not checked, because they are everyday words and matching them would delete valid sentences.",
+      "impact": "A wrong short move or ability name written without marks passes V-07.",
+      "recommendation": "Keep the marking rule in the prompt; review the ops log for removedSentences and extend the check if wrong names show up."
+    },
+    {
+      "id": "R4-P3-3",
+      "severity": "P3",
+      "file": "functions/lib/recommend.ts",
+      "line": 36,
+      "evidence": "Without a RECOMMEND_KV binding the limiter and cache fall back to per-isolate memory. wrangler.toml leaves the KV section commented out because the namespace id has to be created by the user.",
+      "impact": "In a deployment without KV, limits apply per isolate only and the cache rarely hits, so Gemini calls are not reduced as PR-08 intends.",
+      "recommendation": "Create the namespace and fill in the id before deployment (README, 추천 API 설정)."
+    },
+    {
+      "id": "R4-P3-4",
+      "severity": "P3",
+      "file": "functions/lib/ops.ts",
+      "line": 16,
+      "evidence": "OpsLogger writes one JSON line per request (outcome, Gemini failure reason, failed rules, removed sentences, time). AlertNotifier (FR-13-02, Discord webhook after 5 failures in 5 minutes) is not implemented.",
+      "impact": "Consecutive Gemini failures are visible only in the Pages Function logs. FR-13-02 is 권장 and was left out of the MVP scope chosen by the user.",
+      "recommendation": "Add AlertNotifier in the ops Run after the MVP."
+    },
+    {
+      "id": "R4-P4-1",
+      "severity": "P4",
+      "file": "functions/lib/recommend.ts",
+      "line": 72,
+      "evidence": "The client key is a SHA-256 of salt and IP; when RATE_LIMIT_SALT is not set, the salt is a constant in the source.",
+      "impact": "With the public default salt, an IPv4 address could be recovered from a KV key by brute force; keys expire within two days.",
+      "recommendation": "Set RATE_LIMIT_SALT as a Secret in production (listed in README)."
+    },
+    {
+      "id": "R4-P4-2",
+      "severity": "P4",
+      "file": "functions/lib/recommend.ts",
+      "line": 73,
+      "evidence": "Iteration 1 finding R4-P3-2 is fixed: KV read and write errors are caught, the request goes through without rate limiting or caching, and a test covers it. Counting still stops once the free KV write limit is reached.",
+      "impact": "After about 330 requests a day the limiter and cache stop counting until KV resets, so Gemini calls are no longer reduced for the rest of that day.",
+      "recommendation": "Watch daily request counts in the ops log; move counters off KV if traffic grows."
+    }
+  ]
+}
