@@ -2,6 +2,20 @@
 
 > 마감한 Run 기록. 최신이 맨 위.
 
+#### ✅ Run: `r5-ui` *(WBS 7.1~7.4, MVP 범위)* — 2026-12-13 마감
+
+- **브랜치**: `run/7-ui` · Base `65e193a` · Target `a097f9e9d5cd81880ea44d7902d7091be6a2e256` · 산출물 `829624c` · `main` 병합 `ac58b4e`
+- **결과**: SCR-01 검색(부분 일치·초성·8개·키보드)·칩 2개·인기 목록과 타입 필터, SCR-02 진행 표시(15초·3초 간격·429 대기), SCR-03 결과(데이터 배지·대체 응답 배너·카드 6장·근거 펼치기·상세 전술·약점표), SCR-05 소개·출처, SCR-06 오프라인 안내, 서비스 워커 캐시·새 버전 알림. API 팀원에 배정 세트 특성 추가
+- **범위 밖(후속)**: SCR-04 세트 상세·체크 목록(FR-07), 용어 도움말(FR-09), 설치 안내(FR-11-04)
+- **검증**: typecheck·lint·Vitest(17파일 85건)·build, wrangler 로컬 실행으로 검색→추천(대체 응답)→약점표·소개(375px) 직접 확인. **서비스 워커 등록은 내장 브라우저에서 거부돼 미확인**
+- **리뷰**: `artifacts/r5-ui/iteration-01/` — P3 3건(SW 미확인, 대체 응답 문구가 SW-03과 다름(세트 미표시), `next dev`에서는 API 없음), P4 2건
+
+| Step | 상태 | 담당 모델 | 역할 | 비고 |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | `✅ DONE (SHA: a097f9e)` | Claude Sonnet | Maker | 실제 수행: Claude Opus(같은 세션) |
+| 2 | `✅ DONE (SHA: 829624c)` | Claude Opus | Reviewer | |
+| 3 | `✅ DONE (main ac58b4e)` | Claude Opus | PM 마감 | |
+
 #### ✅ Run: `r4-recommend-api` *(WBS 6.2·6.3)* — 2026-12-13 마감
 
 - **브랜치**: `run/6.2-recommend-api` · Base `824de77` · Target `76c6c50`(1회차) → `d229acd291d94b6e8bcf69f2c274afa275443146`(2회차) · 산출물 `dfeab7e` · `main` 병합 `65e193a`

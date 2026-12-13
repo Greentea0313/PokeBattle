@@ -4,6 +4,7 @@
 
 ## 2026-12-13
 
+- **R6 마감·MVP 완료 (Claude Opus, PM)**: 대표 입력 30건 통합 확인, 테스트 88건 통과. 남은 확인: 실제 Gemini 키·KV·브라우저 서비스 워커. `main` 병합 `2e9a681`.
 - **R6 등록 (Claude Opus, PM)**: `r6-integration`, 브랜치 `run/8-integration`.
 - **R5 마감 (Claude Opus, PM)**: 검색·결과 카드·약점표·소개·오프라인·서비스 워커. 세트 상세·체크 목록은 MVP 밖. `main` 병합 `ac58b4e`.
 - **R5 등록 (Claude Opus, PM)**: `r5-ui`, 브랜치 `run/7-ui`.
