@@ -9,7 +9,7 @@
 
 | 명령 | 용도 |
 | :--- | :--- |
-| `npm run dev` | 개발 서버 |
+| `npm run dev` | 개발 서버(화면만. 추천 API는 없으므로 추천까지 보려면 `npm run preview`) |
 | `npm run typecheck` / `npm run lint` / `npm test` | 타입 검사 / ESLint / Vitest |
 | `npm run build` | 정적 export(`out/`) |
 | `npm run data` | 데이터 수집·정규화(CBD M8·pokedb M8·PokeAPI). 시즌당 1회만 |
@@ -24,6 +24,11 @@
 - **모델**: `wrangler.toml`의 `GEMINI_MODEL`(기본 `gemini-flash-latest`). 구조화 출력(responseSchema)을 지원하는 모델이어야 함
 - **KV**(요청 제한·응답 캐시): `npx wrangler kv namespace create RECOMMEND_KV` 후 `wrangler.toml`의 `[[kv_namespaces]]` 주석을 풀고 id 입력. 없으면 인스턴스별 메모리로 동작(배포 환경에서는 제한이 느슨해짐)
 - 선택: `RATE_LIMIT_SALT`(Secret) — IP 해시용 값. IP 원문은 저장하지 않음
+
+## 현재 범위 (MVP)
+
+- 포함: 검색·선택, 추천 API(후보 계산·Gemini·검증·대체 응답), 결과 카드, 타입 약점표, 소개·출처, 기본 PWA
+- 후속: 세트 상세 화면(SCR-04)·체크 목록, 용어 도움말, 설치 안내, 장애 알림(Discord), Argon 교차 리뷰
 
 ## 데이터 출처
 
