@@ -4,6 +4,8 @@
 
 ## 2026-12-13
 
+- **R3 등록 (Claude Opus, PM)**: `r3-candidates`, 브랜치 `run/6.1-candidates`. PM 구현분이라 Argon 교차 리뷰를 예약 행으로 남김.
+- **R2 마감 (Claude Opus, PM)**: 데이터 CLI·M-C/M8 스냅샷(342항목, 메가 80, pokedb M8 164팀). 이름 누락 0, 규칙 생성 이름 50개는 확인 권장. `main` 병합 `377f5dd`.
 - **R2 등록 (Claude Opus, PM)**: `r2-data` 브랜치 `run/5-data`. CBD `Current`가 M9로 넘어가 `season=M8` 명시 수집으로 정함. pokedb M8 공개 확인 → 사용자 선택으로 동시 등장 비율을 M8로 전환(M7 결정 대체).
 - **R1 마감 (Claude Opus, PM)**: 협업 체계 이식·Next.js 정적 export·Tailwind·Vitest·PWA 골격. 검사 4종 통과, 자체 리뷰 P3 1건(서비스 워커 캐시 → R5), P4 1건. `main` 병합 `763c27c`.
 - **R1 시작 (Claude Opus, PM)**: 사용자 지시로 구현 착수. 범위 = MVP 먼저, 데이터 = M-C·M8 고정, 방식 = 협업 파이프라인 이식, Git = 로컬 `git init`만(원격 없음).
