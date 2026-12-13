@@ -4,6 +4,8 @@
 
 ## 2026-12-13
 
+- **R5 등록 (Claude Opus, PM)**: `r5-ui`, 브랜치 `run/7-ui`.
+- **R4 마감 (Claude Opus, PM)**: 추천 API(요청 제한·캐시·Gemini·V-01~V-08·대체 응답). 2회차에서 KV 실패 처리 수정. 실제 Gemini 호출은 키 등록 후 확인 필요. `main` 병합 `65e193a`.
 - **R4 등록 (Claude Opus, PM)**: `r4-recommend-api`, 브랜치 `run/6.2-recommend-api`.
 - **R3 마감 (Claude Opus, PM)**: 타입 상성·약점 분석·역할 판정·후보 점수. Vitest 44건 통과, 자체 리뷰 P3 2건·P4 1건. `main` 병합 `824de77`.
 - **R3 등록 (Claude Opus, PM)**: `r3-candidates`, 브랜치 `run/6.1-candidates`. PM 구현분이라 Argon 교차 리뷰를 예약 행으로 남김.

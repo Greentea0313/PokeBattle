@@ -2,6 +2,19 @@
 
 > 마감한 Run 기록. 최신이 맨 위.
 
+#### ✅ Run: `r3-candidates` *(WBS 6.1)* — 2026-12-13 마감
+
+- **브랜치**: `run/6.1-candidates` · Base `377f5dd2a025c5775c039cc3e615788cdeb32260` · Target `67034aac797a73e5c9cbcf9f9610792a4e7c0cf7` · 산출물 `f08621c` · `main` 병합 `824de77`
+- **결과**: `lib/core` 타입 상성(독립 18×18 표 대조)·특성 보정 16종·약점 분석(빨강·노랑·주의·든든·막아 줄 팀원)·역할 판정, `functions/lib/candidates.ts` 후보 점수(0.6/0.3/0.1, N=15, 같은 종 1개, 데이터 부족 시 CBD 동료 순위)
+- **검증**: typecheck·lint·Vitest(11파일 44건, PR-04 50ms 포함)·build 통과
+- **리뷰**: `artifacts/r3-candidates/iteration-01/` — Claude Opus 자체 리뷰(계획상 Argon은 예약 행), P3 2건(선봉 판정 비율 33%로 높음 → 규칙 결정 필요, 데이터 부족 후보의 근거 표시 문구), P4 1건(메가 여러 마리 허용 여부)
+
+| Step | 상태 | 담당 모델 | 역할 | 비고 |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | `✅ DONE (SHA: 67034aa)` | Claude Opus | Maker | |
+| 2 | `✅ DONE (SHA: f08621c)` | Gemini 4 Argon | Reviewer | 실제 수행: Claude Opus 자체 리뷰. Argon 교차 리뷰는 예약 |
+| 3 | `✅ DONE (main 824de77)` | Claude Opus | PM 마감 | |
+
 #### ✅ Run: `r2-data` *(WBS 2.2·5.1·5.2)* — 2026-12-13 마감
 
 - **브랜치**: `run/5-data` · Base `763c27c44b0d45de3e387e2161b20ae118d17c6e` · Target `12dd46401a19c010aded80c58bb05a8c9347484b` · 산출물 `ba1d34c` · `main` 병합 `377f5dd`
