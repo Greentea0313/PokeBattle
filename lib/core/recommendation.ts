@@ -18,6 +18,8 @@ export interface TeamMember {
   setRank: number | null;
   /** Ability of the assigned set, used by the weakness table's ability adjustments (FR-08-02). */
   ability: { name: string; ko: string } | null;
+  /** Held item of the assigned set; the set panel checks alternative sets against the others' items (FR-07-06). */
+  item: { name: string; ko: string } | null;
   /** Evidence for the 펼치기 area (FR-06-04); absent for input members. */
   evidence?: {
     coOccurrence: number;

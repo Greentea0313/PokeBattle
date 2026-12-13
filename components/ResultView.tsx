@@ -17,7 +17,11 @@ export default function ResultView({ result, byId, badge, retryWait, onRetry, on
   const members = result.team.filter((m) => byId.has(m.id));
   const inputs = members.filter((m) => m.isInput).map((m) => byId.get(m.id)!.nameKo);
   const inputNames = inputs.join('·');
-  const context = { inputIds: members.filter((m) => m.isInput).map((m) => m.id), dataVersion: result.dataVersion };
+  const context = {
+    inputIds: members.filter((m) => m.isInput).map((m) => m.id),
+    dataVersion: result.dataVersion,
+    teamItems: members.filter((m) => m.item).map((m) => ({ id: m.id, item: m.item!.name, by: byId.get(m.id)!.nameKo })),
+  };
   return (
     <section className="space-y-6">
       <p className="inline-block rounded-full bg-surface-2 px-3 py-1 text-xs text-content-muted">{badge}</p>

@@ -12,6 +12,8 @@ import TypeBadge from './TypeBadge';
 export interface CardContext {
   inputIds: readonly string[];
   dataVersion: string;
+  /** Assigned held items of the whole team, with the holder's Korean name. */
+  teamItems: readonly { id: string; item: string; by: string }[];
 }
 
 export default function MemberCard({ member, pokemon, inputNames, context }: { member: TeamMember; pokemon: Pokemon; inputNames: string; context: CardContext }) {
@@ -43,7 +45,7 @@ export default function MemberCard({ member, pokemon, inputNames, context }: { m
         <summary className="cursor-pointer font-medium text-primary">추천 세트</summary>
         <div className="mt-2">
           {setOpen && (
-            <SetPanel memberId={member.id} setRank={member.setRank} inputIds={context.inputIds} dataVersion={context.dataVersion} megaItem={pokemon.mega?.item ?? null} />
+            <SetPanel memberId={member.id} setRank={member.setRank} inputIds={context.inputIds} dataVersion={context.dataVersion} megaItem={pokemon.mega?.item ?? null} takenItems={context.teamItems.filter((t) => t.id !== member.id)} />
           )}
         </div>
       </details>

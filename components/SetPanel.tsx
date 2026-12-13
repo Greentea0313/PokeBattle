@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { checklistKey, readChecklist, writeChecklist } from '@/lib/client/checklist';
 import { loadSetFile } from '@/lib/client/setsClient';
+import { josa } from '@/lib/core/hangul';
 import { focusText, natureText } from '@/lib/core/statLabels';
 import type { ClientSetFile, TypeName } from '@/lib/core/types';
 import TypeBadge from './TypeBadge';
@@ -15,13 +16,15 @@ interface Props {
   dataVersion: string;
   /** Mega stone name (English) when the member is a mega form: the item cannot change. */
   megaItem?: string | null;
+  /** Items the other members hold in their assigned sets, to check alternatives (FR-07-06). */
+  takenItems?: readonly { item: string; by: string }[];
   load?: typeof loadSetFile;
 }
 
 type State = { status: 'loading' } | { status: 'ready'; file: ClientSetFile } | { status: 'missing' };
 
 /** SCR-04 (UC-07): the set in game input order with usage bars, alternatives and a checklist. */
-export default function SetPanel({ memberId, setRank, inputIds, dataVersion, megaItem, load = loadSetFile }: Props) {
+export default function SetPanel({ memberId, setRank, inputIds, dataVersion, megaItem, takenItems = [], load = loadSetFile }: Props) {
   const [state, setState] = useState<State>({ status: 'loading' });
   const [rank, setShownRank] = useState(setRank ?? 1);
   const key = checklistKey(dataVersion, inputIds, memberId, rank);
@@ -102,7 +105,8 @@ export default function SetPanel({ memberId, setRank, inputIds, dataVersion, meg
           ))}
         </div>
       )}
-      {rank !== (setRank ?? 1) && <p className="text-xs text-warning">다른 세트예요. 지닌물건이 다른 팀원과 겹치지 않는지 확인해 주세요.</p>}
+      <p className="text-xs text-content-muted">항목마다 상위권에서 가장 많이 쓰는 선택을 모은 세트예요. 순위는 지닌물건(메가진화는 능력 포인트) 기준이에요.</p>
+      {rank !== (setRank ?? 1) && <ClashNote item={set.item} takenItems={takenItems} />}
       {file.sparse && <p className="text-xs text-content-muted">데이터가 적은 포켓몬이라 일부 항목은 참고만 해 주세요.</p>}
       <ol className="space-y-1.5" aria-label="게임 입력 순서">
         {rows.map((row) => (
@@ -125,6 +129,18 @@ export default function SetPanel({ memberId, setRank, inputIds, dataVersion, meg
       )}
     </div>
   );
+}
+
+function ClashNote({ item, takenItems }: { item: { name: string; ko: string }; takenItems: readonly { item: string; by: string }[] }) {
+  const clash = takenItems.find((t) => t.item === item.name);
+  if (clash) {
+    return (
+      <p role="alert" className="text-xs font-medium text-danger">
+        이 세트의 {item.ko}{josa(item.ko, '는', '은')} {clash.by}의 지닌물건과 겹쳐요. 한 팀에 같은 지닌물건은 하나만 쓸 수 있어요.
+      </p>
+    );
+  }
+  return <p className="text-xs text-content-muted">다른 세트예요. 지닌물건이 다른 팀원과 겹치지 않아요.</p>;
 }
 
 function MoveLabel({ name, type }: { name: string; type: TypeName | null }) {

@@ -29,11 +29,14 @@ describe('SetPanel (UC-07, AT-08)', () => {
     expect(screen.getAllByRole('checkbox')).toHaveLength(8);
   });
 
-  it('switches to another set with a held-item warning (FR-07-07)', async () => {
-    render(<SetPanel memberId="garchomp" setRank={1} inputIds={['garchomp']} dataVersion="v1" load={loader(file('garchomp'))} />);
-    fireEvent.click(await screen.findByRole('button', { name: '3위 세트' }));
-    expect(screen.getByText(all.garchomp.sets[2].item.ko)).toBeTruthy();
-    expect(screen.getByText(/다른 세트예요/)).toBeTruthy();
+  it('switches to another set and checks its item against the team (FR-07-06, FR-07-07)', async () => {
+    const third = all.garchomp.sets[2].item;
+    render(<SetPanel memberId="garchomp" setRank={1} inputIds={['garchomp']} dataVersion="v1" takenItems={[{ item: third.name, by: '누리레느' }]} load={loader(file('garchomp'))} />);
+    fireEvent.click(await screen.findByRole('button', { name: '2위 세트' }));
+    expect(screen.getByText(/겹치지 않아요/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '3위 세트' }));
+    expect(screen.getAllByText(third.ko).length).toBeGreaterThan(0);
+    expect(screen.getByRole('alert').textContent).toContain('누리레느의 지닌물건과 겹쳐요');
   });
 
   it('remembers checks per input combination in localStorage (FR-07-08)', async () => {
