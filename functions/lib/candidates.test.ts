@@ -64,10 +64,10 @@ describe('CandidateScorer', () => {
   });
 
   it('applies FR-03-07 style bonus only for skewed inputs and keeps headroom below +1 (AR-P3-2)', () => {
-    // garchomp is physical; primarina is special.
+    // garchomp (Choice Scarf ace) is physical; primarina is special.
     const skewed = scoreCandidates(['garchomp'], data, scoring);
-    const nonClashingPhysical = skewed.find((c) => c.role !== 'lead' && c.style === 'physical');
-    const nonClashingSpecial = skewed.find((c) => c.role !== 'lead' && c.style === 'special');
+    const nonClashingPhysical = skewed.find((c) => c.role !== 'ace' && c.style === 'physical');
+    const nonClashingSpecial = skewed.find((c) => c.role !== 'ace' && c.style === 'special');
     expect(nonClashingPhysical).toBeDefined();
     expect(nonClashingSpecial).toBeDefined();
     expect(nonClashingPhysical!.roleAdjustment).toBe(0.5);

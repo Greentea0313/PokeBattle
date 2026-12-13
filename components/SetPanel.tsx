@@ -115,7 +115,7 @@ export default function SetPanel({ memberId, setRank, inputIds, dataVersion, meg
           ))}
         </div>
       )}
-      <p className="text-xs text-content-muted">항목마다 상위권에서 가장 많이 쓰는 선택을 모은 세트예요. 순위는 지닌물건(메가진화는 능력 포인트) 기준이에요.</p>
+      <p className="text-xs text-content-muted">상위권 사용률 데이터를 바탕으로 각 세트의 지닌물건·성격·능력 포인트에 어울리는 기술을 조합한 세트예요.</p>
       {rank !== (setRank ?? 1) && <ClashNote item={set.item} takenItems={takenItems} />}
       {file.sparse && <p className="text-xs text-content-muted">데이터가 적은 포켓몬이라 일부 항목은 참고만 해 주세요.</p>}
       <ol className="space-y-1.5" aria-label="게임 입력 순서">

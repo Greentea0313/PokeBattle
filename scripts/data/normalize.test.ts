@@ -10,6 +10,7 @@ import {
   natureForSpread,
   pickFormRow,
   rankWeight,
+  selectMovesForSet,
   spreadFocus,
 } from './normalize.mts';
 
@@ -173,6 +174,52 @@ describe('buildSets', () => {
     const built = buildSets(garchompRows.slice(0, 2), names, { megaStone: null, excludeItems: new Set() });
     expect(built.sparse).toBe(true);
     expect(built.sets).toEqual([]);
+  });
+
+  it('filters out non-Trick status moves on Choice items and differentiates alternative sets', () => {
+    const tables = fixtureTables();
+    tables.moves = csv(
+      'id,identifier,type_id,damage_class_id\n89,earthquake,5,2\n446,stealth-rock,6,1\n200,outrage,16,2\n799,scale-shot,16,2\n317,rock-tomb,6,2\n53,flamethrower,5,3\n434,draco-meteor,16,3\n414,earth-power,5,3',
+    );
+    tables.move_names = csv(
+      'move_id,local_language_id,name\n89,9,Earthquake\n89,3,지진\n446,9,Stealth Rock\n446,3,스텔스록\n200,9,Outrage\n200,3,역린\n799,9,Scale Shot\n799,3,스케일샷\n317,9,Rock Tomb\n317,3,암석봉인\n53,9,Flamethrower\n53,3,화염방사\n434,9,Draco Meteor\n434,3,용성군\n414,9,Earth Power\n414,3,대지의힘',
+    );
+    const richNames = new NameIndex(tables, manual);
+    const pool = [
+      { name: 'Earthquake', ko: '지진', pct: 75 },
+      { name: 'Stealth Rock', ko: '스텔스록', pct: 40 },
+      { name: 'Outrage', ko: '역린', pct: 28 },
+      { name: 'Flamethrower', ko: '화염방사', pct: 24 },
+      { name: 'Rock Tomb', ko: '암석봉인', pct: 23 },
+      { name: 'Scale Shot', ko: '스케일샷', pct: 22 },
+      { name: 'Draco Meteor', ko: '용성군', pct: 19 },
+      { name: 'Earth Power', ko: '대지의힘', pct: 17 },
+    ];
+    const physSpread = { points: { hp: 2, atk: 32, def: 0, spa: 0, spd: 0, spe: 32 }, pct: 32, focus: ['atk', 'spe'] as ('atk' | 'spe')[] };
+    const specSpread = { points: { hp: 2, atk: 0, def: 0, spa: 32, spd: 0, spe: 32 }, pct: 18, focus: ['spa', 'spe'] as ('spa' | 'spe')[] };
+    const jolly = { name: 'Jolly', ko: '명랑', pct: 30, up: 'spe' as const, down: 'spa' as const };
+    const timid = { name: 'Timid', ko: '겁쟁이', pct: 20, up: 'spe' as const, down: 'atk' as const };
+
+    const scarfMoves = selectMovesForSet(pool, richNames, {
+      item: 'Choice Scarf',
+      spread: physSpread,
+      nature: jolly,
+      previousSignatures: new Set(),
+      variantIndex: 0,
+    });
+    expect(scarfMoves.map((m) => m.name)).not.toContain('Stealth Rock');
+    expect(scarfMoves.every((m) => richNames.move(m.name).category === 'physical')).toBe(true);
+
+    const specialMoves = selectMovesForSet(pool, richNames, {
+      item: 'Garchompite Z',
+      spread: specSpread,
+      nature: timid,
+      previousSignatures: new Set([[...scarfMoves].map((m) => m.name).sort().join('|')]),
+      variantIndex: 1,
+    });
+    expect(specialMoves.map((m) => m.name)).toContain('Flamethrower');
+    expect(specialMoves.map((m) => m.name)).toContain('Draco Meteor');
+    expect(specialMoves.map((m) => m.name)).toContain('Earth Power');
   });
 });
 

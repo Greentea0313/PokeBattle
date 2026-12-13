@@ -64,6 +64,35 @@ describe('data snapshot', () => {
     }
   });
 
+  it('keeps every set coherent across item, spread, nature and moves, and differentiates alternative sets', () => {
+    const choiceItems = new Set(['Choice Band', 'Choice Specs', 'Choice Scarf']);
+    const choiceOkStatus = new Set(['Trick', 'Switcheroo']);
+    for (const [id, record] of Object.entries(sets)) {
+      if (record.sets.length >= 2) {
+        const sig = (s: PokemonSets['sets'][number]) => [...s.moves].map((m) => m.name).sort().join('|');
+        expect(sig(record.sets[0]), `${id} rank 1 vs 2`).not.toBe(sig(record.sets[1]));
+      }
+      for (const set of record.sets) {
+        const cats = set.moves.map((m) => dictionary.moves[m.name]?.category);
+        const physical = cats.filter((c) => c === 'physical').length;
+        const special = cats.filter((c) => c === 'special').length;
+        if (set.item.name === 'Assault Vest') {
+          expect(cats.includes('status'), `${id}#${set.rank} Assault Vest status`).toBe(false);
+        }
+        if (choiceItems.has(set.item.name)) {
+          const badStatus = set.moves.some((m) => dictionary.moves[m.name]?.category === 'status' && !choiceOkStatus.has(m.name));
+          expect(badStatus, `${id}#${set.rank} ${set.item.name} status`).toBe(false);
+        }
+        if (set.spread.focus.includes('spa') && !set.spread.focus.includes('atk')) {
+          expect(physical <= special, `${id}#${set.rank} spa spread with physical moves`).toBe(true);
+        }
+        if (set.spread.focus.includes('atk') && !set.spread.focus.includes('spa')) {
+          expect(special <= physical, `${id}#${set.rank} atk spread with special moves`).toBe(true);
+        }
+      }
+    }
+  });
+
   it('only references known entries from co-occurrence and top teams', () => {
     const ids = new Set(pokemon.map((entry) => entry.id));
     for (const [id, partners] of Object.entries(cooccurrence.partners)) {

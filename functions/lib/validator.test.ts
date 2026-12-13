@@ -217,7 +217,7 @@ describe('FallbackBuilder (FR-05-03, FR-05-06)', () => {
   it('writes reasons with the fixed sentence patterns, 2~3 sentences within 150 characters', () => {
     const ids = ['garchomp'];
     const { team, summary } = buildFallback(ids, scoreCandidates(ids, snapshot, snapshot.scoring), snapshot);
-    expect(team[0].reason).toBe('직접 고른 한카리아스예요. 이 팀에서는 선봉(먼저 나가서 판을 깔아 주는 역할)을 맡아요.');
+    expect(team[0].reason).toBe('직접 고른 한카리아스예요. 이 팀에서는 에이스(빠르게 상대를 쓰러뜨리는 주력 공격수)를 맡아요.');
     const pick = team[1];
     expect(pick.reason).toMatch(/^상위권 팀에서 한카리아스와 자주 함께 쓰여요\./);
     for (const member of team) {

@@ -148,7 +148,34 @@ function pickMegaRow(stone: string, rows: CbdMetadataRow[]): CbdMetadataRow | nu
 }
 
 // ---------------------------------------------------------------------------
-// Sets
+// Sets (item / spread / nature / form-stats coherent combinations from CBD usage)
+
+const CHOICE_ITEMS = new Set(['Choice Band', 'Choice Specs', 'Choice Scarf']);
+const BULKY_ITEMS = new Set([
+  'Leftovers', 'Rocky Helmet', 'Sitrus Berry', 'Eviolite', 'Heavy-Duty Boots', 'Black Sludge',
+  'Red Card', 'Eject Button', 'Big Root', 'Light Clay', 'Smooth Rock', 'Damp Rock', 'Heat Rock', 'Icy Rock',
+]);
+const OFFENSIVE_ITEMS = new Set([
+  'Choice Band', 'Choice Specs', 'Choice Scarf', 'Life Orb', 'Expert Belt', 'Focus Sash',
+  'Scope Lens', 'Wide Lens', 'White Herb', 'Power Herb', 'Loaded Dice', 'Razor Claw', 'Weakness Policy', 'Throat Spray',
+]);
+const CHOICE_OK_STATUS = new Set(['Trick', 'Switcheroo']);
+const ATTACKING_PIVOTS = new Set(['U-turn', 'Volt Switch', 'Flip Turn']);
+const UTILITY_PHYSICAL_FOR_SPECIAL = new Set(['U-turn', 'Flip Turn', 'Rapid Spin', 'Fake Out', 'Nuzzle', 'Endeavor', 'Feint']);
+const PHAZING_MOVES = new Set(['Dragon Tail', 'Circle Throw', 'Whirlwind', 'Roar']);
+const SCREEN_MOVES = new Set(['Reflect', 'Light Screen', 'Aurora Veil']);
+const MULTI_HIT_MOVES = new Set(['Scale Shot', 'Icicle Spear', 'Rock Blast', 'Bullet Seed', 'Pin Missile', 'Bone Rush', 'Water Shuriken', 'Population Bomb', 'Dual Wingbeat', 'Triple Axel']);
+const SASH_SYNERGY_MOVES = new Set([
+  'Stealth Rock', 'Spikes', 'Toxic Spikes', 'Sticky Web', 'Taunt', 'Encore', 'Destiny Bond',
+  'Endeavor', 'Counter', 'Mirror Coat', 'Swords Dance', 'Nasty Plot', 'Shell Smash', 'Quiver Dance', 'Dragon Dance',
+]);
+const BULKY_SYNERGY_MOVES = new Set([
+  'Recover', 'Roost', 'Slack Off', 'Synthesis', 'Moonlight', 'Morning Sun', 'Soft-Boiled', 'Wish', 'Rest',
+  'Shore Up', 'Strength Sap', 'Pain Split', 'Protect', 'Substitute', 'Will-O-Wisp', 'Thunder Wave', 'Toxic',
+  'Encore', 'Stealth Rock', 'Spikes', 'Toxic Spikes', 'Yawn', 'Haze', 'Defog', 'Calm Mind', 'Bulk Up', 'Iron Defense', 'Curse',
+]);
+
+type OffenseLean = 'physical' | 'special' | 'mixed';
 
 function usageList(rows: CbdBattleRow[], category: CbdBattleRow['category'], ko: (name: string) => string | null): Usage[] {
   return rows
@@ -157,26 +184,208 @@ function usageList(rows: CbdBattleRow[], category: CbdBattleRow['category'], ko:
     .map((row) => ({ name: row.name, ko: ko(row.name) ?? row.name, pct: row.percentage_value ?? 0 }));
 }
 
-/** Choose the most used nature that fits a spread: raises a focused stat and does not lower one. */
-export function natureForSpread(natures: NatureUsage[], spread: SpreadUsage): NatureUsage | null {
+function formLean(stats?: StatTable): OffenseLean {
+  if (!stats) return 'mixed';
+  if (stats.atk - stats.spa >= 20) return 'physical';
+  if (stats.spa - stats.atk >= 20) return 'special';
+  return 'mixed';
+}
+
+function spreadOffenseLean(spread: SpreadUsage): OffenseLean {
+  const hasAtk = spread.focus.includes('atk');
+  const hasSpa = spread.focus.includes('spa');
+  if (hasAtk && !hasSpa) return 'physical';
+  if (hasSpa && !hasAtk) return 'special';
+  return 'mixed';
+}
+
+/** Choose the most used nature that fits a spread, item and form stats. */
+export function natureForSpread(
+  natures: NatureUsage[],
+  spread: SpreadUsage,
+  options: { item?: string; stats?: StatTable } = {},
+): NatureUsage | null {
   const focus = new Set<StatKey>(spread.focus.filter((key) => key !== 'hp'));
+  const wantedStat: StatKey | null =
+    options.item === 'Choice Band'
+      ? 'atk'
+      : options.item === 'Choice Specs'
+        ? 'spa'
+        : focus.size === 0
+          ? formLean(options.stats) === 'physical'
+            ? 'atk'
+            : formLean(options.stats) === 'special'
+              ? 'spa'
+              : null
+          : null;
+  const avoidLower = new Set<StatKey>(focus);
+  if (wantedStat) avoidLower.add(wantedStat);
+
   return (
-    natures.find((n) => n.up !== null && focus.has(n.up) && (n.down === null || !focus.has(n.down))) ??
-    natures.find((n) => n.down === null || !focus.has(n.down)) ??
+    natures.find((n) => n.up !== null && focus.has(n.up) && (n.down === null || !avoidLower.has(n.down))) ??
+    (wantedStat
+      ? natures.find((n) => n.up === wantedStat && (n.down === null || !avoidLower.has(n.down)))
+      : undefined) ??
+    natures.find((n) => n.down === null || !avoidLower.has(n.down)) ??
     natures[0] ??
     null
   );
 }
 
+function spreadScore(
+  spread: SpreadUsage,
+  item: string,
+  stats: StatTable | undefined,
+  usedSpreads: Set<number>,
+  index: number,
+  moveCounts: { physical: number; special: number },
+): number {
+  let score = Math.max(spread.pct, 0.1);
+  const fLean = formLean(stats);
+  const sLean = spreadOffenseLean(spread);
+  const hasHp = spread.focus.includes('hp');
+  const hasDef = spread.focus.includes('def') || spread.focus.includes('spd');
+  const hasSpe = spread.focus.includes('spe');
+
+  // Guard against Pure Power / Huge Power forms whose raw Atk looks low but whose real move pool is all physical (or vice versa).
+  if (sLean === 'special' && moveCounts.special < 2) score *= 0.05;
+  else if (sLean === 'physical' && moveCounts.physical < 2) score *= 0.05;
+  else {
+    if (fLean === 'physical' && sLean === 'special') score *= 0.15;
+    if (fLean === 'special' && sLean === 'physical') score *= 0.15;
+  }
+
+  if (item === 'Choice Band') {
+    if (sLean === 'physical') score *= 2.2;
+    else if (sLean === 'special') score *= 0.05;
+  } else if (item === 'Choice Specs') {
+    if (sLean === 'special') score *= 2.2;
+    else if (sLean === 'physical') score *= 0.05;
+  } else if (OFFENSIVE_ITEMS.has(item)) {
+    if (hasSpe || sLean !== 'mixed') score *= 1.4;
+    if (hasHp && hasDef && !hasSpe && sLean === 'mixed') score *= 0.55;
+  } else if (BULKY_ITEMS.has(item)) {
+    if (hasHp || hasDef) score *= 1.5;
+  }
+
+  if (usedSpreads.has(index)) score *= 0.55;
+  return score;
+}
+
+function resolveSetLean(item: string, spread: SpreadUsage, nature: NatureUsage, stats?: StatTable): OffenseLean {
+  if (item === 'Choice Band') return 'physical';
+  if (item === 'Choice Specs') return 'special';
+  const sLean = spreadOffenseLean(spread);
+  if (sLean !== 'mixed') return sLean;
+  if (nature.up === 'atk' || (nature.down === 'spa' && nature.up !== 'spa')) return 'physical';
+  if (nature.up === 'spa' || nature.down === 'atk') return 'special';
+  return formLean(stats);
+}
+
 /**
- * Build up to three ranked sets from CBD's per-category usage. CBD has no joint distribution,
- * so set k uses the k-th item (base forms) or the k-th spread (megas, whose item is fixed),
- * the nature that fits that spread, the top ability and the four most used moves.
+ * Select 4 moves from the Pokémon's real CBD move pool that fit the set's item, spread, nature and form stats,
+ * and differentiate alternative sets when they would otherwise duplicate an earlier set's 4 moves.
+ */
+export function selectMovesForSet(
+  moves: Usage[],
+  names: NameIndex,
+  context: {
+    item: string;
+    spread: SpreadUsage;
+    nature: NatureUsage;
+    stats?: StatTable;
+    previousSignatures: Set<string>;
+    variantIndex: number;
+  },
+): Usage[] {
+  const uniqueCount = new Set(moves.map((m) => m.name)).size;
+  if (uniqueCount < 4) return moves.slice(0, 4);
+
+  const deduped: Usage[] = [];
+  const seen = new Set<string>();
+  for (const m of moves) {
+    if (seen.has(m.name)) continue;
+    seen.add(m.name);
+    deduped.push(m);
+  }
+
+  const { item, spread, nature, stats, previousSignatures, variantIndex } = context;
+  const lean = resolveSetLean(item, spread, nature, stats);
+  const isChoice = CHOICE_ITEMS.has(item);
+  const isVest = item === 'Assault Vest';
+
+  const scored = deduped.map((move, index) => {
+    const info = names.move(move.name);
+    const cat = info.category;
+    let forbidden = false;
+    let score = Math.max(move.pct, 0.1);
+
+    if (isVest && cat === 'status') {
+      forbidden = true;
+    } else if (isChoice && cat === 'status' && !CHOICE_OK_STATUS.has(move.name)) {
+      forbidden = true;
+    }
+
+    if (!forbidden) {
+      if (isChoice) {
+        if (PHAZING_MOVES.has(move.name)) score *= 0.05;
+        if (ATTACKING_PIVOTS.has(move.name)) score *= 1.3;
+        if (CHOICE_OK_STATUS.has(move.name)) score *= 1.25;
+      }
+      if (item === 'Light Clay' && SCREEN_MOVES.has(move.name)) score *= 2.5;
+      if (item === 'Loaded Dice' && MULTI_HIT_MOVES.has(move.name)) score *= 2.5;
+      if (item === 'Focus Sash' && SASH_SYNERGY_MOVES.has(move.name)) score *= 1.35;
+      if (BULKY_ITEMS.has(item) && BULKY_SYNERGY_MOVES.has(move.name)) score *= 1.35;
+
+      if (lean === 'physical') {
+        if (cat === 'physical') score *= 1.4;
+        else if (cat === 'special') score *= item === 'Choice Band' ? 0.02 : 0.1;
+      } else if (lean === 'special') {
+        if (cat === 'special') score *= 1.4;
+        else if (cat === 'physical') {
+          if (item === 'Choice Specs') score *= ATTACKING_PIVOTS.has(move.name) ? 0.45 : 0.02;
+          else score *= UTILITY_PHYSICAL_FOR_SPECIAL.has(move.name) ? 0.65 : 0.1;
+        }
+      }
+    }
+
+    return { move, index, cat, forbidden, score };
+  });
+
+  const order = (a: (typeof scored)[number], b: (typeof scored)[number]) =>
+    Number(a.forbidden) - Number(b.forbidden) || b.score - a.score || a.index - b.index;
+  const ranked = [...scored].sort(order);
+  const chosen = ranked.slice(0, 4);
+
+  // If this set would have the exact same 4 moves as an earlier set, swap the 4th slot with the next
+  // real compatible move from the CBD pool so alternative sets show meaningful variations.
+  const sig = (list: typeof chosen) => [...list].map((x) => x.move.name).sort().join('|');
+  if (previousSignatures.has(sig(chosen))) {
+    const eligibleBackups = ranked
+      .slice(4)
+      .filter((c) => !c.forbidden && c.move.pct >= 3 && !(lean === 'physical' && c.cat === 'special') && !(lean === 'special' && c.cat === 'physical' && !UTILITY_PHYSICAL_FOR_SPECIAL.has(c.move.name)));
+    const targetPool = eligibleBackups.length > 0 ? eligibleBackups : ranked.slice(4).filter((c) => !c.forbidden);
+    for (let offset = 0; offset < targetPool.length; offset += 1) {
+      const replacement = targetPool[(variantIndex - 1 + offset) % targetPool.length];
+      const candidate = [...chosen.slice(0, 3), replacement];
+      if (!previousSignatures.has(sig(candidate))) {
+        chosen[3] = replacement;
+        break;
+      }
+    }
+  }
+
+  return chosen.sort((a, b) => b.move.pct - a.move.pct || a.index - b.index).map((x) => x.move);
+}
+
+/**
+ * Build up to three ranked sets from CBD's per-category usage. Each set pairs an item (base forms)
+ * or distinct spread (megas) with a compatible spread, nature and four moves from the Pokémon's real CBD pool.
  */
 export function buildSets(
   battleRows: CbdBattleRow[],
   names: NameIndex,
-  options: { megaStone: string | null; excludeItems: Set<string> },
+  options: { megaStone: string | null; excludeItems: Set<string>; stats?: StatTable },
 ): Omit<PokemonSets, 'id' | 'teammates'> {
   const moves = usageList(battleRows, 'move', (name) => names.move(name).ko);
   const abilities = usageList(battleRows, 'ability', (name) => names.ability(name));
@@ -209,16 +418,47 @@ export function buildSets(
   const sets: PokemonSet[] = [];
   if (!sparse) {
     const count = options.megaStone ? Math.min(SETS_PER_POKEMON, spreads.length) : Math.min(SETS_PER_POKEMON, items.length);
+    const usedSpreads = new Set<number>();
+    const usedMoveSignatures = new Set<string>();
+    const moveCounts = {
+      physical: moves.filter((m) => names.move(m.name).category === 'physical').length,
+      special: moves.filter((m) => names.move(m.name).category === 'special').length,
+    };
+    const megaSpreadOrder = options.megaStone
+      ? spreads
+          .map((spread, index) => ({ spread, index, score: spreadScore(spread, items[0].name, options.stats, new Set(), index, moveCounts) }))
+          .sort((a, b) => b.score - a.score || a.index - b.index)
+      : [];
+
     for (let k = 0; k < count; k += 1) {
-      const spread = options.megaStone ? spreads[k] : (spreads[k] ?? spreads[0]);
-      const nature = natureForSpread(natures, spread) ?? natures[0];
+      const item = options.megaStone ? items[0] : items[k];
+      let spreadIdx: number;
+      if (options.megaStone) {
+        spreadIdx = megaSpreadOrder[k].index;
+      } else {
+        spreadIdx = spreads
+          .map((spread, index) => ({ index, score: spreadScore(spread, item.name, options.stats, usedSpreads, index, moveCounts) }))
+          .sort((a, b) => b.score - a.score || a.index - b.index)[0].index;
+      }
+      usedSpreads.add(spreadIdx);
+      const spread = spreads[spreadIdx];
+      const nature = natureForSpread(natures, spread, { item: item.name, stats: options.stats }) ?? natures[0];
+      const chosenMoves = selectMovesForSet(moves, names, {
+        item: item.name,
+        spread,
+        nature,
+        stats: options.stats,
+        previousSignatures: usedMoveSignatures,
+        variantIndex: k,
+      });
+      usedMoveSignatures.add([...chosenMoves].map((m) => m.name).sort().join('|'));
       sets.push({
         rank: k + 1,
         ability: abilities[0],
         nature,
         spread,
-        item: options.megaStone ? items[0] : items[k],
-        moves: moves.slice(0, 4),
+        item,
+        moves: chosenMoves,
       });
     }
   }
@@ -331,6 +571,7 @@ export function normalize(input: NormalizeInput): NormalizeResult {
     const built = buildSets(draft.battleRows, names, {
       megaStone: draft.megaStone,
       excludeItems: megaStonesByBase.get(baseId) ?? new Set(),
+      stats: draft.pokemon.stats,
     });
     sets[draft.pokemon.id] = {
       id: draft.pokemon.id,
