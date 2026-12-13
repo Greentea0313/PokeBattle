@@ -69,7 +69,10 @@ export async function handleRecommend(request: Request, env: RecommendEnv, deps:
   const inputIds = input.request.pokemon;
 
   const ip = request.headers.get('cf-connecting-ip') ?? 'local';
-  const rate = await checkRateLimit(kv, await clientKey(ip, env.RATE_LIMIT_SALT ?? 'pokemon-helper'), now());
+  // KV errors (for example the free plan's daily write limit) must not break recommendations: let the request through.
+  const rate = await checkRateLimit(kv, await clientKey(ip, env.RATE_LIMIT_SALT ?? 'pokemon-helper'), now()).catch(
+    () => ({ allowed: true }) as const,
+  );
   if (!rate.allowed) {
     finish({ outcome: 'rate_limited', inputs: inputIds });
     return json(
@@ -81,7 +84,7 @@ export async function handleRecommend(request: Request, env: RecommendEnv, deps:
 
   const key = cacheKey(input.ids, snapshot.version.dataVersion);
   if (!input.request.retry) {
-    const cached = await readCache(kv, key);
+    const cached = await readCache(kv, key).catch(() => null);
     if (cached) {
       finish({ outcome: 'cache_hit', inputs: inputIds });
       return json(reorder(cached, inputIds), 200);
@@ -127,7 +130,7 @@ export async function handleRecommend(request: Request, env: RecommendEnv, deps:
       finish({ outcome: 'fallback', inputs: inputIds, gemini: 'ok', failedRules: ['V-01'] });
       return json(withSparseNotice(fromFallback(inputIds, candidates, snapshot), candidates), 200);
     }
-    await writeCache(kv, key, result);
+    await writeCache(kv, key, result).catch(() => undefined);
     finish({ outcome: 'ai', inputs: inputIds, gemini: 'ok', failedRules: checked.failed, removedSentences: answer.removed });
     return json(result, 200);
   } catch {

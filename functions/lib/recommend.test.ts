@@ -158,6 +158,16 @@ describe('POST /api/recommend', () => {
     expect(daily.body.retryAfter).toBe(11 * 3600 + 50 * 60);
   });
 
+  it('keeps answering when KV fails, e.g. after the daily write limit', async () => {
+    const { answer } = validAnswer(['garchomp']);
+    const t = setup({ reply: ok(answer) });
+    t.kv.get = async () => { throw new Error('KV get failed'); };
+    t.kv.put = async () => { throw new Error('KV put limit exceeded'); };
+    const res = await t.call({ pokemon: ['garchomp'], dataVersion });
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe('ai');
+  });
+
   it('logs no IP address or key (FR-13-03)', async () => {
     const t = setup({ key: undefined });
     await t.call({ pokemon: ['garchomp'], dataVersion }, '203.0.113.99');
