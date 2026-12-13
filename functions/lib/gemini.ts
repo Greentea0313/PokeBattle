@@ -2,6 +2,7 @@
 import type { Prompt } from './prompt';
 
 export const GEMINI_TIMEOUT_MS = 8000;
+export const GEMINI_MAX_OUTPUT_TOKENS = 2048;
 export const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest';
 
 export type GeminiFailure = 'no_key' | 'timeout' | 'rate_limited' | 'server_error' | 'client_error' | 'network' | 'empty';
@@ -28,15 +29,25 @@ export async function callGemini(prompt: Prompt, options: GeminiOptions): Promis
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: prompt.system }] },
         contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
-        generationConfig: { temperature: 0.4, responseMimeType: 'application/json', responseSchema: prompt.schema },
+        generationConfig: {
+          temperature: 0.4,
+          maxOutputTokens: GEMINI_MAX_OUTPUT_TOKENS,
+          thinkingConfig: { thinkingBudget: 0 },
+          responseMimeType: 'application/json',
+          responseSchema: prompt.schema,
+        },
       }),
       signal: controller.signal,
     });
     if (response.status === 429) return { ok: false, reason: 'rate_limited', status: 429 };
     if (response.status >= 500) return { ok: false, reason: 'server_error', status: response.status };
     if (!response.ok) return { ok: false, reason: 'client_error', status: response.status };
-    const body = (await response.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
-    const text = body.candidates?.[0]?.content?.parts?.map((part) => part.text ?? '').join('') ?? '';
+    const body = (await response.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
+    const text =
+      body.candidates?.[0]?.content?.parts
+        ?.filter((part) => !part.thought)
+        .map((part) => part.text ?? '')
+        .join('') ?? '';
     return text ? { ok: true, text } : { ok: false, reason: 'empty' };
   } catch (error) {
     if (controller.signal.aborted) return { ok: false, reason: 'timeout' };

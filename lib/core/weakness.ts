@@ -74,10 +74,11 @@ export function analyzeWeakness(members: readonly WeaknessMember[]): WeaknessSum
       highlight,
     };
   });
+  const severity = (row: TypeRow) => (row.highlight === 'red' ? 2 : row.highlight === 'yellow' ? 1 : 0);
   const danger = (row: TypeRow) => (row.quad * 2 + row.double) * 10 - (row.half + row.quarter + row.immune);
   const warnings = rows
     .filter((row) => row.highlight)
-    .sort((a, b) => danger(b) - danger(a) || TYPES.indexOf(a.type) - TYPES.indexOf(b.type))
+    .sort((a, b) => severity(b) - severity(a) || danger(b) - danger(a) || TYPES.indexOf(a.type) - TYPES.indexOf(b.type))
     .slice(0, 3)
     .map((row) => row.type);
   const solid = rows

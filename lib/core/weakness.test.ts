@@ -56,4 +56,23 @@ describe('analyzeWeakness', () => {
       expect(row(type).quad + row(type).double).toBe(0);
     }
   });
+
+  it('ranks red (unresisted) warnings ahead of yellow warnings even when yellow has higher danger (AR-P3-5)', () => {
+    // Rock: 3× double (a, b, c) + 0 resists → red, danger = 30.
+    // Ice: 2× quad (a, b) + 2 resists (c, d) → yellow, danger = 38.
+    const result = analyzeWeakness([
+      { id: 'a', types: ['dragon', 'flying'], ability: null },
+      { id: 'b', types: ['grass', 'flying'], ability: null },
+      { id: 'c', types: ['fire'], ability: null },
+      { id: 'd', types: ['water'], ability: null },
+      { id: 'e', types: ['normal'], ability: null },
+      { id: 'f', types: ['psychic'], ability: null },
+    ]);
+    const rock = result.rows.find((r) => r.type === 'rock')!;
+    const ice = result.rows.find((r) => r.type === 'ice')!;
+    expect(rock.highlight).toBe('red');
+    expect(ice.highlight).toBe('yellow');
+    expect(result.warnings[0]).toBe('rock');
+    expect(result.warnings).toContain('ice');
+  });
 });

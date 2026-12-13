@@ -4,7 +4,7 @@ import type { Dictionary, Pokemon, PokemonSet, Role } from './types';
 export type AttackStyle = 'physical' | 'special' | 'mixed' | 'none';
 
 const HAZARDS = new Set(['Stealth Rock', 'Spikes', 'Toxic Spikes', 'Sticky Web']);
-const LEAD_TOOLS = new Set(['Fake Out', 'Taunt']);
+const LEAD_TOOLS = new Set(['Fake Out']);
 const SETUP = new Set([
   'Swords Dance', 'Dragon Dance', 'Nasty Plot', 'Calm Mind', 'Bulk Up', 'Quiver Dance', 'Shell Smash',
   'Belly Drum', 'Coil', 'Shift Gear', 'Tidy Up', 'Victory Dance', 'Agility', 'Iron Defense',

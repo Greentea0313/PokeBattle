@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "run_id": "argon-cross-review",
+  "iteration": 2,
+  "agent": "Claude Opus (substituting for Gemini 4 Argon; iteration-2 Maker was Gemini 4 Neon)",
+  "role": "static-review",
+  "base_sha": "e04a22e",
+  "target_sha": "0670589e1f21857af9ed70daa82b7949920c3288",
+  "status": "findings",
+  "created_at": "2026-12-13T13:42:54Z",
+  "findings": [
+    {
+      "id": "AR2-P3-1",
+      "severity": "P3",
+      "file": "functions/lib/gemini.ts",
+      "line": 35,
+      "evidence": "generationConfig now sends thinkingConfig: { thinkingBudget: 0 } and maxOutputTokens: 2048 (line 5) to the alias gemini-flash-latest. Whether the model behind that alias accepts a zero thinking budget is not verified (no live call; GEMINI_API_KEY not registered). The response limits allow about 1,980 Korean characters of text (6 x 150 reason + 300 summary + 3 x (30 + 150) threats + 2 x 120 leads) plus JSON keys and ids, which can approach 2,048 output tokens.",
+      "impact": "If the API rejects the thinking budget (HTTP 400) every request becomes client_error and falls back; if a long answer is cut at the token cap the JSON fails V-01 and also falls back. Either way users would only see fallback teams, with no error surfaced beyond the ops log.",
+      "recommendation": "Keep the change, but verify on the first live call (R4-P2-1) that thinkingBudget 0 is accepted by the aliased model and that status is ai; raise maxOutputTokens to 4096 (latency stays bounded by the 8 s timeout) or make both values configurable so they can be adjusted without a code change."
+    },
+    {
+      "id": "AR2-P4-1",
+      "severity": "P4",
+      "file": "functions/lib/candidates.test.ts",
+      "line": 71,
+      "evidence": "The AR-P3-2 test asserts roleAdjustment only inside if (nonClashingPhysical) and if (nonClashingSpecial). If the fixture stops containing such candidates, the test passes without checking the new +0.5 / +1 rule.",
+      "impact": "The FR-03-07 rule could regress silently after a data refresh.",
+      "recommendation": "Assert that both candidates exist (expect(nonClashingPhysical).toBeDefined()) before checking the values, or build a small fixed fixture for this rule."
+    },
+    {
+      "id": "AR2-P4-2",
+      "severity": "P4",
+      "file": "functions/lib/candidates.ts",
+      "line": 75,
+      "evidence": "skewedStyle is set only when the set of input styles has exactly one element that is physical or special. An input whose style is none (no set data or status-only moves) makes the set size 2, so a [physical, none] pair gets no opposite-style bonus.",
+      "impact": "Edge case only: the FR-03-07 bonus is skipped for inputs without attacking data, which slightly weakens the rule but does not produce wrong teams.",
+      "recommendation": "Ignore none when computing skewedStyle (filter it out before checking size), or record that inputs without attack data intentionally disable the bonus."
+    },
+    {
+      "id": "AR2-P4-3",
+      "severity": "P4",
+      "file": "functions/lib/prompt.ts",
+      "line": 35,
+      "evidence": "Prompt rule 5 still tells the model to use names from each Pokémon's rank-1 set, while V-07 (validator.ts line 190 with allowedNames) now allows only the assigned set (AR-P3-1 decision). Input members are limited to their own assigned set, so with two inputs one input's reason cannot cite the other input's moves.",
+      "impact": "When item clashes push a member to its rank-2 or rank-3 set, sentences citing rank-1 names are removed; more removals mean more V-07 fallbacks. This follows the PM decision and the Maker's recorded assumption, so it is not a defect.",
+      "recommendation": "Watch removedSentences in the ops log after release; if removals are frequent, pass the assigned sets to the prompt or assign sets before building it. Note the input-member scope in SW-04 V-07."
+    }
+  ]
+}
