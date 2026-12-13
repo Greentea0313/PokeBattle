@@ -33,7 +33,7 @@
 | 2 | `✅ DONE (결정·2회차 등록)` | Claude Opus | PM 마감 | 위 PM 결정 기록, P2 미해소로 병합 보류 → 2회차 등록 |
 | 3 | `✅ DONE (SHA: 0670589e1f21857af9ed70daa82b7949920c3288)` | ~~Claude Opus~~ ➡️ Gemini 4 Neon | Maker(2회차) | 대체 모델(Neon)로 2회차 수용 기준 6건 수행 완료 |
 | 4 | `✅ DONE (SHA: a5eb75a)` | ~~Gemini 4 Argon~~ ➡️ Claude Opus | Reviewer(2회차) | Argon 대체 순서(Opus)로 수행. 2회차 Maker(Neon)와 다른 모델이 리뷰함. P1·P2 0건, P3 1건·P4 3건 |
-| 5 | `▶ READY` | Claude Opus | PM 마감 | `main` `--no-ff` 병합, `progress`·`changelog`·직전 완료 Run 정리. 남은 P3·P4는 후속 후보로 기록 |
+| 5 | `🔄 IN_PROGRESS (main 병합 8f419ff)` | Claude Opus | PM 마감 | `main` `--no-ff` 병합, `progress`·`changelog`·직전 완료 Run 정리. 남은 P3·P4는 후속 후보로 기록 |
 
 **2회차 수용 기준** (Base `e04a22e`, 브랜치 `run/8.3-argon-cross-review` 이어서 사용)
 
