@@ -27,6 +27,9 @@ describe('SetPanel (UC-07, AT-08)', () => {
     expect(screen.getByRole('button', { name: '2위 세트 (추천)' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByText(/명랑: 스피드↑ 특수공격↓|: .+↑ .+↓|능력 변화 없음/)).toBeTruthy();
     expect(screen.getAllByRole('checkbox')).toHaveLength(8);
+    expect(screen.getByRole('button', { name: '특성 도움말' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '성격 도움말' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '능력 포인트 도움말' })).toBeTruthy();
   });
 
   it('switches to another set and checks its item against the team (FR-07-06, FR-07-07)', async () => {

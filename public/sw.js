@@ -1,5 +1,5 @@
 // Service worker (FR-11-02, FR-11-03). Bump VERSION when the caching rules change.
-const VERSION = 'v3';
+const VERSION = '0.1.0-M-C.M8.20261201.p8-20261211-7b9f3e21';
 const SHELL_CACHE = `shell-${VERSION}`;
 const STATIC_CACHE = `static-${VERSION}`;
 const SPRITE_CACHE = 'sprites-v1';

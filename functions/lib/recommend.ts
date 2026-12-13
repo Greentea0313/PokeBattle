@@ -1,10 +1,11 @@
 // RecommendHandler (SW-04 그림 2-8·2-15): input → rate limit → cache → candidates → Gemini → validation → response.
 import { FALLBACK_NOTICE, type Recommendation, type RecommendError, type TeamMember } from '../../lib/core/recommendation';
+import { recordGeminiOutcome } from './alert';
 import { cacheKey, readCache, writeCache } from './cache';
 import { scoreCandidates, type Candidate } from './candidates';
 import { loadSnapshot, type Snapshot } from './data';
 import { buildFallback } from './fallback';
-import { callGemini, type GeminiResult } from './gemini';
+import { callGemini, parseGeminiTuning, type GeminiResult } from './gemini';
 import { checkInput } from './input';
 import { MemoryKv, type KvStore } from './kv';
 import { consoleSink, type OpsEvent, type OpsSink } from './ops';
@@ -16,6 +17,12 @@ import { validateAnswer } from './validator';
 export interface RecommendEnv {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
+  /** Optional override for output token cap (default 4096, AR2-P3-1). */
+  GEMINI_MAX_OUTPUT_TOKENS?: string;
+  /** Optional override for thinkingBudget (default '0', or 'off' to omit thinkingConfig, AR2-P3-1). */
+  GEMINI_THINKING_BUDGET?: string;
+  /** Secret Discord webhook URL for consecutive Gemini failure alerts (FR-13-02). */
+  DISCORD_WEBHOOK_URL?: string;
   /** Salt for hashing client addresses in the rate limiter. */
   RATE_LIMIT_SALT?: string;
   /** Workers KV binding for the rate limiter and the response cache. */
@@ -28,6 +35,10 @@ export interface RecommendDeps {
   now?: () => number;
   log?: OpsSink;
   geminiTimeoutMs?: number;
+  /** Optional isolate fallback KV for tests when RECOMMEND_KV errors. */
+  fallbackKv?: KvStore;
+  /** Cloudflare Pages waitUntil hook for non-blocking webhook alerts. */
+  waitUntil?: (promise: Promise<unknown>) => void;
 }
 
 export const MAX_RESPONSE_BYTES = 20 * 1024;
@@ -70,12 +81,15 @@ export async function handleRecommend(request: Request, env: RecommendEnv, deps:
   const inputIds = input.request.pokemon;
 
   const ip = request.headers.get('cf-connecting-ip') ?? 'local';
-  // KV errors (for example the free plan's daily write limit) must not break recommendations: let the request through.
-  const rate = await checkRateLimit(kv, await clientKey(ip, env.RATE_LIMIT_SALT ?? 'pokemon-helper'), now()).catch(
-    () => ({ allowed: true }) as const,
-  );
+  const client = await clientKey(ip, env.RATE_LIMIT_SALT ?? 'pokemon-helper');
+  let kvFallback = false;
+  // KV errors (for example the free plan's daily write limit) fall back to per-isolate memory so recommendations keep working (R4-P4-2).
+  const rate = await checkRateLimit(kv, client, now()).catch(async () => {
+    kvFallback = true;
+    return checkRateLimit(deps.fallbackKv ?? isolateKv, client, now());
+  });
   if (!rate.allowed) {
-    finish({ outcome: 'rate_limited', inputs: inputIds });
+    finish({ outcome: 'rate_limited', inputs: inputIds, ...(kvFallback ? { kvFallback: true } : {}) });
     return json(
       { error: 'rate_limited', message: `요청이 많아요. ${rate.retryAfter}초 뒤에 다시 시도해 주세요.`, retryAfter: rate.retryAfter },
       429,
@@ -85,9 +99,12 @@ export async function handleRecommend(request: Request, env: RecommendEnv, deps:
 
   const key = cacheKey(input.ids, snapshot.version.dataVersion);
   if (!input.request.retry) {
-    const cached = await readCache(kv, key).catch(() => null);
+    const cached = await readCache(kv, key).catch(() => {
+      kvFallback = true;
+      return null;
+    });
     if (cached) {
-      finish({ outcome: 'cache_hit', inputs: inputIds });
+      finish({ outcome: 'cache_hit', inputs: inputIds, ...(kvFallback ? { kvFallback: true } : {}) });
       return json(reorder(cached, inputIds), 200);
     }
   }
@@ -95,19 +112,29 @@ export async function handleRecommend(request: Request, env: RecommendEnv, deps:
   try {
     const candidates = scoreCandidates(inputIds, snapshot, snapshot.scoring);
     const prompt = buildPrompt(inputIds, candidates, snapshot);
+    const tuning = parseGeminiTuning(env);
     const gemini: GeminiResult = await callGemini(prompt, {
       apiKey: env.GEMINI_API_KEY,
       model: env.GEMINI_MODEL,
       fetchImpl: deps.fetchImpl,
       timeoutMs: deps.geminiTimeoutMs,
+      ...tuning,
     });
+    const alertPromise = recordGeminiOutcome(kv, gemini.ok ? { ok: true } : { ok: false, reason: gemini.reason }, {
+      webhookUrl: env.DISCORD_WEBHOOK_URL,
+      nowMs: now(),
+      fetchImpl: deps.fetchImpl,
+    });
+    if (deps.waitUntil) deps.waitUntil(alertPromise);
+    else await alertPromise;
+
     if (!gemini.ok) {
-      finish({ outcome: 'fallback', inputs: inputIds, gemini: gemini.reason });
+      finish({ outcome: 'fallback', inputs: inputIds, gemini: gemini.reason, ...(kvFallback ? { kvFallback: true } : {}) });
       return json(withSparseNotice(fromFallback(inputIds, candidates, snapshot), candidates), 200);
     }
     const checked = validateAnswer(gemini.text, inputIds, candidates, snapshot);
     if (!checked.ok) {
-      finish({ outcome: 'fallback', inputs: inputIds, gemini: 'ok', failedRules: checked.failed });
+      finish({ outcome: 'fallback', inputs: inputIds, gemini: 'ok', failedRules: checked.failed, ...(kvFallback ? { kvFallback: true } : {}) });
       return json(withSparseNotice(fromFallback(inputIds, candidates, snapshot), candidates), 200);
     }
     const { answer } = checked;
@@ -130,14 +157,23 @@ export async function handleRecommend(request: Request, env: RecommendEnv, deps:
       candidates,
     );
     if (new TextEncoder().encode(JSON.stringify(result)).length > MAX_RESPONSE_BYTES) {
-      finish({ outcome: 'fallback', inputs: inputIds, gemini: 'ok', failedRules: ['V-01'] });
+      finish({ outcome: 'fallback', inputs: inputIds, gemini: 'ok', failedRules: ['V-01'], ...(kvFallback ? { kvFallback: true } : {}) });
       return json(withSparseNotice(fromFallback(inputIds, candidates, snapshot), candidates), 200);
     }
-    await writeCache(kv, key, result).catch(() => undefined);
-    finish({ outcome: 'ai', inputs: inputIds, gemini: 'ok', failedRules: checked.failed, removedSentences: answer.removed });
+    await writeCache(kv, key, result).catch(() => {
+      kvFallback = true;
+    });
+    finish({
+      outcome: 'ai',
+      inputs: inputIds,
+      gemini: 'ok',
+      failedRules: checked.failed,
+      removedSentences: answer.removed,
+      ...(kvFallback ? { kvFallback: true } : {}),
+    });
     return json(result, 200);
   } catch {
-    finish({ outcome: 'error', inputs: inputIds });
+    finish({ outcome: 'error', inputs: inputIds, ...(kvFallback ? { kvFallback: true } : {}) });
     return json({ error: 'internal', message: '추천을 만들지 못했어요. 잠시 뒤에 다시 시도해 주세요.' }, 500);
   }
 }

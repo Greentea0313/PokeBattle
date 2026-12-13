@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { checklistKey, readChecklist, writeChecklist } from '@/lib/client/checklist';
 import { loadSetFile } from '@/lib/client/setsClient';
+import { ABILITY_EFFECTS } from '@/lib/core/abilityModifier';
 import { josa } from '@/lib/core/hangul';
-import { focusText, natureText } from '@/lib/core/statLabels';
-import type { ClientSetFile, TypeName } from '@/lib/core/types';
+import { focusText, natureText, STAT_LABELS } from '@/lib/core/statLabels';
+import type { ClientSetFile, NatureUsage, TypeName } from '@/lib/core/types';
+import GlossaryTooltip, { abilityGlossaryText, type GlossaryTermKey } from './GlossaryTooltip';
 import TypeBadge from './TypeBadge';
 
 interface Props {
@@ -69,10 +71,18 @@ export default function SetPanel({ memberId, setRank, inputIds, dataVersion, meg
     );
   }
 
-  const rows: { id: string; step: string; label: React.ReactNode; pct: number; note?: string }[] = [
-    { id: 'ability', step: '특성', label: set.ability.ko, pct: set.ability.pct },
-    { id: 'nature', step: '성격', label: natureText(set.nature), pct: set.nature.pct },
-    { id: 'spread', step: '능력 포인트', label: focusText(set.spread.focus), pct: set.spread.pct, note: '이 배분을 쓰는 비율' },
+  const natureDetail = (nature: NatureUsage) => {
+    if (!nature.up || !nature.down) return `${nature.ko}: 능력치 보정이 없는 성격이에요.`;
+    const up = STAT_LABELS[nature.up];
+    const down = STAT_LABELS[nature.down];
+    return `${nature.ko}: ${up}${josa(up, '가', '이')} 10% 오르고 ${down}${josa(down, '가', '이')} 10% 내려가요.`;
+  };
+  const abilityDetail = abilityGlossaryText(set.ability.name) ?? ABILITY_EFFECTS[set.ability.name]?.note;
+
+  const rows: { id: string; step: string; help?: { term: GlossaryTermKey; detail?: string }; label: React.ReactNode; pct: number; note?: string }[] = [
+    { id: 'ability', step: '특성', help: { term: 'ability', detail: abilityDetail }, label: set.ability.ko, pct: set.ability.pct },
+    { id: 'nature', step: '성격', help: { term: 'nature', detail: natureDetail(set.nature) }, label: natureText(set.nature), pct: set.nature.pct },
+    { id: 'spread', step: '능력 포인트', help: { term: 'spread' }, label: focusText(set.spread.focus), pct: set.spread.pct, note: '이 배분을 쓰는 비율' },
     {
       id: 'item',
       step: '지닌물건',
@@ -115,7 +125,10 @@ export default function SetPanel({ memberId, setRank, inputIds, dataVersion, meg
             <label className="flex min-w-0 items-center gap-2">
               <input type="checkbox" checked={checked.has(row.id)} onChange={() => toggle(row.id)} className="h-4 w-4 shrink-0 accent-primary" />
               <span className={`min-w-0 flex-1 ${checked.has(row.id) ? 'text-content-muted line-through' : ''}`}>
-                <span className="flex flex-wrap items-center gap-1">{row.label}</span>
+                <span className="flex flex-wrap items-center gap-1">
+                  {row.label}
+                  {row.help && <GlossaryTooltip term={row.help.term} detail={row.help.detail} />}
+                </span>
                 <UsageBar pct={row.pct} note={row.note} />
               </span>
             </label>
