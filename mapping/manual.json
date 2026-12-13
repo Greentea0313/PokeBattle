@@ -1,0 +1,38 @@
+{
+  "_comment": "Manual name mapping (FR-12-04, FR-12-06). Keys are CBD English names. 'identifier' points a CBD name at a PokeAPI pokemon identifier; 'ko' sets the Korean name when PokeAPI and the naming rules have none. Rerun the CLI after editing.",
+  "pokemon": {
+    "Basculegion-F": {
+      "identifier": "basculegion-female"
+    },
+    "Indeedee-F": {
+      "identifier": "indeedee-female"
+    },
+    "Meowstic-F": {
+      "identifier": "meowstic-female"
+    },
+    "Maushold-Four": {
+      "identifier": "maushold-family-of-four"
+    },
+    "Squawkabilly-Yellow": {
+      "identifier": "squawkabilly-yellow-plumage",
+      "ko": "시비꼬(옐로페더)",
+      "note": "PokeAPI has no Korean form name; official Korean label needs confirmation"
+    },
+    "Tauros-Paldea-Aqua": {
+      "identifier": "tauros-paldea-aqua-breed"
+    },
+    "Tauros-Paldea-Blaze": {
+      "identifier": "tauros-paldea-blaze-breed"
+    },
+    "Tauros-Paldea-Combat": {
+      "identifier": "tauros-paldea-combat-breed"
+    },
+    "Vivillon-Fancy": {
+      "identifier": "vivillon",
+      "note": "Wing pattern does not matter in battle"
+    }
+  },
+  "moves": {},
+  "items": {},
+  "abilities": {}
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "run_id": "r2-data",
+  "iteration": 1,
+  "agent": "Claude Opus (PM self-review, same session as Maker)",
+  "role": "static-review",
+  "base_sha": "763c27c44b0d45de3e387e2161b20ae118d17c6e",
+  "target_sha": "12dd46401a19c010aded80c58bb05a8c9347484b",
+  "status": "findings",
+  "created_at": "2026-12-13T11:27:00Z",
+  "findings": [
+    {
+      "id": "R2-P3-1",
+      "severity": "P3",
+      "file": ".gitignore",
+      "line": 23,
+      "evidence": "data/raw/ is git-ignored; only data/raw-manifest.json (URL, fetch time, SHA-256, size per file) is committed. FR-12-02 asks for raw snapshots to be kept in the repository.",
+      "impact": "The CBD rules forbid permanent mirrors and redistribution of raw data, which conflicts with committing raw responses. The manifest keeps traceability, but a fresh clone cannot rebuild data/*.json without fetching again.",
+      "recommendation": "Keep the current split (decision recorded in docs/handoff.md) and have the user confirm it; if the repository ever gets a public remote, the raw cache must stay out of it."
+    },
+    {
+      "id": "R2-P3-2",
+      "severity": "P3",
+      "file": "scripts/data/names.mts",
+      "line": 197,
+      "evidence": "50 Korean names (new megas such as 메가한카리아스Z, Hisuian forms, Paldean Tauros breeds, female forms) are built from naming patterns because PokeAPI has no Korean text for them yet; Squawkabilly-Yellow uses a manual name marked as unconfirmed (mapping/manual.json line 16). All are listed under 'generated' in data/mapping-report.json.",
+      "impact": "FR-07-02 requires official in-game Korean names. The patterns follow the official scheme, but individual names are not verified against the game.",
+      "recommendation": "Have the librarian role (Gemini 3.8 Flash) or the user check the generated list against the game and move any correction into mapping/manual.json (FR-12-06)."
+    },
+    {
+      "id": "R2-P3-3",
+      "severity": "P3",
+      "file": "scripts/data/normalize.mts",
+      "line": 215,
+      "evidence": "CBD publishes per-category usage only (moves, items, natures, spreads), not complete sets, so set k combines the k-th item or spread with the top four moves and a nature that fits the spread. Mega entries also inherit the base form's move and nature usage because CBD merges them.",
+      "impact": "A displayed set is a combination of the most used options, not necessarily one that a top player used as a whole.",
+      "recommendation": "In R5 label sets as '많이 쓰는 선택' and keep per-item usage bars visible (FR-07-05) so users see the individual shares."
+    },
+    {
+      "id": "R2-P4-1",
+      "severity": "P4",
+      "file": "scripts/data/http.mts",
+      "line": 65,
+      "evidence": "getBinary (sprites) does not add a record to RawStore.records, so sprite downloads are absent from data/raw-manifest.json.",
+      "impact": "Sprite provenance is only implied by the URL pattern in adapters/pokeapi.mts.",
+      "recommendation": "Optional: record sprite URLs and hashes if provenance of image files is needed for the report."
+    }
+  ]
+}

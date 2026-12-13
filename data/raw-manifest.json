@@ -1,0 +1,3806 @@
+{
+ "note": "Raw source responses live in data/raw/ (git-ignored, not redistributed). This list records what was used.",
+ "files": [
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Abomasnow?season=M8",
+   "file": "cbd/M8/battle/abomasnow.json",
+   "fetchedAt": "unknown",
+   "sha256": "ad7afde1c594dcb7092945659c449ba41ca339a0ad09b2dd31e1ae1e0255aa38",
+   "bytes": 14821
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Absol?season=M8",
+   "file": "cbd/M8/battle/absol.json",
+   "fetchedAt": "unknown",
+   "sha256": "ecff8f2243a8eadf49c0d70fb4037c86e88de6135d8a04c854c307e37a8846d2",
+   "bytes": 14826
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Aegislash?season=M8",
+   "file": "cbd/M8/battle/aegislash.json",
+   "fetchedAt": "unknown",
+   "sha256": "2323f0e018614cfefad28c007ee5f61248e307d6316ef53689df8b2061ab4d1d",
+   "bytes": 14528
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Aerodactyl?season=M8",
+   "file": "cbd/M8/battle/aerodactyl.json",
+   "fetchedAt": "unknown",
+   "sha256": "e2ac8a13c6fc6bef0bcfd52347e8b81ff9fc2eb2d1472ca2729b039abcba568c",
+   "bytes": 15162
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Aggron?season=M8",
+   "file": "cbd/M8/battle/aggron.json",
+   "fetchedAt": "unknown",
+   "sha256": "82802a3314c60aa8d22dde3e4f1790995b25b0e7f3c9c60e41cc31d81bc09cda",
+   "bytes": 14939
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Alakazam?season=M8",
+   "file": "cbd/M8/battle/alakazam.json",
+   "fetchedAt": "unknown",
+   "sha256": "d6b23f16168dd838ea4720bb277c4371ad31546f8d7f95c654d015a60e597d83",
+   "bytes": 15053
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Alcremie?season=M8",
+   "file": "cbd/M8/battle/alcremie.json",
+   "fetchedAt": "unknown",
+   "sha256": "a63aeec773bf4c635bd89d6eead517f41a183bee78057bad3a09d83102e23b12",
+   "bytes": 14779
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Altaria?season=M8",
+   "file": "cbd/M8/battle/altaria.json",
+   "fetchedAt": "unknown",
+   "sha256": "70f0b6c17c3f2a4d41cbd7ee62f5e632818969525fe9a6ae5f9d2567fd7bb8f2",
+   "bytes": 14730
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Ampharos?season=M8",
+   "file": "cbd/M8/battle/ampharos.json",
+   "fetchedAt": "unknown",
+   "sha256": "fbe678bb4410d3472ec00d6a1a09609ce171e582b40b39d515711a1638de5b21",
+   "bytes": 14753
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Annihilape?season=M8",
+   "file": "cbd/M8/battle/annihilape.json",
+   "fetchedAt": "unknown",
+   "sha256": "88aa6878f6b6c6bfd9d72c253183fead3da476702f1e1371cd880d15528109df",
+   "bytes": 15099
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Appletun?season=M8",
+   "file": "cbd/M8/battle/appletun.json",
+   "fetchedAt": "unknown",
+   "sha256": "7efd4943527f8bef19ec58988ce9ce29cf52fd47e425b01796d656e3cb76aca0",
+   "bytes": 15033
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Araquanid?season=M8",
+   "file": "cbd/M8/battle/araquanid.json",
+   "fetchedAt": "unknown",
+   "sha256": "802dc025ce5e4357ba3033ff544f06ac12449958f2a44ecd02633e3d8b419530",
+   "bytes": 14767
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Arbok?season=M8",
+   "file": "cbd/M8/battle/arbok.json",
+   "fetchedAt": "unknown",
+   "sha256": "c23e6b91b700929dc0ca842211cd764e13e6f16e591707f36d2fa308ad6133e0",
+   "bytes": 14872
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Arboliva?season=M8",
+   "file": "cbd/M8/battle/arboliva.json",
+   "fetchedAt": "unknown",
+   "sha256": "32f9c6d0054d0848c804ef9a589abb544dc55f90c18d81a7f5eed70571d9e7c1",
+   "bytes": 14775
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Arcanine?season=M8",
+   "file": "cbd/M8/battle/arcanine.json",
+   "fetchedAt": "unknown",
+   "sha256": "dd77319de500df9f07d0e41e89b9d292c0a139b09f9e638ed48fa3d4a66aac4a",
+   "bytes": 15061
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Arcanine-Hisui?season=M8",
+   "file": "cbd/M8/battle/arcaninehisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "323e9177a7873fce4996d93a02790dc713eaac57bc2837fbb7b4d6b513b9c348",
+   "bytes": 15341
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Archaludon?season=M8",
+   "file": "cbd/M8/battle/archaludon.json",
+   "fetchedAt": "unknown",
+   "sha256": "2d2f62699133168a043d9e0b2e55804462d12b7e2c3663ecab33bb31d4eefaee",
+   "bytes": 15069
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Ariados?season=M8",
+   "file": "cbd/M8/battle/ariados.json",
+   "fetchedAt": "unknown",
+   "sha256": "d5b581c573a26082caf4a52ff3b7d77850da2ee9fd0760285f944adae0b5196a",
+   "bytes": 14996
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Armarouge?season=M8",
+   "file": "cbd/M8/battle/armarouge.json",
+   "fetchedAt": "unknown",
+   "sha256": "dd3f6ffb654d2fbb4d6f6c2276d45646c79d15e5fde2f93c984b4b883d9d873d",
+   "bytes": 14770
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Aromatisse?season=M8",
+   "file": "cbd/M8/battle/aromatisse.json",
+   "fetchedAt": "unknown",
+   "sha256": "4a717d262caa6ef7ecb4f8d8486ec4f1a5fa8709e57d317b9b2c73a738466872",
+   "bytes": 14907
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Audino?season=M8",
+   "file": "cbd/M8/battle/audino.json",
+   "fetchedAt": "unknown",
+   "sha256": "278f1135e894da529956b68a9e9a2376a82989cb7bcab456d621cf06fdc202a3",
+   "bytes": 14929
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Aurorus?season=M8",
+   "file": "cbd/M8/battle/aurorus.json",
+   "fetchedAt": "unknown",
+   "sha256": "d8f1ad5afad98e5f0c94eca4f9f137ad64d4ce33ebcff7c54771a7c491325876",
+   "bytes": 14738
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Avalugg?season=M8",
+   "file": "cbd/M8/battle/avalugg.json",
+   "fetchedAt": "unknown",
+   "sha256": "a1a08a7240bc386f34b449bec12385685a63a8feaf0922d3b4d77fa6a05a20a5",
+   "bytes": 15001
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Avalugg-Hisui?season=M8",
+   "file": "cbd/M8/battle/avalugghisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "500d4cbcf606e600573e307d7046e8110025a75a5f2f0e77a68948bcd23dbb53",
+   "bytes": 15330
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Azumarill?season=M8",
+   "file": "cbd/M8/battle/azumarill.json",
+   "fetchedAt": "unknown",
+   "sha256": "491329ccae9dd61b87417165c5676cfadf4282b7445dd38124fb25565b4f8a0c",
+   "bytes": 15051
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Banette?season=M8",
+   "file": "cbd/M8/battle/banette.json",
+   "fetchedAt": "unknown",
+   "sha256": "36c928fb96cb6ad3605fdeb6c98482c418ccb416866fcd37fb1a931ed60f2c75",
+   "bytes": 14916
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Barbaracle?season=M8",
+   "file": "cbd/M8/battle/barbaracle.json",
+   "fetchedAt": "unknown",
+   "sha256": "9f38664506d4b954d96a088506d66bb4c0ea124fef67a763498e84b61586967f",
+   "bytes": 15176
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Basculegion?season=M8",
+   "file": "cbd/M8/battle/basculegion.json",
+   "fetchedAt": "unknown",
+   "sha256": "91bc6916c4903452e26241882b27d92ba54c9fba30f332210ad61ac90e6e500c",
+   "bytes": 15166
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Basculegion-F?season=M8",
+   "file": "cbd/M8/battle/basculegionf.json",
+   "fetchedAt": "unknown",
+   "sha256": "a67e92b1d538b99d4ab357981e1b28c1a544c00c9febd234cd41ff793086a804",
+   "bytes": 15320
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Bastiodon?season=M8",
+   "file": "cbd/M8/battle/bastiodon.json",
+   "fetchedAt": "unknown",
+   "sha256": "503c5400cd0f07e659120d50c013fb4857eb9874dc67b08edf0af7224b779308",
+   "bytes": 14807
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Baxcalibur?season=M8",
+   "file": "cbd/M8/battle/baxcalibur.json",
+   "fetchedAt": "unknown",
+   "sha256": "1c7bba9e9e556d1cd32d434af1ad9630543a3bae7b3316f3d7b95c4dd0d8b60f",
+   "bytes": 14856
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Beartic?season=M8",
+   "file": "cbd/M8/battle/beartic.json",
+   "fetchedAt": "unknown",
+   "sha256": "95a0189f36fcda3d0182cad411e9666682e67a94622d020487deb5e98f5098b7",
+   "bytes": 15019
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Beedrill?season=M8",
+   "file": "cbd/M8/battle/beedrill.json",
+   "fetchedAt": "unknown",
+   "sha256": "db7ef9e77e0e16ab0dc12984265eda3c5cfdc78a47b0f9c7a635ae5900529ccf",
+   "bytes": 14763
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Bellibolt?season=M8",
+   "file": "cbd/M8/battle/bellibolt.json",
+   "fetchedAt": "unknown",
+   "sha256": "5c0a435bbc8187af8911363e99947a886e9cc123a5688e04f63574fc88c60b5c",
+   "bytes": 15032
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Blastoise?season=M8",
+   "file": "cbd/M8/battle/blastoise.json",
+   "fetchedAt": "unknown",
+   "sha256": "3ad7c5045f3c4a1c8bef4ea28350c801266bfd34e2ce82fa16f08e79e8889f16",
+   "bytes": 14784
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Blaziken?season=M8",
+   "file": "cbd/M8/battle/blaziken.json",
+   "fetchedAt": "unknown",
+   "sha256": "20b16c0e69016b136f0a9a7e41a24a9ee874455037f1bb8553c1dc9b02e75222",
+   "bytes": 14730
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Camerupt?season=M8",
+   "file": "cbd/M8/battle/camerupt.json",
+   "fetchedAt": "unknown",
+   "sha256": "8b0249b1dd5fe9f8cdace93b8cf445b295a0f8e431382705d25a7789a0d588ab",
+   "bytes": 15050
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Castform?season=M8",
+   "file": "cbd/M8/battle/castform.json",
+   "fetchedAt": "unknown",
+   "sha256": "f343631d878388cb8da54a1a8d356528396159a237d25dd2aaf5710616fd373a",
+   "bytes": 14491
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Ceruledge?season=M8",
+   "file": "cbd/M8/battle/ceruledge.json",
+   "fetchedAt": "unknown",
+   "sha256": "b977bd2e8bfd1add93470eedbb98846fcb4c9551241568408007c66064975f4b",
+   "bytes": 14794
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Chandelure?season=M8",
+   "file": "cbd/M8/battle/chandelure.json",
+   "fetchedAt": "unknown",
+   "sha256": "833b4d05a0855c1046985b78c0d1a4d2e56153c2da3915bd4ee714f6df8eec6a",
+   "bytes": 15161
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Charizard?season=M8",
+   "file": "cbd/M8/battle/charizard.json",
+   "fetchedAt": "unknown",
+   "sha256": "2f40f73d52ed4abc6ded435e63407aed59016eb16d4ac0b41f0e2fc4e1a1cfbe",
+   "bytes": 14741
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Chesnaught?season=M8",
+   "file": "cbd/M8/battle/chesnaught.json",
+   "fetchedAt": "unknown",
+   "sha256": "fcf89114522a3bc80d6ec362e816496c7c5f78d844a015d8568abf307a09ad3a",
+   "bytes": 14890
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Chimecho?season=M8",
+   "file": "cbd/M8/battle/chimecho.json",
+   "fetchedAt": "unknown",
+   "sha256": "7782ea882ab692f1abce6099224825465a938765313b9479356814fc296fc981",
+   "bytes": 14500
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Cinderace?season=M8",
+   "file": "cbd/M8/battle/cinderace.json",
+   "fetchedAt": "unknown",
+   "sha256": "91486279a3d110f8b44f4894f4068216bed5f63c88de2ec5facd4f5b57fd75e0",
+   "bytes": 14772
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Clawitzer?season=M8",
+   "file": "cbd/M8/battle/clawitzer.json",
+   "fetchedAt": "unknown",
+   "sha256": "74b1d46f6ba05472372c78cc78a4cd702976488cb24aaee58df46e6c9dcc3405",
+   "bytes": 14556
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Clefable?season=M8",
+   "file": "cbd/M8/battle/clefable.json",
+   "fetchedAt": "unknown",
+   "sha256": "a62eba371acfc300a46884e804453355056ebbb265f0d523da75bed4a585bf29",
+   "bytes": 14997
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Cofagrigus?season=M8",
+   "file": "cbd/M8/battle/cofagrigus.json",
+   "fetchedAt": "unknown",
+   "sha256": "79257b1058ad221a6358db273849c14c8e37ac7ab7370f0d5e42077414744422",
+   "bytes": 14603
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Conkeldurr?season=M8",
+   "file": "cbd/M8/battle/conkeldurr.json",
+   "fetchedAt": "unknown",
+   "sha256": "d0f35a4ab98bf03767e02e35960cf4f71745f0dea8550124c3c236ce85a01d84",
+   "bytes": 15167
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Corviknight?season=M8",
+   "file": "cbd/M8/battle/corviknight.json",
+   "fetchedAt": "unknown",
+   "sha256": "2fd21b75c50f9055245fe162d17a9cebdb3cb15a03b6754236b464678886d042",
+   "bytes": 15137
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Crabominable?season=M8",
+   "file": "cbd/M8/battle/crabominable.json",
+   "fetchedAt": "unknown",
+   "sha256": "7ff1988ebf06fe0bfbc7f2a70cc7bb1150f6b69907c2e8ffa1f80ddf00472288",
+   "bytes": 15295
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Decidueye?season=M8",
+   "file": "cbd/M8/battle/decidueye.json",
+   "fetchedAt": "unknown",
+   "sha256": "1710441548d966ca68ccdb13b925128cc8ecbc51f3fb533acd412786eebe2a6e",
+   "bytes": 14820
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Decidueye-Hisui?season=M8",
+   "file": "cbd/M8/battle/decidueyehisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "33dce20e92f7ea6ab2e515fbba99f3638f6da93acfad6d391a4c433013856ae0",
+   "bytes": 15153
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Dedenne?season=M8",
+   "file": "cbd/M8/battle/dedenne.json",
+   "fetchedAt": "unknown",
+   "sha256": "1f6ac2a76d5d47bc208f8c94b7138fea9332c33523096b5d865a11fc6e711a4a",
+   "bytes": 14993
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Delphox?season=M8",
+   "file": "cbd/M8/battle/delphox.json",
+   "fetchedAt": "unknown",
+   "sha256": "ef3035840d691586c0d5b0a5045f7c6ed50942a6ad6b6626f8e8936665c31ace",
+   "bytes": 14655
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Diggersby?season=M8",
+   "file": "cbd/M8/battle/diggersby.json",
+   "fetchedAt": "unknown",
+   "sha256": "f67bd390605f40a6aad99adbccf74c2559f8f0ef4420f103eb225d1994a2643a",
+   "bytes": 15099
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Ditto?season=M8",
+   "file": "cbd/M8/battle/ditto.json",
+   "fetchedAt": "unknown",
+   "sha256": "e9c1056046cbb4438b9cae221cc75421db71c7cdf67d92a45f0dbe71b5d22785",
+   "bytes": 12107
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Dragalge?season=M8",
+   "file": "cbd/M8/battle/dragalge.json",
+   "fetchedAt": "unknown",
+   "sha256": "f3747bcae55b732d2bec5fa1471bfda641341b886b41d5a5b1868ddf3ae12deb",
+   "bytes": 14976
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Dragapult?season=M8",
+   "file": "cbd/M8/battle/dragapult.json",
+   "fetchedAt": "unknown",
+   "sha256": "c801670be19efc1ddedd31bee998ee8e8c1758123ac068feed8563bd56266171",
+   "bytes": 15079
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Dragonite?season=M8",
+   "file": "cbd/M8/battle/dragonite.json",
+   "fetchedAt": "unknown",
+   "sha256": "2d5df41d3f9196d065d57241e8fb3ee29eff3b166ab29178e5008a928fe5d3dc",
+   "bytes": 14789
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Drampa?season=M8",
+   "file": "cbd/M8/battle/drampa.json",
+   "fetchedAt": "unknown",
+   "sha256": "10e615ad129ab4bfaee70b005e9969347309c9a963f7664559e9ed791151aa54",
+   "bytes": 14933
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Eelektross?season=M8",
+   "file": "cbd/M8/battle/eelektross.json",
+   "fetchedAt": "unknown",
+   "sha256": "73adf7276625d381e83fb0f988f1a9a052751c09c500eaa4fc01e94fef2fcc73",
+   "bytes": 14595
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Emboar?season=M8",
+   "file": "cbd/M8/battle/emboar.json",
+   "fetchedAt": "unknown",
+   "sha256": "58f428a4f65bd44a2aa2bb82e9c6d6d68153c3c64cb4500da14c5578062eac49",
+   "bytes": 14659
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Emolga?season=M8",
+   "file": "cbd/M8/battle/emolga.json",
+   "fetchedAt": "unknown",
+   "sha256": "5d51c9a616603171cfbc5c596a4f0703ac692360ffe336b1ec160fba7d66cf40",
+   "bytes": 14621
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Empoleon?season=M8",
+   "file": "cbd/M8/battle/empoleon.json",
+   "fetchedAt": "unknown",
+   "sha256": "e97ba5842f168e5a4063a53b8f23922da536fef7e9b8063a176580b8127639cb",
+   "bytes": 14711
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Espathra?season=M8",
+   "file": "cbd/M8/battle/espathra.json",
+   "fetchedAt": "unknown",
+   "sha256": "80ac831d771c6c4d28007756580d5ff0562ef511656c0f4e32ce922232203389",
+   "bytes": 15002
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Espeon?season=M8",
+   "file": "cbd/M8/battle/espeon.json",
+   "fetchedAt": "unknown",
+   "sha256": "a1d3436357a04d6e2c0726e62ad18f84153d5c0b3ec034bf1048ef1a7a57241f",
+   "bytes": 14659
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Excadrill?season=M8",
+   "file": "cbd/M8/battle/excadrill.json",
+   "fetchedAt": "unknown",
+   "sha256": "6c6865ec079c4a21d1c480ae93d841d046c3933071a7b3454fc63d652dd79998",
+   "bytes": 15066
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Falinks?season=M8",
+   "file": "cbd/M8/battle/falinks.json",
+   "fetchedAt": "unknown",
+   "sha256": "11b5fb2a8328c3fbba7069cd870d85540793afa23634350921068f8d31824e4a",
+   "bytes": 14738
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Farfetch%E2%80%99d?season=M8",
+   "file": "cbd/M8/battle/farfetchd.json",
+   "fetchedAt": "unknown",
+   "sha256": "8265df09ea6acbc30fed025af8b7f70fe50dc322ec7b252df4dc8a9edd15311d",
+   "bytes": 15260
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Farigiraf?season=M8",
+   "file": "cbd/M8/battle/farigiraf.json",
+   "fetchedAt": "unknown",
+   "sha256": "75f1652d45fe53bc87522a96b058d6a6492f127735e38d0839246ae9ef759991",
+   "bytes": 15117
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Feraligatr?season=M8",
+   "file": "cbd/M8/battle/feraligatr.json",
+   "fetchedAt": "unknown",
+   "sha256": "a3de9150481df362a9ddb44556cf34eb81dc30d4cba75fdb052b5da571f391ac",
+   "bytes": 14891
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Flapple?season=M8",
+   "file": "cbd/M8/battle/flapple.json",
+   "fetchedAt": "unknown",
+   "sha256": "d8e7f4ceb1b92e485aaacdbf5c76ca59ef8e99076e47349081954b81fc0d7297",
+   "bytes": 14981
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Flareon?season=M8",
+   "file": "cbd/M8/battle/flareon.json",
+   "fetchedAt": "unknown",
+   "sha256": "6c9d0021042be3a1f18f8218ecfa7aa70fb430141e1cbbe445218ac5abf89fd4",
+   "bytes": 14697
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Floette-Eternal?season=M8",
+   "file": "cbd/M8/battle/floetteeternal.json",
+   "fetchedAt": "unknown",
+   "sha256": "3797959920719030e412ab67c275ea4d29df7d85e86fcec7813455825e51ecde",
+   "bytes": 15081
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Florges?season=M8",
+   "file": "cbd/M8/battle/florges.json",
+   "fetchedAt": "unknown",
+   "sha256": "ecb4fe8d068e3ad44bc54aa03ca37e0c69007b09d692c64144515e97bddef40e",
+   "bytes": 14728
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Forretress?season=M8",
+   "file": "cbd/M8/battle/forretress.json",
+   "fetchedAt": "unknown",
+   "sha256": "609cea10696b0e09b81d1f4fcbd2386bc3f674e4bb3e40af1950c0b6a677c853",
+   "bytes": 14895
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Froslass?season=M8",
+   "file": "cbd/M8/battle/froslass.json",
+   "fetchedAt": "unknown",
+   "sha256": "5cc050a074e53679571f0db43057ec56efff93a479901c02e7ab92ed4edd714c",
+   "bytes": 14718
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Furfrou?season=M8",
+   "file": "cbd/M8/battle/furfrou.json",
+   "fetchedAt": "unknown",
+   "sha256": "f95607c61473eca6c4436bc1adacc26f78a53352fa2044abec822198a892c8bb",
+   "bytes": 14441
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Gallade?season=M8",
+   "file": "cbd/M8/battle/gallade.json",
+   "fetchedAt": "unknown",
+   "sha256": "7e4ed5585da8f403ab72d05b19b4e9cdb08dcad94623fad81f6abf562a60a639",
+   "bytes": 14957
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Garbodor?season=M8",
+   "file": "cbd/M8/battle/garbodor.json",
+   "fetchedAt": "unknown",
+   "sha256": "ef00fa77de518c78a7cd5dd68625c878e56d781d0584075634213399e14dd3a6",
+   "bytes": 15053
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Garchomp?season=M8",
+   "file": "cbd/M8/battle/garchomp.json",
+   "fetchedAt": "unknown",
+   "sha256": "690bcbded3dbaae19bcdaa977565d74c807ecea0355a8d4f48e76155ec0196df",
+   "bytes": 14705
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Gardevoir?season=M8",
+   "file": "cbd/M8/battle/gardevoir.json",
+   "fetchedAt": "unknown",
+   "sha256": "1ca68fd90340f710e67a007e9fc610e379cc802149ff451cc076362596eccca3",
+   "bytes": 15047
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Garganacl?season=M8",
+   "file": "cbd/M8/battle/garganacl.json",
+   "fetchedAt": "unknown",
+   "sha256": "5963cee931727f9cf0a3232b1e9d017a73b2388fcde0e814cc603e9dd5dda225",
+   "bytes": 15103
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Gengar?season=M8",
+   "file": "cbd/M8/battle/gengar.json",
+   "fetchedAt": "unknown",
+   "sha256": "ce02d9ec653fe6ab8a34b495e0a5a810c9669aeb2c581db83d9e60168359b569",
+   "bytes": 14334
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Gholdengo?season=M8",
+   "file": "cbd/M8/battle/gholdengo.json",
+   "fetchedAt": "unknown",
+   "sha256": "d9738bf41fbcf651d0329c73608b91bba9c1a49519400246f8eff7a3a20d28eb",
+   "bytes": 14497
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Glaceon?season=M8",
+   "file": "cbd/M8/battle/glaceon.json",
+   "fetchedAt": "unknown",
+   "sha256": "b1836314e8c89e309fe9b91ff014866ed30bfedebeb8fa0f4713f62745015243",
+   "bytes": 14697
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Glalie?season=M8",
+   "file": "cbd/M8/battle/glalie.json",
+   "fetchedAt": "unknown",
+   "sha256": "a14421abb0549120c06de6bf224c3f711f7825a4e54891f7d540299cdffef8a9",
+   "bytes": 14926
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Glimmora?season=M8",
+   "file": "cbd/M8/battle/glimmora.json",
+   "fetchedAt": "unknown",
+   "sha256": "b0aeffaf13a89b432d02ddc9ad1a64b7ee28528d9ef2953cc026475aa6ef82e1",
+   "bytes": 14725
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Gliscor?season=M8",
+   "file": "cbd/M8/battle/gliscor.json",
+   "fetchedAt": "unknown",
+   "sha256": "b127d38a6db0bb1082209df2c1ac28212bf6b03f189d697e11fb0d235ae1abbe",
+   "bytes": 15009
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Gogoat?season=M8",
+   "file": "cbd/M8/battle/gogoat.json",
+   "fetchedAt": "unknown",
+   "sha256": "f42d0d01bdabc07eaf28b34eb07d0aec53a7b173ee43817c1def696f3ca54c2d",
+   "bytes": 14671
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Golisopod?season=M8",
+   "file": "cbd/M8/battle/golisopod.json",
+   "fetchedAt": "unknown",
+   "sha256": "3b39b41868422edca795b2b79d2550a6672449200501e71a44c166acc0bcc04d",
+   "bytes": 14457
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Golurk?season=M8",
+   "file": "cbd/M8/battle/golurk.json",
+   "fetchedAt": "unknown",
+   "sha256": "706541440879ae04a14e991ff5dab5946bb8b6835e57da892ea04ef90ae773b8",
+   "bytes": 14946
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Goodra?season=M8",
+   "file": "cbd/M8/battle/goodra.json",
+   "fetchedAt": "unknown",
+   "sha256": "d4a5ff04e87e4f4734de45a07c2c9797cc5ad6732ce922c7ca162743d43c84b3",
+   "bytes": 14932
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Goodra-Hisui?season=M8",
+   "file": "cbd/M8/battle/goodrahisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "de29c659bd8a21e81a37b0d494ed961e76c1de682945b674f2d01daa65bc5d30",
+   "bytes": 15234
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Gourgeist?season=M8",
+   "file": "cbd/M8/battle/gourgeist.json",
+   "fetchedAt": "unknown",
+   "sha256": "1f9ee9e93807a08071a084fdef6b024838d4d9a9f9f3974ec7630d760acc9968",
+   "bytes": 15084
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Gourgeist-Large?season=M8",
+   "file": "cbd/M8/battle/gourgeistlarge.json",
+   "fetchedAt": "unknown",
+   "sha256": "4436b76dbdc5df9b8582a4ae5b14725e2ca92ba90170e0244f99195e355ee378",
+   "bytes": 15426
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Gourgeist-Small?season=M8",
+   "file": "cbd/M8/battle/gourgeistsmall.json",
+   "fetchedAt": "unknown",
+   "sha256": "0e0030b863909bce167853aff1fb34327294247ae26553c8995748d7a309fc49",
+   "bytes": 15433
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Gourgeist-Super?season=M8",
+   "file": "cbd/M8/battle/gourgeistsuper.json",
+   "fetchedAt": "unknown",
+   "sha256": "40a5a0036a7d59f95a5b8ccf9f6e79a7b465888c0a77109914e64bbd2275ea1d",
+   "bytes": 15442
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Grapploct?season=M8",
+   "file": "cbd/M8/battle/grapploct.json",
+   "fetchedAt": "unknown",
+   "sha256": "1f35612596eae3dec05759a26837fb58c85b926feffa1ea276477628f45913fd",
+   "bytes": 14836
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Greninja?season=M8",
+   "file": "cbd/M8/battle/greninja.json",
+   "fetchedAt": "unknown",
+   "sha256": "ff6d5866d0c9ecd2731e18cb4a0baabb485b3a2fe061bd120c21ef475d6b7d03",
+   "bytes": 14721
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Grimmsnarl?season=M8",
+   "file": "cbd/M8/battle/grimmsnarl.json",
+   "fetchedAt": "unknown",
+   "sha256": "d645f058d388f6250252ceec79a310cba7e8fa77047e65d9982ac740c61bd726",
+   "bytes": 15104
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Gyarados?season=M8",
+   "file": "cbd/M8/battle/gyarados.json",
+   "fetchedAt": "unknown",
+   "sha256": "776b7bf683513614a40ca5a1b932e73895671fcbf14e694330113b36ca09d069",
+   "bytes": 14714
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Hatterene?season=M8",
+   "file": "cbd/M8/battle/hatterene.json",
+   "fetchedAt": "unknown",
+   "sha256": "9b9676cefb568940a2635d21b8f1b15e653945a0b33b22761d095f860de1aac2",
+   "bytes": 15066
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Hawlucha?season=M8",
+   "file": "cbd/M8/battle/hawlucha.json",
+   "fetchedAt": "unknown",
+   "sha256": "1f3889b0182bab8a0a0b9b64836dc203acc1423cd1850e83257ef279ad91607c",
+   "bytes": 15060
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Heliolisk?season=M8",
+   "file": "cbd/M8/battle/heliolisk.json",
+   "fetchedAt": "unknown",
+   "sha256": "cdc2318b3004db24cc5d29f41ea1205f63848b6a706a282792d41c369c14cbc4",
+   "bytes": 15104
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Heracross?season=M8",
+   "file": "cbd/M8/battle/heracross.json",
+   "fetchedAt": "unknown",
+   "sha256": "2014b7ab4a13d01fa05fcd0e75ef0f37ee7638521b6576ce2fb7d8b67bf19a4c",
+   "bytes": 15061
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Hippowdon?season=M8",
+   "file": "cbd/M8/battle/hippowdon.json",
+   "fetchedAt": "unknown",
+   "sha256": "f444ebbcdd55264a0474cd4034f0fd6440969e49329c381cea7633aea02ffcd7",
+   "bytes": 14720
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Houndoom?season=M8",
+   "file": "cbd/M8/battle/houndoom.json",
+   "fetchedAt": "unknown",
+   "sha256": "77cf3e0f9ffbdca7a85353d0205b2b2416b624399f0d0d1c678f149a56838b94",
+   "bytes": 15058
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Houndstone?season=M8",
+   "file": "cbd/M8/battle/houndstone.json",
+   "fetchedAt": "unknown",
+   "sha256": "a81ee915e98a2cc0ff81f25d5bbd02f2a85de00cd75ebc472db66a55d85c1cb9",
+   "bytes": 14827
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Hydrapple?season=M8",
+   "file": "cbd/M8/battle/hydrapple.json",
+   "fetchedAt": "unknown",
+   "sha256": "0acc2985088446745fc220a3abfb2f277a4c1447f7bdf14b07d63b3b9dd214c1",
+   "bytes": 15107
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Hydreigon?season=M8",
+   "file": "cbd/M8/battle/hydreigon.json",
+   "fetchedAt": "unknown",
+   "sha256": "0376265981c308ecb779e39da6b5282191b0a4ed8bf464d469ee8f431c2b1c31",
+   "bytes": 14482
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Incineroar?season=M8",
+   "file": "cbd/M8/battle/incineroar.json",
+   "fetchedAt": "unknown",
+   "sha256": "0e8d343d8af227c77b315876b68ac31d9940fbfe4df50d766722182ba91a0411",
+   "bytes": 14839
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Indeedee?season=M8",
+   "file": "cbd/M8/battle/indeedee.json",
+   "fetchedAt": "unknown",
+   "sha256": "472d801a0ceee22998945c7216ac3ba0dcd347c1a71a1054fc3b08ceeee5617d",
+   "bytes": 15015
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Indeedee-F?season=M8",
+   "file": "cbd/M8/battle/indeedeef.json",
+   "fetchedAt": "unknown",
+   "sha256": "5e9a179b397a79d7569fbbc3da74ca1cb27a69fef604e11200b9164c66df2ff1",
+   "bytes": 15175
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Infernape?season=M8",
+   "file": "cbd/M8/battle/infernape.json",
+   "fetchedAt": "unknown",
+   "sha256": "90d079ed8ce91f962df21c761371f80994b03b7ab785e6d3f18e318a658411ba",
+   "bytes": 14831
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Inteleon?season=M8",
+   "file": "cbd/M8/battle/inteleon.json",
+   "fetchedAt": "unknown",
+   "sha256": "140fc2372b104c5da9049b872bf1359ed7171aac86f4c966bf71bc472bbd5b36",
+   "bytes": 14692
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Jolteon?season=M8",
+   "file": "cbd/M8/battle/jolteon.json",
+   "fetchedAt": "unknown",
+   "sha256": "4b4a467ddfa127dc764a6c17ce027a67fdda69e35d78153bc46771e73b461802",
+   "bytes": 14702
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Kangaskhan?season=M8",
+   "file": "cbd/M8/battle/kangaskhan.json",
+   "fetchedAt": "unknown",
+   "sha256": "cc279bd08988ec7aa9d29a003e51b81fa7ef3422a6e3a6495de58e4f613001b3",
+   "bytes": 15112
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Kingambit?season=M8",
+   "file": "cbd/M8/battle/kingambit.json",
+   "fetchedAt": "unknown",
+   "sha256": "3d15581b273dea667c8c10c3cc0b4100e2996dc24b724d1d8f3836a201b30fde",
+   "bytes": 15051
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Kleavor?season=M8",
+   "file": "cbd/M8/battle/kleavor.json",
+   "fetchedAt": "unknown",
+   "sha256": "a8de13650b24cd335cc4435b8064beb77f635178a2e420626109d2953f6bb6c1",
+   "bytes": 14940
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Klefki?season=M8",
+   "file": "cbd/M8/battle/klefki.json",
+   "fetchedAt": "unknown",
+   "sha256": "abb93a5be158a62a21e6c8834ac7658c886672a9487f115167f02cbc6a9d5497",
+   "bytes": 14664
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Kommo-o?season=M8",
+   "file": "cbd/M8/battle/kommoo.json",
+   "fetchedAt": "unknown",
+   "sha256": "01aea48578b2309c19bf418f9d3bd0678db2583a8fb0855ae7777ed57e51fa44",
+   "bytes": 15011
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Krookodile?season=M8",
+   "file": "cbd/M8/battle/krookodile.json",
+   "fetchedAt": "unknown",
+   "sha256": "ae979f587860791f2d536adf2a2800447779e7f1a0829ae32d7b481855832e1e",
+   "bytes": 15163
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Leafeon?season=M8",
+   "file": "cbd/M8/battle/leafeon.json",
+   "fetchedAt": "unknown",
+   "sha256": "51ea7eac425502cc56b0a5b41218c0d6565e58cb3cebb7f2e284bcfa6b8053d7",
+   "bytes": 14694
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Liepard?season=M8",
+   "file": "cbd/M8/battle/liepard.json",
+   "fetchedAt": "unknown",
+   "sha256": "356379a568dcba6870547e4985e15168b9896990cfbc7e37c3b30f0988eb05e8",
+   "bytes": 14991
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Lopunny?season=M8",
+   "file": "cbd/M8/battle/lopunny.json",
+   "fetchedAt": "unknown",
+   "sha256": "4c0aead613a45f09039e045661edadaf37dbca93b31a7ee089680ced7f80cfdc",
+   "bytes": 14950
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Lucario?season=M8",
+   "file": "cbd/M8/battle/lucario.json",
+   "fetchedAt": "unknown",
+   "sha256": "a2ff172760e4497456105814eb9d38893e0331a615d26bd916109c9816932949",
+   "bytes": 14894
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Luxray?season=M8",
+   "file": "cbd/M8/battle/luxray.json",
+   "fetchedAt": "unknown",
+   "sha256": "bd748a04b66edbaf431602cf7cd250867b08291edabed8c304bc4b41da677da0",
+   "bytes": 14951
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Lycanroc?season=M8",
+   "file": "cbd/M8/battle/lycanroc.json",
+   "fetchedAt": "unknown",
+   "sha256": "7cb90331acedef814fe4d86dfedb42051ab657aa1ca9f60476c41bcee3938f7d",
+   "bytes": 15041
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Lycanroc-Dusk?season=M8",
+   "file": "cbd/M8/battle/lycanrocdusk.json",
+   "fetchedAt": "unknown",
+   "sha256": "09ae5516c26d90f5892c215a0618245df1bda212e4fc53e2e676056fcb692e31",
+   "bytes": 14773
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Lycanroc-Midnight?season=M8",
+   "file": "cbd/M8/battle/lycanrocmidnight.json",
+   "fetchedAt": "unknown",
+   "sha256": "61eef7352d7ad088139935550f6cb8f76db9434e11f0e7539f9180abdf4added",
+   "bytes": 15561
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Mabosstiff?season=M8",
+   "file": "cbd/M8/battle/mabosstiff.json",
+   "fetchedAt": "unknown",
+   "sha256": "28cf9826f2f02cc0e6702c6388133c8b402c9d3565351f82808e5d4d8dea3e17",
+   "bytes": 15172
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Machamp?season=M8",
+   "file": "cbd/M8/battle/machamp.json",
+   "fetchedAt": "unknown",
+   "sha256": "edaac442ff9c3ec211ede77a09124d59852c3f83591880ea83300b5bef3f9b95",
+   "bytes": 14994
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Malamar?season=M8",
+   "file": "cbd/M8/battle/malamar.json",
+   "fetchedAt": "unknown",
+   "sha256": "28ece0416b2d2ddb8772fc9a39d3d9d27c859ee0ccad794e0d5c2168cbea79f3",
+   "bytes": 15001
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Mamoswine?season=M8",
+   "file": "cbd/M8/battle/mamoswine.json",
+   "fetchedAt": "unknown",
+   "sha256": "a58deba94aedca208c09ea1751e881d93f04d76aa80d6ae6a00992f2f357ca56",
+   "bytes": 15068
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Manectric?season=M8",
+   "file": "cbd/M8/battle/manectric.json",
+   "fetchedAt": "unknown",
+   "sha256": "e4635f5842ee0573d097e40e690782ccce945a9a1f4dd3faea9a1e85d4bf0691",
+   "bytes": 15071
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Maushold-Four?season=M8",
+   "file": "cbd/M8/battle/mausholdfour.json",
+   "fetchedAt": "unknown",
+   "sha256": "68e0646300ebb211c949460e01327857960d2b2d32c1829f6cc3cde8854f9a2b",
+   "bytes": 15253
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Mawile?season=M8",
+   "file": "cbd/M8/battle/mawile.json",
+   "fetchedAt": "unknown",
+   "sha256": "fe1c90e8824a33d723c712147458dead5aae7dd762aa2e30de1fc66f5380af35",
+   "bytes": 14888
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Medicham?season=M8",
+   "file": "cbd/M8/battle/medicham.json",
+   "fetchedAt": "unknown",
+   "sha256": "30c96c112e39ea3ead24e230f9ee2bc5cae5b184687c8953f9e4249fd6be8420",
+   "bytes": 14794
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Meganium?season=M8",
+   "file": "cbd/M8/battle/meganium.json",
+   "fetchedAt": "unknown",
+   "sha256": "4bd7272b46e11f7cd08dcdb68238fa2845ee0f75c8abcfae59d30c8f438e01f2",
+   "bytes": 14718
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Meowscarada?season=M8",
+   "file": "cbd/M8/battle/meowscarada.json",
+   "fetchedAt": "unknown",
+   "sha256": "b0c8a0a88fec0e376fdfc1f15006e180276fcc23e6cff29ef60bccbb260d85b1",
+   "bytes": 14885
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Meowstic?season=M8",
+   "file": "cbd/M8/battle/meowstic.json",
+   "fetchedAt": "unknown",
+   "sha256": "adb995af31c0cbe54575e9f2e75ca0e39cddb0c7cb300f868e88e3baff8e21e0",
+   "bytes": 15066
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Meowstic-F?season=M8",
+   "file": "cbd/M8/battle/meowsticf.json",
+   "fetchedAt": "unknown",
+   "sha256": "843c01de743b988549de7ac37181a6166d300aad949b372c931d914553c60afd",
+   "bytes": 15176
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Metagross?season=M8",
+   "file": "cbd/M8/battle/metagross.json",
+   "fetchedAt": "unknown",
+   "sha256": "a3b07c38cfaaac4b13d114bc3eb75867ea0ea5aa483cb08a2589d35e749d80b3",
+   "bytes": 14797
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Milotic?season=M8",
+   "file": "cbd/M8/battle/milotic.json",
+   "fetchedAt": "unknown",
+   "sha256": "90011bc8b2e470a4da6f4881569f7bdbb8164355435087b736a828ea6be9fa54",
+   "bytes": 14928
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Mimikyu?season=M8",
+   "file": "cbd/M8/battle/mimikyu.json",
+   "fetchedAt": "unknown",
+   "sha256": "996b1eb693959e9c1986b219b5c937405b7cb3ac6f544e739a51a370ab7eb658",
+   "bytes": 14347
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Morpeko?season=M8",
+   "file": "cbd/M8/battle/morpeko.json",
+   "fetchedAt": "unknown",
+   "sha256": "73d7bb5bb817619ccce096447319b2da55a0b443242455cc537bcba6bfcf6e5f",
+   "bytes": 14431
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Mr.%20Mime?season=M8",
+   "file": "cbd/M8/battle/mrmime.json",
+   "fetchedAt": "unknown",
+   "sha256": "306370f6368e04bbe4b0bced38c0c73a1a51d89a6d87fcc232e55403cada5494",
+   "bytes": 15059
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Mr.%20Rime?season=M8",
+   "file": "cbd/M8/battle/mrrime.json",
+   "fetchedAt": "unknown",
+   "sha256": "a9f421f90423d1e0ca360b0c1c709cb2aac24d450464eacea26af4b434ebcb6e",
+   "bytes": 15044
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Mudsdale?season=M8",
+   "file": "cbd/M8/battle/mudsdale.json",
+   "fetchedAt": "unknown",
+   "sha256": "9da01f4856d23a6f6399e24f9ee89a5befde09b30480ed213b5305cfc00797f6",
+   "bytes": 15035
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Musharna?season=M8",
+   "file": "cbd/M8/battle/musharna.json",
+   "fetchedAt": "unknown",
+   "sha256": "6d41bdf33b1d5d8e9f3ba640ab9a2ba9ea095d0d7ca3056d791b2b07e5b85024",
+   "bytes": 15052
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Ninetales?season=M8",
+   "file": "cbd/M8/battle/ninetales.json",
+   "fetchedAt": "unknown",
+   "sha256": "e33ff084f6f52ccd987f70bd3bd6ca76f72af728429bd359410a332d286842b8",
+   "bytes": 14814
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Ninetales-Alola?season=M8",
+   "file": "cbd/M8/battle/ninetalesalola.json",
+   "fetchedAt": "unknown",
+   "sha256": "cafd8d2faf3a2f8a9ed04ee81ce885eaa1254d5f5a78065d0d187122082af4cd",
+   "bytes": 15094
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Noivern?season=M8",
+   "file": "cbd/M8/battle/noivern.json",
+   "fetchedAt": "unknown",
+   "sha256": "b3a108446c5ce1dc93743cbdae120b32f7bd57915bcadd19b93dde2f40a74001",
+   "bytes": 14976
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Oranguru?season=M8",
+   "file": "cbd/M8/battle/oranguru.json",
+   "fetchedAt": "unknown",
+   "sha256": "3807c81304a1f904b5a161573820049f88e3cb28bc144ccfe429070e423f8a7b",
+   "bytes": 15057
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Orthworm?season=M8",
+   "file": "cbd/M8/battle/orthworm.json",
+   "fetchedAt": "unknown",
+   "sha256": "d4390e470c1ad07cc7979cf6e7eed731d79b4ff98fa4bccbcb743d75d1e2eaab",
+   "bytes": 14768
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Overqwil?season=M8",
+   "file": "cbd/M8/battle/overqwil.json",
+   "fetchedAt": "unknown",
+   "sha256": "ac05c5688727bae11ec98502b7ec54d36102ed8aed932754910aade22201eb1e",
+   "bytes": 15041
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Palafin?season=M8",
+   "file": "cbd/M8/battle/palafin.json",
+   "fetchedAt": "unknown",
+   "sha256": "b2801943038cd82477c0f2bac1eeb16ad81d4cca6ce49326d162937b1641df6d",
+   "bytes": 14435
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Pangoro?season=M8",
+   "file": "cbd/M8/battle/pangoro.json",
+   "fetchedAt": "unknown",
+   "sha256": "84d3ef46bce5f83da2d12af680128c50a1b2584372f076c3f071b605a54bf6b5",
+   "bytes": 15023
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Passimian?season=M8",
+   "file": "cbd/M8/battle/passimian.json",
+   "fetchedAt": "unknown",
+   "sha256": "387ee4298cb516c99a7ef1720028e95a42fe819b7eab7d5b533ccb4eb8ab4fa4",
+   "bytes": 14810
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Pawmot?season=M8",
+   "file": "cbd/M8/battle/pawmot.json",
+   "fetchedAt": "unknown",
+   "sha256": "cae726bf77d7f8fa1e83cf9648c1b45919b5f58b42795712cbcf60045ee0386f",
+   "bytes": 14896
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Pelipper?season=M8",
+   "file": "cbd/M8/battle/pelipper.json",
+   "fetchedAt": "unknown",
+   "sha256": "61900d6088343ab8d4e92c81511a89d75a1fbbcf970efd82f6ae67fab8f7f593",
+   "bytes": 14976
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Perrserker?season=M8",
+   "file": "cbd/M8/battle/perrserker.json",
+   "fetchedAt": "unknown",
+   "sha256": "31216cb054793a71bccdd8d4156279df63191881cf7b8ed2b5138b6102f4eb60",
+   "bytes": 15184
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Persian?season=M8",
+   "file": "cbd/M8/battle/persian.json",
+   "fetchedAt": "unknown",
+   "sha256": "b5470e4828b87d38c6be214ae6d712f4288106d221e7961c06d96fc2e1847aed",
+   "bytes": 14967
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Persian-Alola?season=M8",
+   "file": "cbd/M8/battle/persianalola.json",
+   "fetchedAt": "unknown",
+   "sha256": "9f64d4febc14e3bdb51a80a33520b8ba613ed3eaa1e3ab5f3aac5a70988b80db",
+   "bytes": 15329
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Pidgeot?season=M8",
+   "file": "cbd/M8/battle/pidgeot.json",
+   "fetchedAt": "unknown",
+   "sha256": "4b87982db92cc6ea94697b89e38b77ad3f6b03b35a077d208b6c050e1d926417",
+   "bytes": 14987
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Pikachu?season=M8",
+   "file": "cbd/M8/battle/pikachu.json",
+   "fetchedAt": "unknown",
+   "sha256": "63a771f59e3ee275b867962e875e124f39ada7f4d1af6a9d205372cd9bda096a",
+   "bytes": 14694
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Pincurchin?season=M8",
+   "file": "cbd/M8/battle/pincurchin.json",
+   "fetchedAt": "unknown",
+   "sha256": "f5ee4055f45caf53082875969384bd84b2097a10909834bd15dc5ce86ee182ea",
+   "bytes": 14907
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Pinsir?season=M8",
+   "file": "cbd/M8/battle/pinsir.json",
+   "fetchedAt": "unknown",
+   "sha256": "4de6389b7289257496a2c793b67d4fe08aa5fe3a831070af1cdc355518c4c97c",
+   "bytes": 14920
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Politoed?season=M8",
+   "file": "cbd/M8/battle/politoed.json",
+   "fetchedAt": "unknown",
+   "sha256": "6acf9c9202f7b86ceca63de56ea2452d7fa73381758671630993bced37d9b7d3",
+   "bytes": 14984
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Polteageist?season=M8",
+   "file": "cbd/M8/battle/polteageist.json",
+   "fetchedAt": "unknown",
+   "sha256": "b8e7ed3249d486ee1d161a465478c41afff49a37d68de1d76a7acfb18dc0bf3a",
+   "bytes": 14893
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Primarina?season=M8",
+   "file": "cbd/M8/battle/primarina.json",
+   "fetchedAt": "unknown",
+   "sha256": "68ed4869c7854a99128397838c291dd1355c00adbcda61df0bbc9a55cfc5baca",
+   "bytes": 14704
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Pyroar?season=M8",
+   "file": "cbd/M8/battle/pyroar.json",
+   "fetchedAt": "unknown",
+   "sha256": "13d7b9e5aca9b91ca6e3040971a5100a7aa66e20868118fbfd971570eb42f526",
+   "bytes": 14933
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Quaquaval?season=M8",
+   "file": "cbd/M8/battle/quaquaval.json",
+   "fetchedAt": "unknown",
+   "sha256": "2944c8fb50d3106a31894e2be59061d7bc5095bbfcb56e74426d78974ce07b2c",
+   "bytes": 14819
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Qwilfish?season=M8",
+   "file": "cbd/M8/battle/qwilfish.json",
+   "fetchedAt": "unknown",
+   "sha256": "a376129591e32b5ed4f90d28aff14af56a292ecec8f9e8bc0565417c32843932",
+   "bytes": 15058
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Raichu?season=M8",
+   "file": "cbd/M8/battle/raichu.json",
+   "fetchedAt": "unknown",
+   "sha256": "59988f79991ddc45271dfd91e40077a37ed457a3013cd064858cba154e13bee6",
+   "bytes": 14585
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Raichu-Alola?season=M8",
+   "file": "cbd/M8/battle/raichualola.json",
+   "fetchedAt": "unknown",
+   "sha256": "ae16db786036ad12287a8d63d24132a96445e5ded3ee8ba6b3a1ed59ad491b1c",
+   "bytes": 14705
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Rampardos?season=M8",
+   "file": "cbd/M8/battle/rampardos.json",
+   "fetchedAt": "unknown",
+   "sha256": "9b53e164d2847b11f74555a874ce81b29236a3b5b51fb28190a26a9f1a46be46",
+   "bytes": 14839
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Reuniclus?season=M8",
+   "file": "cbd/M8/battle/reuniclus.json",
+   "fetchedAt": "unknown",
+   "sha256": "b46be3fdba9b30808ec09061109eabb1ac00cf89ff5dea160cb9f75d736d8370",
+   "bytes": 15104
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Rhyperior?season=M8",
+   "file": "cbd/M8/battle/rhyperior.json",
+   "fetchedAt": "unknown",
+   "sha256": "49cf0211496a83983c01a31e0f67f220eadb8f7cfd04aa39526101c1897a571e",
+   "bytes": 15122
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Rillaboom?season=M8",
+   "file": "cbd/M8/battle/rillaboom.json",
+   "fetchedAt": "unknown",
+   "sha256": "0640416ec43fd7a05afee1fa742e83e1ef0241e5fed14dbf59cff4d1e23a7b50",
+   "bytes": 14793
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Roserade?season=M8",
+   "file": "cbd/M8/battle/roserade.json",
+   "fetchedAt": "unknown",
+   "sha256": "2759cd46a2af1dec24705e0e73b48c7b328bcb811cebfbe3294e0f1bf4f94e60",
+   "bytes": 15060
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Rotom?season=M8",
+   "file": "cbd/M8/battle/rotom.json",
+   "fetchedAt": "unknown",
+   "sha256": "144e9066c706b6f55ad973d077ffcef023011cc6aa79ebae5536b1669e406c8b",
+   "bytes": 14318
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Rotom-Fan?season=M8",
+   "file": "cbd/M8/battle/rotomfan.json",
+   "fetchedAt": "unknown",
+   "sha256": "90b49a82aaabeb615942bfab8f9948c3500521b1a059a97fbb35cb9d8cf1f836",
+   "bytes": 14537
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Rotom-Frost?season=M8",
+   "file": "cbd/M8/battle/rotomfrost.json",
+   "fetchedAt": "unknown",
+   "sha256": "08f44aaa4a0398aeee36daac2d244c559531df67be2be85589d963f685feb5db",
+   "bytes": 14653
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Rotom-Heat?season=M8",
+   "file": "cbd/M8/battle/rotomheat.json",
+   "fetchedAt": "unknown",
+   "sha256": "1d71281acf9faaed39b3322e2e1bde0dbeaef17e481f8a4ab46e0c919fb88181",
+   "bytes": 14551
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Rotom-Mow?season=M8",
+   "file": "cbd/M8/battle/rotommow.json",
+   "fetchedAt": "unknown",
+   "sha256": "c3ef9f665ae43d6ec8a56f18ead335396dfe51b849af54e71d19d33c4211edea",
+   "bytes": 14529
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Rotom-Wash?season=M8",
+   "file": "cbd/M8/battle/rotomwash.json",
+   "fetchedAt": "unknown",
+   "sha256": "d7ed25592d373c008b365b0f7dac914476516f903284e672226dc9c8d4ac1829",
+   "bytes": 14546
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Runerigus?season=M8",
+   "file": "cbd/M8/battle/runerigus.json",
+   "fetchedAt": "unknown",
+   "sha256": "ddcab412745b10c1572b577d0cc308b78013f3b11d0cb9db094c15982e61950a",
+   "bytes": 14574
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Sableye?season=M8",
+   "file": "cbd/M8/battle/sableye.json",
+   "fetchedAt": "unknown",
+   "sha256": "fd85db8275c269043c96831e3424136a3809e30a56e608490b05d3932c9ac77b",
+   "bytes": 14918
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Salamence?season=M8",
+   "file": "cbd/M8/battle/salamence.json",
+   "fetchedAt": "unknown",
+   "sha256": "6db733b3b238ec36403795820187a2f07cef3954bf9de5ede0794217bbafb13e",
+   "bytes": 14726
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Salazzle?season=M8",
+   "file": "cbd/M8/battle/salazzle.json",
+   "fetchedAt": "unknown",
+   "sha256": "d64c14107c276991dd63e98c2723541876f3816536c900c4a8de2a8a98f8cbc5",
+   "bytes": 14750
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Samurott?season=M8",
+   "file": "cbd/M8/battle/samurott.json",
+   "fetchedAt": "unknown",
+   "sha256": "825fe982f77a897969f3d6c38b07c59e58ceedb70391ac4e1d94bfff26a04c1f",
+   "bytes": 14754
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Samurott-Hisui?season=M8",
+   "file": "cbd/M8/battle/samurotthisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "824d370d147211808337148614ca59da4f8d20c8a9b4577e14e52fd78fe26ded",
+   "bytes": 15065
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Sandaconda?season=M8",
+   "file": "cbd/M8/battle/sandaconda.json",
+   "fetchedAt": "unknown",
+   "sha256": "52b40860c5fd986001f7ab27652d0faedde6767caa0285722aab2efa3799d95d",
+   "bytes": 15155
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Sceptile?season=M8",
+   "file": "cbd/M8/battle/sceptile.json",
+   "fetchedAt": "unknown",
+   "sha256": "e94a54548ad305e6bb81cf5d9e3d2ebdfeabb9756c76de912f730400bed1f5f8",
+   "bytes": 14705
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Scizor?season=M8",
+   "file": "cbd/M8/battle/scizor.json",
+   "fetchedAt": "unknown",
+   "sha256": "0e935834ee013c31ae1763e60d08a482123a3da4cb18ad520e52b333cc579ca4",
+   "bytes": 14877
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Scolipede?season=M8",
+   "file": "cbd/M8/battle/scolipede.json",
+   "fetchedAt": "unknown",
+   "sha256": "90ca9b1cdad60cabfab4ed021031e985ae2693dfe4c420235b785b5d2ab5d2b4",
+   "bytes": 15062
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Scovillain?season=M8",
+   "file": "cbd/M8/battle/scovillain.json",
+   "fetchedAt": "unknown",
+   "sha256": "e5ea4fca894eef9fbcad50f57b8e41dbddbe5710f19d5263fb19ce598f31e96f",
+   "bytes": 15114
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Scrafty?season=M8",
+   "file": "cbd/M8/battle/scrafty.json",
+   "fetchedAt": "unknown",
+   "sha256": "5aec5f8353f1647ca6d890ddb7828eadb1e28f33bf2059d95272bc7fb796ecdc",
+   "bytes": 14998
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Serperior?season=M8",
+   "file": "cbd/M8/battle/serperior.json",
+   "fetchedAt": "unknown",
+   "sha256": "1c6cabbcc20bae711005659f39a47e43ec5ea9408eba7f0815c0a53b863c66b5",
+   "bytes": 14809
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Sharpedo?season=M8",
+   "file": "cbd/M8/battle/sharpedo.json",
+   "fetchedAt": "unknown",
+   "sha256": "82dde8462dde0251cd8425a0eee1cefb151953f7ed93bff03b4b3dd5d40f379f",
+   "bytes": 14777
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Simipour?season=M8",
+   "file": "cbd/M8/battle/simipour.json",
+   "fetchedAt": "unknown",
+   "sha256": "87cf362d8bc3d36e4962377a931bb10b5d583a5d2243af09e28ef80fe5be022b",
+   "bytes": 14746
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Simisage?season=M8",
+   "file": "cbd/M8/battle/simisage.json",
+   "fetchedAt": "unknown",
+   "sha256": "a92dea3b51de2030e4d73338788589cdd48637124b29bdc04b47ea1d06c3a83d",
+   "bytes": 14768
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Simisear?season=M8",
+   "file": "cbd/M8/battle/simisear.json",
+   "fetchedAt": "unknown",
+   "sha256": "314c60d8600b43f647dc781f30221f11cbba8cb22bcec607a2dc6313a597e984",
+   "bytes": 14754
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Sinistcha?season=M8",
+   "file": "cbd/M8/battle/sinistcha.json",
+   "fetchedAt": "unknown",
+   "sha256": "d76726ef3efd95e39776adb8e418a00f41270d79c26d96be3aed15a8de07fde4",
+   "bytes": 14801
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Sirfetch%E2%80%99d?season=M8",
+   "file": "cbd/M8/battle/sirfetchd.json",
+   "fetchedAt": "unknown",
+   "sha256": "9e0ad2ca870bc650cbc5fa9655a9e7f043d5a1d0eebb595916c36bd7b6de7845",
+   "bytes": 14985
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Skarmory?season=M8",
+   "file": "cbd/M8/battle/skarmory.json",
+   "fetchedAt": "unknown",
+   "sha256": "42dd6c179e38424add83120da103fabc700940708034fb28965eb52db2570160",
+   "bytes": 14996
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Skeledirge?season=M8",
+   "file": "cbd/M8/battle/skeledirge.json",
+   "fetchedAt": "unknown",
+   "sha256": "5d5d5265b34d3d914ac7e8e4fd825c91ffa00692e57a9051b2ed639063a334f5",
+   "bytes": 14795
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Slowbro?season=M8",
+   "file": "cbd/M8/battle/slowbro.json",
+   "fetchedAt": "unknown",
+   "sha256": "dc5be24a9887139c9a38cd016d2b11b74bc587c11e7c540c47d46f9f8d528401",
+   "bytes": 14982
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Slowbro-Galar?season=M8",
+   "file": "cbd/M8/battle/slowbrogalar.json",
+   "fetchedAt": "unknown",
+   "sha256": "ad4737351f72efcbe53181e1a0f3f82e0fffc893d854692e85b92b265dbe9d4a",
+   "bytes": 15320
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Slowking?season=M8",
+   "file": "cbd/M8/battle/slowking.json",
+   "fetchedAt": "unknown",
+   "sha256": "d9a9ab8b1c4e36be3df84cd5e90234c34fbe711c7fe258f445fa7b30e2b6b088",
+   "bytes": 15040
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Slowking-Galar?season=M8",
+   "file": "cbd/M8/battle/slowkinggalar.json",
+   "fetchedAt": "unknown",
+   "sha256": "37333cc0f8bd3110d85e7c9ccef831647ed92d317ba7ed30d36869cdd12900c8",
+   "bytes": 15354
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Slurpuff?season=M8",
+   "file": "cbd/M8/battle/slurpuff.json",
+   "fetchedAt": "unknown",
+   "sha256": "a5d9668688a325105d4aec9a6b3cd37149a9b68956eab330ffcd609c6c2a9a07",
+   "bytes": 14776
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Sneasler?season=M8",
+   "file": "cbd/M8/battle/sneasler.json",
+   "fetchedAt": "unknown",
+   "sha256": "c262490fe710c7e1da0a8c03f2087026d7b4914453bd163ab6ac102c804461ba",
+   "bytes": 15000
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Snorlax?season=M8",
+   "file": "cbd/M8/battle/snorlax.json",
+   "fetchedAt": "unknown",
+   "sha256": "982635c28086d095707586587ff696bd7f3a9aa5b178dd6556285d8d8cd1df07",
+   "bytes": 14938
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Spiritomb?season=M8",
+   "file": "cbd/M8/battle/spiritomb.json",
+   "fetchedAt": "unknown",
+   "sha256": "3c9aa1ae8ccbe5c2b652b1acc12fc9bdb90e64ef7b407d37a4db9ab93452044a",
+   "bytes": 14836
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Squawkabilly?season=M8",
+   "file": "cbd/M8/battle/squawkabilly.json",
+   "fetchedAt": "unknown",
+   "sha256": "76f6526cbdfe18843e461d28fbb30ce1d420188dbd1f818d6e28bc7f2c83250e",
+   "bytes": 15270
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Squawkabilly-Yellow?season=M8",
+   "file": "cbd/M8/battle/squawkabillyyellow.json",
+   "fetchedAt": "unknown",
+   "sha256": "ff98221633ac530a369c503bf56e5bef1865df4aa615484754b86cbfd5d96175",
+   "bytes": 15656
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Staraptor?season=M8",
+   "file": "cbd/M8/battle/staraptor.json",
+   "fetchedAt": "unknown",
+   "sha256": "16a4e04cf0765c904f4f30e03f6198da66139c1b06e19c02158f29b826c285d6",
+   "bytes": 14777
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Starmie?season=M8",
+   "file": "cbd/M8/battle/starmie.json",
+   "fetchedAt": "unknown",
+   "sha256": "4e521a9d9cf9aa19585cb9acd097d29fb44cc256e83c461253f198ac4823775d",
+   "bytes": 14934
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Steelix?season=M8",
+   "file": "cbd/M8/battle/steelix.json",
+   "fetchedAt": "unknown",
+   "sha256": "ddd4a104ef0baa8b6f05a2801881337df996ce2017bc566c210c4429e0f344ae",
+   "bytes": 14985
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Stunfisk?season=M8",
+   "file": "cbd/M8/battle/stunfisk.json",
+   "fetchedAt": "unknown",
+   "sha256": "8b7daa46917949a7469c3ad0b3e23c9bc026d6ea570357eb489c7e7e706d63f8",
+   "bytes": 15045
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Stunfisk-Galar?season=M8",
+   "file": "cbd/M8/battle/stunfiskgalar.json",
+   "fetchedAt": "unknown",
+   "sha256": "f004c944649ca9aec36504d3f675dddcdb93c6679f5f9c41f26d1ad38c20558d",
+   "bytes": 14820
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Swalot?season=M8",
+   "file": "cbd/M8/battle/swalot.json",
+   "fetchedAt": "unknown",
+   "sha256": "f5eb8f6d9593bb5c106d38c5235137b11d0513897b5b78c2c8f2472363b022b6",
+   "bytes": 14938
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Swampert?season=M8",
+   "file": "cbd/M8/battle/swampert.json",
+   "fetchedAt": "unknown",
+   "sha256": "4e58575dab6b447cae6ecbb3a88ee955a38b4f4e5f8f2a5e479c00bd110ed0aa",
+   "bytes": 14706
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Sylveon?season=M8",
+   "file": "cbd/M8/battle/sylveon.json",
+   "fetchedAt": "unknown",
+   "sha256": "63f2ae523d9b0d27c0cefbe67c39f6e956182acb115df0b415a3490574968166",
+   "bytes": 14651
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Talonflame?season=M8",
+   "file": "cbd/M8/battle/talonflame.json",
+   "fetchedAt": "unknown",
+   "sha256": "8f85555104ddb83b826dac133665fa8e4c21c1239cf212420dd379b608303b33",
+   "bytes": 14884
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Tauros?season=M8",
+   "file": "cbd/M8/battle/tauros.json",
+   "fetchedAt": "unknown",
+   "sha256": "8cc44ec4c64c31d1ccabcb3eb7602f1e021b7042875e4289393ddd06a7e2bc8c",
+   "bytes": 14944
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Tauros-Paldea-Aqua?season=M8",
+   "file": "cbd/M8/battle/taurospaldeaaqua.json",
+   "fetchedAt": "unknown",
+   "sha256": "54622c4e96d219dfe6f3a35d0a3ce82a227134ed45bddb483225e59a9ad6bdfc",
+   "bytes": 15629
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Tauros-Paldea-Blaze?season=M8",
+   "file": "cbd/M8/battle/taurospaldeablaze.json",
+   "fetchedAt": "unknown",
+   "sha256": "578b116ceec77e017dde70054b168139f53c763e383deb75ecd33ab9b96bb51f",
+   "bytes": 15675
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Tauros-Paldea-Combat?season=M8",
+   "file": "cbd/M8/battle/taurospaldeacombat.json",
+   "fetchedAt": "unknown",
+   "sha256": "3d637597ccc27450ba4a00862c02e7072a621cd5d917e7337841108626fa968c",
+   "bytes": 15722
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Thievul?season=M8",
+   "file": "cbd/M8/battle/thievul.json",
+   "fetchedAt": "unknown",
+   "sha256": "cb3e436a87fb382bba3ae47207f685aaaf4bb8092cb6600cdd71e919c1937949",
+   "bytes": 15005
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Tinkaton?season=M8",
+   "file": "cbd/M8/battle/tinkaton.json",
+   "fetchedAt": "unknown",
+   "sha256": "3c5f81f5c1200980ddeb4d8368f15fac0c1c2484aec59cd649689a38d56db757",
+   "bytes": 15000
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Torkoal?season=M8",
+   "file": "cbd/M8/battle/torkoal.json",
+   "fetchedAt": "unknown",
+   "sha256": "c2c7b3bf90a2c0fc32a895a0b634faf02ffd05ad43aaf1157fd844567726b441",
+   "bytes": 14997
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Torterra?season=M8",
+   "file": "cbd/M8/battle/torterra.json",
+   "fetchedAt": "unknown",
+   "sha256": "bd4c7cf5298928e7f72353d64b2542b02ef3fecd1f889ab2077df26aeef72296",
+   "bytes": 14775
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Toucannon?season=M8",
+   "file": "cbd/M8/battle/toucannon.json",
+   "fetchedAt": "unknown",
+   "sha256": "d0884083027ccdeb55a1f5cfef2867e4d9eb39d22d225b1de53778c885a5c12a",
+   "bytes": 15053
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Toxapex?season=M8",
+   "file": "cbd/M8/battle/toxapex.json",
+   "fetchedAt": "unknown",
+   "sha256": "1816d4cfe013b015765ce08cfef1ad4caad3ae99bdf75b2fb61dd40c3f48838d",
+   "bytes": 14958
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Toxicroak?season=M8",
+   "file": "cbd/M8/battle/toxicroak.json",
+   "fetchedAt": "unknown",
+   "sha256": "4f2b5e18e4c16844c3ac58d3df5f292ca8c7f6000bc4127a1cf9b57ee1e74dd9",
+   "bytes": 15098
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Toxtricity?season=M8",
+   "file": "cbd/M8/battle/toxtricity.json",
+   "fetchedAt": "unknown",
+   "sha256": "20263c9d570444e9e461baa122096d5deb93038feb2dfb2ee4dea899a37245ab",
+   "bytes": 15146
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Toxtricity-Low-Key?season=M8",
+   "file": "cbd/M8/battle/toxtricitylowkey.json",
+   "fetchedAt": "unknown",
+   "sha256": "d59cdd3ffa443f07d6e4d8bc4634eef042ac86ee384e3acdfafc1456e55d7892",
+   "bytes": 15593
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Trevenant?season=M8",
+   "file": "cbd/M8/battle/trevenant.json",
+   "fetchedAt": "unknown",
+   "sha256": "0ff562412beed4d05094403b5383ff77c489d65ef8f1cee0717685e3d15bb910",
+   "bytes": 15080
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Tsareena?season=M8",
+   "file": "cbd/M8/battle/tsareena.json",
+   "fetchedAt": "unknown",
+   "sha256": "b7cb0e0059d93902524bba9517fcec320518ca57e217c15fe788560ef06a93fb",
+   "bytes": 15060
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Typhlosion?season=M8",
+   "file": "cbd/M8/battle/typhlosion.json",
+   "fetchedAt": "unknown",
+   "sha256": "a5fc57aefc3353295af0ccd3e624dbc722e9a62419483d0aee782e96cfdfaa83",
+   "bytes": 14896
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Typhlosion-Hisui?season=M8",
+   "file": "cbd/M8/battle/typhlosionhisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "dffafce0acc2fc2835b515e08163506688c8ecd9e63f3b2ab6f91d2d219fa374",
+   "bytes": 15210
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Tyranitar?season=M8",
+   "file": "cbd/M8/battle/tyranitar.json",
+   "fetchedAt": "unknown",
+   "sha256": "4def9aee1075251133076e194f32af7b67de6b506010116a97b9597d1e4f1e5c",
+   "bytes": 14788
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Tyrantrum?season=M8",
+   "file": "cbd/M8/battle/tyrantrum.json",
+   "fetchedAt": "unknown",
+   "sha256": "b8737d6b9c4037003f94aa94e8d285ef42f95ed1a9c0ce818e67765a3eb39844",
+   "bytes": 14834
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Umbreon?season=M8",
+   "file": "cbd/M8/battle/umbreon.json",
+   "fetchedAt": "unknown",
+   "sha256": "d3f83475190441180aae2457331c9b628659f6538dc55c54aa2b516afa43eb3f",
+   "bytes": 14639
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Vanilluxe?season=M8",
+   "file": "cbd/M8/battle/vanilluxe.json",
+   "fetchedAt": "unknown",
+   "sha256": "7a121e4afd5a54e7b844be09e0c13ec72bb64bd667fe8f823d6b74b144833d2e",
+   "bytes": 15031
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Vaporeon?season=M8",
+   "file": "cbd/M8/battle/vaporeon.json",
+   "fetchedAt": "unknown",
+   "sha256": "d78a1fc1c015ee4c6f77c43b178e323357d9303b978f3df4cd0015873987c210",
+   "bytes": 14764
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Venusaur?season=M8",
+   "file": "cbd/M8/battle/venusaur.json",
+   "fetchedAt": "unknown",
+   "sha256": "5024668fff05d2025c994949e72efe68ed6ac3d510d5c1e9833e551308dc25a5",
+   "bytes": 14714
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Victreebel?season=M8",
+   "file": "cbd/M8/battle/victreebel.json",
+   "fetchedAt": "unknown",
+   "sha256": "7a2816c4437045678030f933ef2b3a1ee07b37cd41d35d75fa9f6ca9ecf8bb12",
+   "bytes": 14833
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Vileplume?season=M8",
+   "file": "cbd/M8/battle/vileplume.json",
+   "fetchedAt": "unknown",
+   "sha256": "05b3e3947bc366201dc3b7dcab153c7c86268a8acb751217f84d4276c863831a",
+   "bytes": 14816
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Vivillon-Fancy?season=M8",
+   "file": "cbd/M8/battle/vivillonfancy.json",
+   "fetchedAt": "unknown",
+   "sha256": "cd1c97ce413474477ab518d0db84d1d6bf7467e6ec8ea65816ec72d94472b4fc",
+   "bytes": 15319
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Volcarona?season=M8",
+   "file": "cbd/M8/battle/volcarona.json",
+   "fetchedAt": "unknown",
+   "sha256": "93fbde00e812c12d775b3257c09fe51c14ca908de72b3f1fb61f8a9cbeed8213",
+   "bytes": 14774
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Watchog?season=M8",
+   "file": "cbd/M8/battle/watchog.json",
+   "fetchedAt": "unknown",
+   "sha256": "4154c4a144028273497dee064fd23c90ea273acebfa9d5c6011cae906968385b",
+   "bytes": 14995
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Weavile?season=M8",
+   "file": "cbd/M8/battle/weavile.json",
+   "fetchedAt": "unknown",
+   "sha256": "3f81259cbbd762b7e4d3c2e8f4c14a7b64e0664ed471faa3bbdd5290cf07fe83",
+   "bytes": 14720
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Whimsicott?season=M8",
+   "file": "cbd/M8/battle/whimsicott.json",
+   "fetchedAt": "unknown",
+   "sha256": "5a2ab377bd004829179017f698efb5e754f4c027304bee42c9d9dae572a992ab",
+   "bytes": 15101
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Wigglytuff?season=M8",
+   "file": "cbd/M8/battle/wigglytuff.json",
+   "fetchedAt": "unknown",
+   "sha256": "dfa434c0a229e3eee1b0bec84ceec746e1d89c7ebc89bce9005d91bac3557284",
+   "bytes": 15167
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Wyrdeer?season=M8",
+   "file": "cbd/M8/battle/wyrdeer.json",
+   "fetchedAt": "unknown",
+   "sha256": "2e8403d4d8dac96b57ca627e3b34f92a62cebfa185e8bb83d51fae698f8c7cb2",
+   "bytes": 14996
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Zoroark?season=M8",
+   "file": "cbd/M8/battle/zoroark.json",
+   "fetchedAt": "unknown",
+   "sha256": "aff6b08368d8884ffbd3e15d9768a7ba02a4db1405dfb90ec705b41bc089d3c7",
+   "bytes": 14436
+  },
+  {
+   "url": "https://championsbattledata.com/api/battle/Singles/Zoroark-Hisui?season=M8",
+   "file": "cbd/M8/battle/zoroarkhisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "3f6d0be6e159671ae46626bd9dc0606b3edb9e8a55daf5e6a7083dd7027335b4",
+   "bytes": 14719
+  },
+  {
+   "url": "https://championsbattledata.com/api/rankings?format=Singles&season=M8",
+   "file": "cbd/M8/rankings.json",
+   "fetchedAt": "unknown",
+   "sha256": "5a972ff7004f70942291869dbe7311ed890bad7121b551ce4ad3aef926210c4d",
+   "bytes": 27523
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Abomasnow",
+   "file": "cbd/metadata/abomasnow.json",
+   "fetchedAt": "unknown",
+   "sha256": "6a6a916f94eab3b24bb13b2ed56be1ca225495d21d86ecb50dd20aec3a9649bb",
+   "bytes": 825
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Absol",
+   "file": "cbd/metadata/absol.json",
+   "fetchedAt": "unknown",
+   "sha256": "effd06b2cdddccae180341fab5e4a95dad41aa16fd463ff0d9e7eba51c911367",
+   "bytes": 1065
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Aegislash",
+   "file": "cbd/metadata/aegislash.json",
+   "fetchedAt": "unknown",
+   "sha256": "98cb25026696483d166dbaec64d7a6e593e52d838650d42d883a6e286cdf8fd7",
+   "bytes": 885
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Aerodactyl",
+   "file": "cbd/metadata/aerodactyl.json",
+   "fetchedAt": "unknown",
+   "sha256": "114e83d1ef7c6536575efd58a30a03c669bed17255f4d00c65f133e56548c1db",
+   "bytes": 840
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Aggron",
+   "file": "cbd/metadata/aggron.json",
+   "fetchedAt": "unknown",
+   "sha256": "4405441d314a9e4b5caaed36fb5cf00ecf5ad47b1a32d8b100f18ca318dff4ac",
+   "bytes": 789
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Alakazam",
+   "file": "cbd/metadata/alakazam.json",
+   "fetchedAt": "unknown",
+   "sha256": "7f03bf79f74a9ebcc0b2c58093b218b851d04190181caeb5f2671979e1bc8aa6",
+   "bytes": 815
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Alcremie",
+   "file": "cbd/metadata/alcremie.json",
+   "fetchedAt": "unknown",
+   "sha256": "ff649eb3beadb3180f9abde51ddc939c5d2d469b89bcde9316741d9642261297",
+   "bytes": 507
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Altaria",
+   "file": "cbd/metadata/altaria.json",
+   "fetchedAt": "unknown",
+   "sha256": "a8e30668f4593f6f18287dad2629c1235a73ae67c3d7f2bb1817b7bcfb1c21a2",
+   "bytes": 807
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Ampharos",
+   "file": "cbd/metadata/ampharos.json",
+   "fetchedAt": "unknown",
+   "sha256": "0db53c39a57fdc4b7c9bfe29fdd2f915f652dfd2ab0d792245dcd761c7d74518",
+   "bytes": 808
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Annihilape",
+   "file": "cbd/metadata/annihilape.json",
+   "fetchedAt": "unknown",
+   "sha256": "f119be2a25cd72422c933b2bc751184e17e6eab8205ea3dec63157a021a52c13",
+   "bytes": 543
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Appletun",
+   "file": "cbd/metadata/appletun.json",
+   "fetchedAt": "unknown",
+   "sha256": "41f27d66daeffd06339ac15652452d368db59ae44be8e2104b5806faf6fc927e",
+   "bytes": 520
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Araquanid",
+   "file": "cbd/metadata/araquanid.json",
+   "fetchedAt": "unknown",
+   "sha256": "d3583162bccd2af4f0a1ebac50aa7e06321a28a6f5b4da97dffe037ca554dae8",
+   "bytes": 523
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Arbok",
+   "file": "cbd/metadata/arbok.json",
+   "fetchedAt": "unknown",
+   "sha256": "01388865fcec9afd4fa59647c10fbc1d33e436c71bb03dcfcfdb9ee02e0a6e67",
+   "bytes": 499
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Arboliva",
+   "file": "cbd/metadata/arboliva.json",
+   "fetchedAt": "unknown",
+   "sha256": "2a6994b70cbd02a3761c9b0dcc3015ba62dac52bab32b679ef8302e877670267",
+   "bytes": 514
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Arcanine",
+   "file": "cbd/metadata/arcanine.json",
+   "fetchedAt": "unknown",
+   "sha256": "27946862c3e282c828a2069c2a7143c444443bbc3d214d2c24ab91034e1539e4",
+   "bytes": 859
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Arcanine-Hisui",
+   "file": "cbd/metadata/arcaninehisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "873ff3fe23cafef1c61de6a5e40dab16ff929cf7b869a35dceecd2a01fffd38a",
+   "bytes": 865
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Archaludon",
+   "file": "cbd/metadata/archaludon.json",
+   "fetchedAt": "unknown",
+   "sha256": "557e0b4b20dd56cccfe0af29d30a4827aa238f11e272a360ab916ab120b4101f",
+   "bytes": 532
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Ariados",
+   "file": "cbd/metadata/ariados.json",
+   "fetchedAt": "unknown",
+   "sha256": "487eb0dcc49c2adab4fb0146bc73bf6986fda9ea24b3c821e84ae5c2a5ba9ca0",
+   "bytes": 506
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Armarouge",
+   "file": "cbd/metadata/armarouge.json",
+   "fetchedAt": "unknown",
+   "sha256": "0e0897d3c3be4a7a120784f25ac2d59d0740a6ec63d1a77a9591656b376f31d5",
+   "bytes": 523
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Aromatisse",
+   "file": "cbd/metadata/aromatisse.json",
+   "fetchedAt": "unknown",
+   "sha256": "d83735980df7d8407ca55e72de98dc6df6d57f65216f29f2068a490f1f378405",
+   "bytes": 516
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Audino",
+   "file": "cbd/metadata/audino.json",
+   "fetchedAt": "unknown",
+   "sha256": "8849b767c525f3b5bd675aa4c463b14ef5a86736a2ee5c1067546f54def6030c",
+   "bytes": 786
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Aurorus",
+   "file": "cbd/metadata/aurorus.json",
+   "fetchedAt": "unknown",
+   "sha256": "845d749578e10dd0f3a80565a90a6a26b16131e4899bc06d083ac0a5e2747274",
+   "bytes": 507
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Avalugg",
+   "file": "cbd/metadata/avalugg.json",
+   "fetchedAt": "unknown",
+   "sha256": "112b667808b58fc52b5774b1110035fd5718538d6fa9d5cd7c2d0d13b77eab1c",
+   "bytes": 831
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Avalugg-Hisui",
+   "file": "cbd/metadata/avalugghisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "5327e7332e32d915eab295acc32dcc1efecf167290b89cbdeab55e6db9a4daad",
+   "bytes": 837
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Azumarill",
+   "file": "cbd/metadata/azumarill.json",
+   "fetchedAt": "unknown",
+   "sha256": "d4534c8fcde9e19f54052930320d73a6377c344941702b770950c05f8bdae9dc",
+   "bytes": 530
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Banette",
+   "file": "cbd/metadata/banette.json",
+   "fetchedAt": "unknown",
+   "sha256": "714506deffd9c7c9d9269526306b69ec9b3a09dbd48bb396d0c1a310baddee78",
+   "bytes": 793
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Barbaracle",
+   "file": "cbd/metadata/barbaracle.json",
+   "fetchedAt": "unknown",
+   "sha256": "de992f9efa6dde0568565d56c55a30ded08f2dd3a1e940575cbe944217433802",
+   "bytes": 845
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Basculegion",
+   "file": "cbd/metadata/basculegion.json",
+   "fetchedAt": "unknown",
+   "sha256": "c092073fdeae033c5d8649b6c985431c8398b56238da7ce63676039630f2e347",
+   "bytes": 907
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Basculegion-F",
+   "file": "cbd/metadata/basculegionf.json",
+   "fetchedAt": "unknown",
+   "sha256": "a3335bd399b5c357d76c40b2f111f7d56eb1268f1491e45203308fce6d611119",
+   "bytes": 909
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Bastiodon",
+   "file": "cbd/metadata/bastiodon.json",
+   "fetchedAt": "unknown",
+   "sha256": "35407d5576c5121faee89cb713b9d3e3f219657ad7bbaa5e13d4bdcb0358911a",
+   "bytes": 516
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Baxcalibur",
+   "file": "cbd/metadata/baxcalibur.json",
+   "fetchedAt": "unknown",
+   "sha256": "0ac6f450d23d0427dc51e7de0c5d02e44c534e1761b6412b40eff251f45351ce",
+   "bytes": 843
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Beartic",
+   "file": "cbd/metadata/beartic.json",
+   "fetchedAt": "unknown",
+   "sha256": "5398a8897c9fdc0f1562980e2043796f0ef24ad397a50a42d065493ac76dbcf3",
+   "bytes": 513
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Beedrill",
+   "file": "cbd/metadata/beedrill.json",
+   "fetchedAt": "unknown",
+   "sha256": "75bb351b4f1aec91df16553f7a507fe5f822690f6eb516d05f8afe6cf09ea874",
+   "bytes": 800
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Bellibolt",
+   "file": "cbd/metadata/bellibolt.json",
+   "fetchedAt": "unknown",
+   "sha256": "90dd86cfcd890da21310424de0ebd9d96937274f87054b80ac4098f73f2162c3",
+   "bytes": 526
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Blastoise",
+   "file": "cbd/metadata/blastoise.json",
+   "fetchedAt": "unknown",
+   "sha256": "e9c8471e017ec81059c2391fa604718712d84805d7fecff9ca0be6f9b5ee63bb",
+   "bytes": 813
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Blaziken",
+   "file": "cbd/metadata/blaziken.json",
+   "fetchedAt": "unknown",
+   "sha256": "f3cc08a44b9290f80f551e4f5139f1c97a039806a8b961d2daca8ff730f4cce1",
+   "bytes": 817
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Camerupt",
+   "file": "cbd/metadata/camerupt.json",
+   "fetchedAt": "unknown",
+   "sha256": "df0ad6203aff6a3cb7180154d22764157dd0bc789b6b9e15303d7ed8a5957a54",
+   "bytes": 826
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Castform",
+   "file": "cbd/metadata/castform.json",
+   "fetchedAt": "unknown",
+   "sha256": "a30d1bff670ffc3ba8ee7aea63e14ae3efe7787a612d52f01e41835ed27dd94a",
+   "bytes": 1423
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Ceruledge",
+   "file": "cbd/metadata/ceruledge.json",
+   "fetchedAt": "unknown",
+   "sha256": "812409027801d578f08ea58e4040a0ff93d20d422876dd1a27f10ac38ee2ea1e",
+   "bytes": 522
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Chandelure",
+   "file": "cbd/metadata/chandelure.json",
+   "fetchedAt": "unknown",
+   "sha256": "dc9b20476901a735bfa96a2de097fc61765ad207c0d9d7cbcbb96154bcca230b",
+   "bytes": 846
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Charizard",
+   "file": "cbd/metadata/charizard.json",
+   "fetchedAt": "unknown",
+   "sha256": "d27d136a4094adac2e1488c5d5c3768c53adb4b8dc12b32ab433cc1f6c122e44",
+   "bytes": 1140
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Chesnaught",
+   "file": "cbd/metadata/chesnaught.json",
+   "fetchedAt": "unknown",
+   "sha256": "6dbcc0ce3dd5fef3af60703b841812f91dbee28df18aaf5d3db255f9d60025e3",
+   "bytes": 839
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Chimecho",
+   "file": "cbd/metadata/chimecho.json",
+   "fetchedAt": "unknown",
+   "sha256": "476196ced2cda02a195c942405e9e4d5e5c0d460d342209b3f7d02e8aed11abf",
+   "bytes": 794
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Cinderace",
+   "file": "cbd/metadata/cinderace.json",
+   "fetchedAt": "unknown",
+   "sha256": "edf5e4573d00b9c75fd529c728ca78fe0e04b5d0cf639dea9a3d932caeda3e77",
+   "bytes": 504
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Clawitzer",
+   "file": "cbd/metadata/clawitzer.json",
+   "fetchedAt": "unknown",
+   "sha256": "a1ffd14e028b5964e26aec3ebf72f8dee7f17e7432e9946341744ac5f6955bd0",
+   "bytes": 507
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Clefable",
+   "file": "cbd/metadata/clefable.json",
+   "fetchedAt": "unknown",
+   "sha256": "f76df31cb04be56614e69e046b42d32bef7f476b83b62449e83047760b2fa062",
+   "bytes": 818
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Cofagrigus",
+   "file": "cbd/metadata/cofagrigus.json",
+   "fetchedAt": "unknown",
+   "sha256": "68f35c060e8d2899fd76dbb4875e4afc2af2302733ba7f68313f9b733603a9f2",
+   "bytes": 506
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Conkeldurr",
+   "file": "cbd/metadata/conkeldurr.json",
+   "fetchedAt": "unknown",
+   "sha256": "5db0b1ad4fbab8498d700ce4dca1e6ebe071dc815745a5d3e93de2985e385543",
+   "bytes": 529
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Corviknight",
+   "file": "cbd/metadata/corviknight.json",
+   "fetchedAt": "unknown",
+   "sha256": "f55fa8f6ef0690ed1b008a7145058b32bde1a510e45c5db570ba5de566445021",
+   "bytes": 543
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Crabominable",
+   "file": "cbd/metadata/crabominable.json",
+   "fetchedAt": "unknown",
+   "sha256": "e38de269d78ffccee7863b560f71c530c873e7be879fc3bd93b42f7c063cbbb8",
+   "bytes": 866
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Decidueye",
+   "file": "cbd/metadata/decidueye.json",
+   "fetchedAt": "unknown",
+   "sha256": "6423a69f5309bb1fd6bf0b0a5f69f472ee8d0f424b4b0bb03d9b5259f530bc00",
+   "bytes": 849
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Decidueye-Hisui",
+   "file": "cbd/metadata/decidueyehisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "0c9a5b99c9c077030d1916ff3997c6fd6173e94069251af33814007751511d79",
+   "bytes": 855
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Dedenne",
+   "file": "cbd/metadata/dedenne.json",
+   "fetchedAt": "unknown",
+   "sha256": "4f2492897c99ed744205e5d44763050de2906192c55a80907037838984a43d2a",
+   "bytes": 512
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Delphox",
+   "file": "cbd/metadata/delphox.json",
+   "fetchedAt": "unknown",
+   "sha256": "71c3e716e8225f0f20dde744fc310eaa865a4a99a65a1a898b6725240b17533a",
+   "bytes": 791
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Diggersby",
+   "file": "cbd/metadata/diggersby.json",
+   "fetchedAt": "unknown",
+   "sha256": "5de555028f1ff982ec867ade15ce707d50bd54a9878a984f58b325c768e75145",
+   "bytes": 528
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Ditto",
+   "file": "cbd/metadata/ditto.json",
+   "fetchedAt": "unknown",
+   "sha256": "d6944e3f92c97fb9318ece251082105b0eaedb60862d5950a357653ad29e6cae",
+   "bytes": 482
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Dragalge",
+   "file": "cbd/metadata/dragalge.json",
+   "fetchedAt": "unknown",
+   "sha256": "b761a54d892e91baba6a792ca50ab1c9cb8ffc247bc262a7acd0faec949f5c6a",
+   "bytes": 837
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Dragapult",
+   "file": "cbd/metadata/dragapult.json",
+   "fetchedAt": "unknown",
+   "sha256": "9089b32559818797083d5fefc32305352d1e900a9ec05b244cab23d05515c0c4",
+   "bytes": 536
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Dragonite",
+   "file": "cbd/metadata/dragonite.json",
+   "fetchedAt": "unknown",
+   "sha256": "a57c8bb7f71d53b89db8ee3d305a42b3e3e76eea8a1c24f16f6e323b194aa991",
+   "bytes": 831
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Drampa",
+   "file": "cbd/metadata/drampa.json",
+   "fetchedAt": "unknown",
+   "sha256": "1f5328b7078c6b9e2bb34caf3e2b4784cf32545c2b27672f87cde5714558ccff",
+   "bytes": 804
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Eelektross",
+   "file": "cbd/metadata/eelektross.json",
+   "fetchedAt": "unknown",
+   "sha256": "6a55fb1a9a7caaee491aa25778aab891bb7b7a5ba0fbff0a43e809a08cdd2316",
+   "bytes": 816
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Emboar",
+   "file": "cbd/metadata/emboar.json",
+   "fetchedAt": "unknown",
+   "sha256": "2b57be0d4afe465cb471e552baeb39914d7812aed0d93f07618a44e298dd493e",
+   "bytes": 792
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Emolga",
+   "file": "cbd/metadata/emolga.json",
+   "fetchedAt": "unknown",
+   "sha256": "2424f189173d3f625c0defae2235f9535e5466b7d1d669dc966a36376a06f53d",
+   "bytes": 500
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Empoleon",
+   "file": "cbd/metadata/empoleon.json",
+   "fetchedAt": "unknown",
+   "sha256": "3e19aeda3a97cc09f60d3c59eaa7ab1529e2b624521ddf0fe44dd31f30b9bf81",
+   "bytes": 515
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Espathra",
+   "file": "cbd/metadata/espathra.json",
+   "fetchedAt": "unknown",
+   "sha256": "a8b238812b44ddb3a4d5393b7f71f909c97900e16d353c1f19d341a71cfc8a12",
+   "bytes": 519
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Espeon",
+   "file": "cbd/metadata/espeon.json",
+   "fetchedAt": "unknown",
+   "sha256": "173120e0b99b5f1a8c5e2ed7e78b6e4fcbaeed39578c4ddf147662566f941705",
+   "bytes": 502
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Excadrill",
+   "file": "cbd/metadata/excadrill.json",
+   "fetchedAt": "unknown",
+   "sha256": "54f85f3114ebfe4549d93832601d19125e1c242c2ddf9a0376e6412c22eace65",
+   "bytes": 840
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Falinks",
+   "file": "cbd/metadata/falinks.json",
+   "fetchedAt": "unknown",
+   "sha256": "10bb3c1814b4f38bf8c8753e35444e7f75c6bacda1c7969db657f863619e1686",
+   "bytes": 793
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Farfetch%E2%80%99d",
+   "file": "cbd/metadata/farfetchd.json",
+   "fetchedAt": "unknown",
+   "sha256": "0dc260ec32a8da93e897c86af6770aadfdde3ecc01fb35ccc2b2d31e873c22e1",
+   "bytes": 536
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Farigiraf",
+   "file": "cbd/metadata/farigiraf.json",
+   "fetchedAt": "unknown",
+   "sha256": "b44a37bd5326c044c35c4c16621d99ebf0f98224c8834509a252231230dd6ae6",
+   "bytes": 533
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Feraligatr",
+   "file": "cbd/metadata/feraligatr.json",
+   "fetchedAt": "unknown",
+   "sha256": "6dcd311f64b9cd891a8f041552848c79822d799737d0a394745c9231956bb14a",
+   "bytes": 827
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Flapple",
+   "file": "cbd/metadata/flapple.json",
+   "fetchedAt": "unknown",
+   "sha256": "7b48c247e52e3e01b25db5e023ccbbb12b2b282bd4afb3c62a7dc53fc620b05d",
+   "bytes": 509
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Flareon",
+   "file": "cbd/metadata/flareon.json",
+   "fetchedAt": "unknown",
+   "sha256": "2491eeea2bea3188aa24e7e3f362bddd6f792edde742e9eb1734cfa8b7cabfe4",
+   "bytes": 496
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Floette-Eternal",
+   "file": "cbd/metadata/floetteeternal.json",
+   "fetchedAt": "unknown",
+   "sha256": "d182a3fa7ab436edf6d2d6d363c2f522bb11645ea14c4d290ffebfc05c7745a2",
+   "bytes": 798
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Florges",
+   "file": "cbd/metadata/florges.json",
+   "fetchedAt": "unknown",
+   "sha256": "b1badecb26ec92685cdc89cdeaca0288b4687cbac6bbe72fb7a4a00f310a425a",
+   "bytes": 532
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Forretress",
+   "file": "cbd/metadata/forretress.json",
+   "fetchedAt": "unknown",
+   "sha256": "fe510969f138e929ac91f8bcf190fbf530e2655b2d620ce9c3b871532d611c19",
+   "bytes": 519
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Froslass",
+   "file": "cbd/metadata/froslass.json",
+   "fetchedAt": "unknown",
+   "sha256": "72fbf4a7a839f8522078ad384f5eb6c1b230e48a7571bba5e3503443b8c69c75",
+   "bytes": 812
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Furfrou",
+   "file": "cbd/metadata/furfrou.json",
+   "fetchedAt": "unknown",
+   "sha256": "10731a40d29f9cebb04439e3be7e6a63aa2c6fc2acbbb6ae852564670a236107",
+   "bytes": 529
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Gallade",
+   "file": "cbd/metadata/gallade.json",
+   "fetchedAt": "unknown",
+   "sha256": "3b78b0386f5ab0c83771d8d7f5a891786c2bcbcb28eeee0dd4097b05c8833501",
+   "bytes": 824
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Garbodor",
+   "file": "cbd/metadata/garbodor.json",
+   "fetchedAt": "unknown",
+   "sha256": "e845f1701c4330a4266b2a2cef15d54a6ee1906f5dea67ff4b52f9967629cf10",
+   "bytes": 517
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Garchomp",
+   "file": "cbd/metadata/garchomp.json",
+   "fetchedAt": "unknown",
+   "sha256": "9bbbd248f85f1be2611b4479f36487598b51dc787e3bd4a829e37865571fec87",
+   "bytes": 1122
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Gardevoir",
+   "file": "cbd/metadata/gardevoir.json",
+   "fetchedAt": "unknown",
+   "sha256": "e15cd8bef11aef1948ed1733b2cd2501d685d20561749cd1e9b6ae0c80c52879",
+   "bytes": 833
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Garganacl",
+   "file": "cbd/metadata/garganacl.json",
+   "fetchedAt": "unknown",
+   "sha256": "e7607c3c2ca83e4fb3f10ee31995906cf0a25b6243f64b5c7863db6bf38e2e7f",
+   "bytes": 526
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Gengar",
+   "file": "cbd/metadata/gengar.json",
+   "fetchedAt": "unknown",
+   "sha256": "9e204b2d06db47db8cecb4ff68c5ed8ec733e2890defeb7b477bf42046e3a04a",
+   "bytes": 784
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Gholdengo",
+   "file": "cbd/metadata/gholdengo.json",
+   "fetchedAt": "unknown",
+   "sha256": "fc92466c4be56374b7c33943f1e12ace4c0f3688411648095a42c2dbb05c4136",
+   "bytes": 513
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Glaceon",
+   "file": "cbd/metadata/glaceon.json",
+   "fetchedAt": "unknown",
+   "sha256": "38450b54b4d8b7dee08c73d2a8f41132fd4639c2dbc0e527528bbd87e2e83da9",
+   "bytes": 499
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Glalie",
+   "file": "cbd/metadata/glalie.json",
+   "fetchedAt": "unknown",
+   "sha256": "5c7fa7745d2889479e64a0a244476468d4f12ff3fd4e838feb1b3f30fbefed18",
+   "bytes": 788
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Glimmora",
+   "file": "cbd/metadata/glimmora.json",
+   "fetchedAt": "unknown",
+   "sha256": "016303b557bd9d1a3ce670d976748f1d9c280f3f013496bf7da029f73cbf0fb4",
+   "bytes": 819
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Gliscor",
+   "file": "cbd/metadata/gliscor.json",
+   "fetchedAt": "unknown",
+   "sha256": "21fa496d65328aad11376ec7532b088500cd85eb812fe2a6fa64ef1b67fab729",
+   "bytes": 524
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Gogoat",
+   "file": "cbd/metadata/gogoat.json",
+   "fetchedAt": "unknown",
+   "sha256": "cca3b31cf0ba368ece4dc9154cc4655b8e1123e378dfad035c8dba509649c655",
+   "bytes": 498
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Golisopod",
+   "file": "cbd/metadata/golisopod.json",
+   "fetchedAt": "unknown",
+   "sha256": "750dd63388a8b2eeab019ac355f78b326f75709348dc086509cbf9b717b48739",
+   "bytes": 814
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Golurk",
+   "file": "cbd/metadata/golurk.json",
+   "fetchedAt": "unknown",
+   "sha256": "58a259cb22382be954ac9aa9fbd3015a7333af542505961865c9c282af4766db",
+   "bytes": 800
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Goodra",
+   "file": "cbd/metadata/goodra.json",
+   "fetchedAt": "unknown",
+   "sha256": "b55627a4226564dc139b0dcd7facbe0ca82e390144dd290aa35751d996537864",
+   "bytes": 834
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Goodra-Hisui",
+   "file": "cbd/metadata/goodrahisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "896ce52a465412e56010d9f5357422dc96ee78d3c26906d8f42cc2deab51758f",
+   "bytes": 840
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Gourgeist",
+   "file": "cbd/metadata/gourgeist.json",
+   "fetchedAt": "unknown",
+   "sha256": "aef55bc243c2a94806294a66e1ad9b80f9f72e40a69931d543fa2c63d92cf6df",
+   "bytes": 1567
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Gourgeist-Large",
+   "file": "cbd/metadata/gourgeistlarge.json",
+   "fetchedAt": "unknown",
+   "sha256": "5f8cd37cf79eca64aaa52896e6667a34a6e4cdef80e202ee70f1f102a3c1d3c5",
+   "bytes": 1573
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Gourgeist-Small",
+   "file": "cbd/metadata/gourgeistsmall.json",
+   "fetchedAt": "unknown",
+   "sha256": "6ee08bdf5124cb9d321b4470ea7e31f2eb63a97e48c14c15ca04eaa729427c8e",
+   "bytes": 1573
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Gourgeist-Super",
+   "file": "cbd/metadata/gourgeistsuper.json",
+   "fetchedAt": "unknown",
+   "sha256": "b8c1325a84a4d8ea1dabcea9898c3a29d854cc0f2cdc8d3ee239cdf775a5b4dd",
+   "bytes": 1573
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Grapploct",
+   "file": "cbd/metadata/grapploct.json",
+   "fetchedAt": "unknown",
+   "sha256": "b6b14076d2a545879b02839e80fcdc9d32881a41250d1e325efbca32fdb662c2",
+   "bytes": 512
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Greninja",
+   "file": "cbd/metadata/greninja.json",
+   "fetchedAt": "unknown",
+   "sha256": "9cea75e72cd144234465d67e07540ac7d37ec119bd3f0632bb16399b27c737ba",
+   "bytes": 1129
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Grimmsnarl",
+   "file": "cbd/metadata/grimmsnarl.json",
+   "fetchedAt": "unknown",
+   "sha256": "be6839c94673ed3caa250c0fa7a233c4d45fc849e81063672915fc38d5cd5639",
+   "bytes": 531
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Gyarados",
+   "file": "cbd/metadata/gyarados.json",
+   "fetchedAt": "unknown",
+   "sha256": "5f7cbb62db1c1b0c2b37969985079fe156d9efb2cbf605d3cdbd72ddd045b466",
+   "bytes": 812
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Hatterene",
+   "file": "cbd/metadata/hatterene.json",
+   "fetchedAt": "unknown",
+   "sha256": "11b9f57edbb1a2faba0b6f3b31251e2dac73aedc1ea45b628c5dae21c46aedb1",
+   "bytes": 535
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Hawlucha",
+   "file": "cbd/metadata/hawlucha.json",
+   "fetchedAt": "unknown",
+   "sha256": "3a4615fb8174c5ff783b4101eb83431ff69cc208abaf50dafce297b5c8a44fd2",
+   "bytes": 825
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Heliolisk",
+   "file": "cbd/metadata/heliolisk.json",
+   "fetchedAt": "unknown",
+   "sha256": "bca6872346ccf410fc139747974205e0c5017637a3576b39166533b4bf56410e",
+   "bytes": 534
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Heracross",
+   "file": "cbd/metadata/heracross.json",
+   "fetchedAt": "unknown",
+   "sha256": "9f5639aa66459c509062d1dff04bdcb7b7e2c20788e427541a45596276173af2",
+   "bytes": 819
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Hippowdon",
+   "file": "cbd/metadata/hippowdon.json",
+   "fetchedAt": "unknown",
+   "sha256": "a104df645d86c8ff76ada1523fb75594119135ec32396273065555de9e2ce903",
+   "bytes": 517
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Houndoom",
+   "file": "cbd/metadata/houndoom.json",
+   "fetchedAt": "unknown",
+   "sha256": "9c3317dadf584f0ede238c41ae82e8b24c3094f702c4eb93191ec954ee2a8a9b",
+   "bytes": 821
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Houndstone",
+   "file": "cbd/metadata/houndstone.json",
+   "fetchedAt": "unknown",
+   "sha256": "dbf006a536a974e1f134792a51cb6f1634580cc6d8954b4a8f3e1bcc4d05c6f4",
+   "bytes": 516
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Hydrapple",
+   "file": "cbd/metadata/hydrapple.json",
+   "fetchedAt": "unknown",
+   "sha256": "fde0d5143ca06d26928f341855ed7ca9d71e0a8085ec2d2b2eb8515016e8382a",
+   "bytes": 541
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Hydreigon",
+   "file": "cbd/metadata/hydreigon.json",
+   "fetchedAt": "unknown",
+   "sha256": "443c6f42c1cb645a983b0851270e227579c8dfa8ff230daddfc67bf69450ca60",
+   "bytes": 511
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Incineroar",
+   "file": "cbd/metadata/incineroar.json",
+   "fetchedAt": "unknown",
+   "sha256": "43bd446a0b7386b4ed23dedc047831a2cf678800b99bbf5f3f471c66cb257cc1",
+   "bytes": 520
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Indeedee",
+   "file": "cbd/metadata/indeedee.json",
+   "fetchedAt": "unknown",
+   "sha256": "043d8f32017c86865243e72ad13c469a148127bacffe44efdbf34e1e21ced32b",
+   "bytes": 869
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Indeedee-F",
+   "file": "cbd/metadata/indeedeef.json",
+   "fetchedAt": "unknown",
+   "sha256": "da7f8394f9df8bfcf3a26557d00b599dae1f935819e3904e70609cba850cc0d8",
+   "bytes": 871
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Infernape",
+   "file": "cbd/metadata/infernape.json",
+   "fetchedAt": "unknown",
+   "sha256": "9c5acef54eeedb81fe928c8cccead00d0b0afbc7b77b94189591dcb9c1b98938",
+   "bytes": 518
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Inteleon",
+   "file": "cbd/metadata/inteleon.json",
+   "fetchedAt": "unknown",
+   "sha256": "75fbbeccbbdf4e18e633e011f020a6fb9c69ad5d09bbe7509f351151c7fdfe85",
+   "bytes": 502
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Jolteon",
+   "file": "cbd/metadata/jolteon.json",
+   "fetchedAt": "unknown",
+   "sha256": "5be6471c86db4f83bd2f4bde8cc890563fd2ad1edeeeca745fd038e56b38baf6",
+   "bytes": 505
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Kangaskhan",
+   "file": "cbd/metadata/kangaskhan.json",
+   "fetchedAt": "unknown",
+   "sha256": "0cadb036989ea09ca246d6a5272914bdea367b44c0cefd8f1da5ddd5a596c839",
+   "bytes": 838
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Kingambit",
+   "file": "cbd/metadata/kingambit.json",
+   "fetchedAt": "unknown",
+   "sha256": "608a144c7ca931a17b7f4a6d3343c2e79616615f0d607ca22c31e1fa0eea51b2",
+   "bytes": 533
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Kleavor",
+   "file": "cbd/metadata/kleavor.json",
+   "fetchedAt": "unknown",
+   "sha256": "e53dadde669417a5a54536db4ff80b5da067e318d7708ffb6ddbc41f6adc95a2",
+   "bytes": 513
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Klefki",
+   "file": "cbd/metadata/klefki.json",
+   "fetchedAt": "unknown",
+   "sha256": "11f5ae877fb2635a6d36b39cc30d5c0561f603e8a0a9835574b5d5cd68fe46bc",
+   "bytes": 500
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Kommo-o",
+   "file": "cbd/metadata/kommoo.json",
+   "fetchedAt": "unknown",
+   "sha256": "458795dd3e2506f764bbd1634ccd88bcc3d74657b9ca66eb599f0a2c759deb7a",
+   "bytes": 526
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Krookodile",
+   "file": "cbd/metadata/krookodile.json",
+   "fetchedAt": "unknown",
+   "sha256": "392f92e9c0ccbfaa2fb955143ab1f767c15f3585439d4ead02b962c220b63b9b",
+   "bytes": 535
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Leafeon",
+   "file": "cbd/metadata/leafeon.json",
+   "fetchedAt": "unknown",
+   "sha256": "e973718b5f19b31bdc39973c7336c27f8933aca72aea9530faacf37c6987298a",
+   "bytes": 504
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Liepard",
+   "file": "cbd/metadata/liepard.json",
+   "fetchedAt": "unknown",
+   "sha256": "af74ff18f384c8009e4eb411883fa3fcfee2081ccae1e8e6bbaad32adaf95f2e",
+   "bytes": 506
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Lopunny",
+   "file": "cbd/metadata/lopunny.json",
+   "fetchedAt": "unknown",
+   "sha256": "18cc4087083f8c83b97f8ee07231abb5a7f6e9e2bf0bf7c5a3dca470e62cab46",
+   "bytes": 801
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Lucario",
+   "file": "cbd/metadata/lucario.json",
+   "fetchedAt": "unknown",
+   "sha256": "0c818f5a558d058b663290ee2b5f2c5304d9499756fcdce503ff3ef506e6e0d3",
+   "bytes": 1126
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Luxray",
+   "file": "cbd/metadata/luxray.json",
+   "fetchedAt": "unknown",
+   "sha256": "e2fc21391c1283bde71ade512974142b787f21c807b9a2f1c962a5b32be20030",
+   "bytes": 501
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Lycanroc",
+   "file": "cbd/metadata/lycanroc.json",
+   "fetchedAt": "unknown",
+   "sha256": "c8bcc5f1c44aa81ff0ef5df20abc8df996cafe8e0aa69c2fe042cdac93395196",
+   "bytes": 1173
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Lycanroc-Dusk",
+   "file": "cbd/metadata/lycanrocdusk.json",
+   "fetchedAt": "unknown",
+   "sha256": "c447fb5f657677988f246ce4cb47dabd0f99101054a693dcfcd1baaa002a8eeb",
+   "bytes": 1178
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Lycanroc-Midnight",
+   "file": "cbd/metadata/lycanrocmidnight.json",
+   "fetchedAt": "unknown",
+   "sha256": "21d820fc46fb9454e8f9c18710705ed828a321a465823d9fe89fade8508ecf18",
+   "bytes": 1182
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Mabosstiff",
+   "file": "cbd/metadata/mabosstiff.json",
+   "fetchedAt": "unknown",
+   "sha256": "c5d6744c7609944a798ad99842b0fac1a6189d8ffa9f15b7b13a763fcb35ba8b",
+   "bytes": 529
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Machamp",
+   "file": "cbd/metadata/machamp.json",
+   "fetchedAt": "unknown",
+   "sha256": "cb922ddf8607eb40d71d95888d5cde607dc09c949b45e9d0ea447d121981f004",
+   "bytes": 509
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Malamar",
+   "file": "cbd/metadata/malamar.json",
+   "fetchedAt": "unknown",
+   "sha256": "1e68edc8367057d542c173ccb73eede175cb4c4832bb6487a45caa86789a3ff9",
+   "bytes": 817
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Mamoswine",
+   "file": "cbd/metadata/mamoswine.json",
+   "fetchedAt": "unknown",
+   "sha256": "fd5de7567f58fb6f1ba9c5328417e96cf1c7e6785f0a0c211bb81f1d42c7db77",
+   "bytes": 530
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Manectric",
+   "file": "cbd/metadata/manectric.json",
+   "fetchedAt": "unknown",
+   "sha256": "9cd1e942b8fc5d8e295cd6b5ed6d025475037f56c407f5f3cf0926978877ae63",
+   "bytes": 819
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Maushold-Four",
+   "file": "cbd/metadata/mausholdfour.json",
+   "fetchedAt": "unknown",
+   "sha256": "dd37e4b496e64aefa2a0005da12b60935867b4baf9acf5b62ec57a688059b029",
+   "bytes": 526
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Mawile",
+   "file": "cbd/metadata/mawile.json",
+   "fetchedAt": "unknown",
+   "sha256": "a269921affee5ceb9fecaee2d75152580cb56001221ae1e470c62ef9b769fff9",
+   "bytes": 805
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Medicham",
+   "file": "cbd/metadata/medicham.json",
+   "fetchedAt": "unknown",
+   "sha256": "95ca1aa5fadd11f175daadbbe55f408969173fc9ee937ff16c6fde9f5b25d33f",
+   "bytes": 821
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Meganium",
+   "file": "cbd/metadata/meganium.json",
+   "fetchedAt": "unknown",
+   "sha256": "c53bf64e620428d299450f4d6651ca8cdd2a8f5ae067c65737dddf4bd92a15e0",
+   "bytes": 808
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Meowscarada",
+   "file": "cbd/metadata/meowscarada.json",
+   "fetchedAt": "unknown",
+   "sha256": "a0a0b6a7f1bcb57d65971643eee39e44de14394a704a5bf7d132eec0c669cfd2",
+   "bytes": 527
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Meowstic",
+   "file": "cbd/metadata/meowstic.json",
+   "fetchedAt": "unknown",
+   "sha256": "eb906fb4c05261cb05a6f3eaa0db5622b89c7442975a66dc3df3262107e8103f",
+   "bytes": 1133
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Meowstic-F",
+   "file": "cbd/metadata/meowsticf.json",
+   "fetchedAt": "unknown",
+   "sha256": "d4c10703de55596b74746b8daae0870fffb9a167adb01e635c001108e9bfd4d1",
+   "bytes": 1135
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Metagross",
+   "file": "cbd/metadata/metagross.json",
+   "fetchedAt": "unknown",
+   "sha256": "af52091d4244b5171ec0d669507b9ade1667708ead74c7ab6535aa98b3437b38",
+   "bytes": 835
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Milotic",
+   "file": "cbd/metadata/milotic.json",
+   "fetchedAt": "unknown",
+   "sha256": "9e6e59efaf423872c39c84193395d9419bf110d41ecfabe1c423222c148cddae",
+   "bytes": 518
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Mimikyu",
+   "file": "cbd/metadata/mimikyu.json",
+   "fetchedAt": "unknown",
+   "sha256": "4be7d7dc2256f15d15e7c5ad26a705ebb749ade51dd275ca08cb727e548c8cdd",
+   "bytes": 496
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Morpeko",
+   "file": "cbd/metadata/morpeko.json",
+   "fetchedAt": "unknown",
+   "sha256": "36d203e5c75ab19c64d3802766999522630b83fc2a956240c20e5f1424da588a",
+   "bytes": 501
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Mr.%20Mime",
+   "file": "cbd/metadata/mrmime.json",
+   "fetchedAt": "unknown",
+   "sha256": "fc43f49923dab39a26ddf4c5f2546102ac6d9abde316e197f9271114f763c24a",
+   "bytes": 525
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Mr.%20Rime",
+   "file": "cbd/metadata/mrrime.json",
+   "fetchedAt": "unknown",
+   "sha256": "1e25556252b77d8f4240aba0eb7972f1914ece7ad80e2081089a4636a59f799d",
+   "bytes": 531
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Mudsdale",
+   "file": "cbd/metadata/mudsdale.json",
+   "fetchedAt": "unknown",
+   "sha256": "4407f35d637bef30185d84d6398305163f39dd61c006fe7377dddae263957d15",
+   "bytes": 520
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Musharna",
+   "file": "cbd/metadata/musharna.json",
+   "fetchedAt": "unknown",
+   "sha256": "5bcf00ec0abcdab8681fdb3c05eb9f713d685a3db93336876f0a2ce4be86adb5",
+   "bytes": 521
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Ninetales",
+   "file": "cbd/metadata/ninetales.json",
+   "fetchedAt": "unknown",
+   "sha256": "0c659602f3a58d71f95a5d34d681d1bd9b5c4539b0ee6c855bfbd4439a6d89b2",
+   "bytes": 838
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Ninetales-Alola",
+   "file": "cbd/metadata/ninetalesalola.json",
+   "fetchedAt": "unknown",
+   "sha256": "d4458c15588b500518546bea504ced3c429cda44b4489a536b8a663d3fa11a65",
+   "bytes": 844
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Noivern",
+   "file": "cbd/metadata/noivern.json",
+   "fetchedAt": "unknown",
+   "sha256": "7712d068e0f19c9294a454c9dda5410f2601b6cc3f9a55eb5068cd3bb0291b54",
+   "bytes": 519
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Oranguru",
+   "file": "cbd/metadata/oranguru.json",
+   "fetchedAt": "unknown",
+   "sha256": "277af1f710a3fa9df4ee4e51b0170178b05117ce855d7d5b3067dbea1040e9f3",
+   "bytes": 529
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Orthworm",
+   "file": "cbd/metadata/orthworm.json",
+   "fetchedAt": "unknown",
+   "sha256": "b75dd4c03461a5afb751feeb96bb31ea20268b6f49fdb8f837496d4c353fe387",
+   "bytes": 509
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Overqwil",
+   "file": "cbd/metadata/overqwil.json",
+   "fetchedAt": "unknown",
+   "sha256": "6668d4576e251b2da59e684b3b88c3ade50cd83db15362ec2ba50581393c0e7f",
+   "bytes": 529
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Palafin",
+   "file": "cbd/metadata/palafin.json",
+   "fetchedAt": "unknown",
+   "sha256": "577da43c4a9eaca6d338f35a82e7270379a03a48f53deda5e2e16306ecf371e3",
+   "bytes": 836
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Pangoro",
+   "file": "cbd/metadata/pangoro.json",
+   "fetchedAt": "unknown",
+   "sha256": "e86aa4fa85654039aa37f952a6573317c93571a13541e551b1a3f39829214c9e",
+   "bytes": 519
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Passimian",
+   "file": "cbd/metadata/passimian.json",
+   "fetchedAt": "unknown",
+   "sha256": "0aa238a3e9946b32f4269998bf05b4b826ef45b5e18c72530f1e5f2703ccf006",
+   "bytes": 514
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Pawmot",
+   "file": "cbd/metadata/pawmot.json",
+   "fetchedAt": "unknown",
+   "sha256": "44fea541a40193d560c6ee5fd360ee88f4538ccc39635d17bb3523ac2c7a4bab",
+   "bytes": 521
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Pelipper",
+   "file": "cbd/metadata/pelipper.json",
+   "fetchedAt": "unknown",
+   "sha256": "98100e5005fdf6899d7124103c7c77adcdb7f7633a00dddac12d69acdc713689",
+   "bytes": 520
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Perrserker",
+   "file": "cbd/metadata/perrserker.json",
+   "fetchedAt": "unknown",
+   "sha256": "312d0528b6d8ad2888bef563f35ffa05d907eae0dc851a071f6d6c917fdd7314",
+   "bytes": 537
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Persian",
+   "file": "cbd/metadata/persian.json",
+   "fetchedAt": "unknown",
+   "sha256": "22a7f2d31d1c06ad00e5ca1a57e702e3eddfc09cdb205fb937f8496ef25d5920",
+   "bytes": 822
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Persian-Alola",
+   "file": "cbd/metadata/persianalola.json",
+   "fetchedAt": "unknown",
+   "sha256": "16d2902215c49195c93d07e8669e3b08b4b6e0fa97f753d08c20aff99f34c254",
+   "bytes": 828
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Pidgeot",
+   "file": "cbd/metadata/pidgeot.json",
+   "fetchedAt": "unknown",
+   "sha256": "f5402f2a858da26fc9e2ae9932db26e9df99de1ca1a7af21904a821fb95e88e9",
+   "bytes": 816
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Pikachu",
+   "file": "cbd/metadata/pikachu.json",
+   "fetchedAt": "unknown",
+   "sha256": "01ad8d6981f94ebcb817a44dfc95a7de680074f628fc31cdfbd2b29a244622fd",
+   "bytes": 503
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Pincurchin",
+   "file": "cbd/metadata/pincurchin.json",
+   "fetchedAt": "unknown",
+   "sha256": "b9d83b4836f5d35d468ef943237c3150ad8171168d12e7f048de76aaabe1a3db",
+   "bytes": 531
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Pinsir",
+   "file": "cbd/metadata/pinsir.json",
+   "fetchedAt": "unknown",
+   "sha256": "62cea1eecd7a521faacd57b61e591f9ebcd16253c1378cd85013ed9f8e52bed3",
+   "bytes": 794
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Politoed",
+   "file": "cbd/metadata/politoed.json",
+   "fetchedAt": "unknown",
+   "sha256": "ed8839b6aa1e5752550935cf4476d03c1820a9bb663523361ad8ec36872d65ff",
+   "bytes": 512
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Polteageist",
+   "file": "cbd/metadata/polteageist.json",
+   "fetchedAt": "unknown",
+   "sha256": "360b9aab25b36ac2dcd01c7edbca9571add39ae6057ef5e73ee2f00f0bd8eb4a",
+   "bytes": 525
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Primarina",
+   "file": "cbd/metadata/primarina.json",
+   "fetchedAt": "unknown",
+   "sha256": "a85247f6f1d880a7b71c4bc184b90641d4644486c8043884ab1128ff84ce8d61",
+   "bytes": 517
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Pyroar",
+   "file": "cbd/metadata/pyroar.json",
+   "fetchedAt": "unknown",
+   "sha256": "9834b00fad506d839962ab7a007a6278edc58cedc48c96774c4fb81f0d9f8d2b",
+   "bytes": 794
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Quaquaval",
+   "file": "cbd/metadata/quaquaval.json",
+   "fetchedAt": "unknown",
+   "sha256": "7adec595bb40737ef773027231e8993418c8d1cdd39a6d4c3afacc23c46f12ef",
+   "bytes": 518
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Qwilfish",
+   "file": "cbd/metadata/qwilfish.json",
+   "fetchedAt": "unknown",
+   "sha256": "ebbb6d41b8709754b290ab8225181559057f08818d77000ccaf59ac4fe834d54",
+   "bytes": 528
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Raichu",
+   "file": "cbd/metadata/raichu.json",
+   "fetchedAt": "unknown",
+   "sha256": "e23f36d8ae376b046b05175b6d9caa419464bd43d5a11252a7402af5517c5767",
+   "bytes": 1405
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Raichu-Alola",
+   "file": "cbd/metadata/raichualola.json",
+   "fetchedAt": "unknown",
+   "sha256": "8ba7a6918d112e633a6c6f8f302a5c172b268e6d530253180513ca0870ae6534",
+   "bytes": 1411
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Rampardos",
+   "file": "cbd/metadata/rampardos.json",
+   "fetchedAt": "unknown",
+   "sha256": "472033cf366037d0dfa3e12bc86c12bc1282578ca711e556af0bc69e598450cf",
+   "bytes": 514
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Reuniclus",
+   "file": "cbd/metadata/reuniclus.json",
+   "fetchedAt": "unknown",
+   "sha256": "f7ff34321e86bdaf3b36919534f197c6f8ea42a90c9e267d82e5ca3f39ecda2b",
+   "bytes": 527
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Rhyperior",
+   "file": "cbd/metadata/rhyperior.json",
+   "fetchedAt": "unknown",
+   "sha256": "797c57e3a2d562f2eeac41dd8e3188263aa65c71653c212bc534f4ab3cee72c5",
+   "bytes": 533
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Rillaboom",
+   "file": "cbd/metadata/rillaboom.json",
+   "fetchedAt": "unknown",
+   "sha256": "8c9594c9b23391bd085d8c35b665d12debbef43fdeef7900dae5660b63962ec3",
+   "bytes": 516
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Roserade",
+   "file": "cbd/metadata/roserade.json",
+   "fetchedAt": "unknown",
+   "sha256": "407f17e003eed2734fd85ad78dcbbe079b89e3acc80393a2599f8f981b9ad41e",
+   "bytes": 529
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Rotom",
+   "file": "cbd/metadata/rotom.json",
+   "fetchedAt": "unknown",
+   "sha256": "721b3d8df3b4a0c70b2cd2e44909991b7d70d96b8cf0e6bda8b14b72075184ae",
+   "bytes": 1820
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Rotom-Fan",
+   "file": "cbd/metadata/rotomfan.json",
+   "fetchedAt": "unknown",
+   "sha256": "90a60a0ecd628c85524058f48f617eb441f0cad59cc0a6f2f719fb1fb6f84106",
+   "bytes": 1824
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Rotom-Frost",
+   "file": "cbd/metadata/rotomfrost.json",
+   "fetchedAt": "unknown",
+   "sha256": "e443db0dda4f6d3bfd2bcbd416777732730ddd33785d2eac9bac0e95f7c35577",
+   "bytes": 1826
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Rotom-Heat",
+   "file": "cbd/metadata/rotomheat.json",
+   "fetchedAt": "unknown",
+   "sha256": "11506eedda5d523c652f9c36c5f9fcf741bb5758170bbe98529222c8c86f66fe",
+   "bytes": 1825
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Rotom-Mow",
+   "file": "cbd/metadata/rotommow.json",
+   "fetchedAt": "unknown",
+   "sha256": "79606ca1d07836f4e268b31cea0454a88cd66a8ca0841393f92f3e8a0352586d",
+   "bytes": 1824
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Rotom-Wash",
+   "file": "cbd/metadata/rotomwash.json",
+   "fetchedAt": "unknown",
+   "sha256": "a3454e6f3f67b875d36a9fe9f286e3058a284cca1481c1b0d0f2f014d21f7438",
+   "bytes": 1825
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Runerigus",
+   "file": "cbd/metadata/runerigus.json",
+   "fetchedAt": "unknown",
+   "sha256": "adfaabafcf6d6b6c5cb55cb8bf6f2a1e33c8b354ca9bdb280e6930b7ad34f453",
+   "bytes": 518
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Sableye",
+   "file": "cbd/metadata/sableye.json",
+   "fetchedAt": "unknown",
+   "sha256": "e4ea4e1ae4c1f23d4cf6b7859a5295eb2c2a51bbf7b716c2b6f71e49f32475d3",
+   "bytes": 804
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Salamence",
+   "file": "cbd/metadata/salamence.json",
+   "fetchedAt": "unknown",
+   "sha256": "ce64bc9398f845e7887da3c2c3946ae01079e1825a296282352dde1e74519184",
+   "bytes": 825
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Salazzle",
+   "file": "cbd/metadata/salazzle.json",
+   "fetchedAt": "unknown",
+   "sha256": "0a564daa821936c6dc5955e22084e6c7a19f1bf8f4b4a30ee8e758b23ef69607",
+   "bytes": 512
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Samurott",
+   "file": "cbd/metadata/samurott.json",
+   "fetchedAt": "unknown",
+   "sha256": "d40ef6c2b6cdedc24b6c0f77f0aba4b84f48df3c528c80cd6e2be3e023aa791f",
+   "bytes": 832
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Samurott-Hisui",
+   "file": "cbd/metadata/samurotthisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "e1d46a93607e7177c266ce4730765689772ddd1d72d4c35998dc3476c80282ed",
+   "bytes": 838
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Sandaconda",
+   "file": "cbd/metadata/sandaconda.json",
+   "fetchedAt": "unknown",
+   "sha256": "79e2966b7529cffe96322f79f176390e5bab87bc668a82a1e8345deb8d223a91",
+   "bytes": 530
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Sceptile",
+   "file": "cbd/metadata/sceptile.json",
+   "fetchedAt": "unknown",
+   "sha256": "c8725bbab61d5388d2c546eb81041d17e5cabd08d94f6058c4a81168905a95d9",
+   "bytes": 810
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Scizor",
+   "file": "cbd/metadata/scizor.json",
+   "fetchedAt": "unknown",
+   "sha256": "677bf8821062cd22ebe64153b9e4a829a971b4df3179625abf0237cfced241b4",
+   "bytes": 797
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Scolipede",
+   "file": "cbd/metadata/scolipede.json",
+   "fetchedAt": "unknown",
+   "sha256": "f1e31c935f33d7b70d64bebb7f719e4738a2cdf7500b8dafc2148feab8ab20ee",
+   "bytes": 830
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Scovillain",
+   "file": "cbd/metadata/scovillain.json",
+   "fetchedAt": "unknown",
+   "sha256": "3b3e2ff05a9fb689593df8a6aa369515a38936df8d9ac0b51b12969cf88041e0",
+   "bytes": 836
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Scrafty",
+   "file": "cbd/metadata/scrafty.json",
+   "fetchedAt": "unknown",
+   "sha256": "03bbfe37ea1bda5565aa607437669ec08bc8c614e00a14373ddc5dd4ad5f2921",
+   "bytes": 811
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Serperior",
+   "file": "cbd/metadata/serperior.json",
+   "fetchedAt": "unknown",
+   "sha256": "d18e80ef9266d1da49c291d7b918d6b9b4c1393b18a34b6a980b37fa4eae7f0a",
+   "bytes": 512
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Sharpedo",
+   "file": "cbd/metadata/sharpedo.json",
+   "fetchedAt": "unknown",
+   "sha256": "2d0512903c23aadae29524a537f6d78f2111cf3b55e2ea5bfb79e614148f7bf3",
+   "bytes": 813
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Simipour",
+   "file": "cbd/metadata/simipour.json",
+   "fetchedAt": "unknown",
+   "sha256": "d34bde3e7b377d1c9db216b6d8d8092d99b226ee43aed666c3263b98fd5512c2",
+   "bytes": 504
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Simisage",
+   "file": "cbd/metadata/simisage.json",
+   "fetchedAt": "unknown",
+   "sha256": "d06587bbb63f2ef4702635be373a1cdd41e8a141e3cb2b801887b968b2deaa40",
+   "bytes": 505
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Simisear",
+   "file": "cbd/metadata/simisear.json",
+   "fetchedAt": "unknown",
+   "sha256": "a14e10fcf66ee398c0eafb538579943235b0ce2d352ba2a4fca0b1e7f4fb768b",
+   "bytes": 501
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Sinistcha",
+   "file": "cbd/metadata/sinistcha.json",
+   "fetchedAt": "unknown",
+   "sha256": "6c3ff3ed242af1ead07effcacb22412da5bbf51006f144177b0ce55a4adc1e71",
+   "bytes": 520
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Sirfetch%E2%80%99d",
+   "file": "cbd/metadata/sirfetchd.json",
+   "fetchedAt": "unknown",
+   "sha256": "9e0959f55ee80c15c6452abbb17809ff9c1a2f4b9bd8af378dcd19c5ac6b9ae4",
+   "bytes": 523
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Skarmory",
+   "file": "cbd/metadata/skarmory.json",
+   "fetchedAt": "unknown",
+   "sha256": "e64c038373ca4424de0033401940322c429ce9a8d6bb889358c01b897ee86422",
+   "bytes": 818
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Skeledirge",
+   "file": "cbd/metadata/skeledirge.json",
+   "fetchedAt": "unknown",
+   "sha256": "a8f99bfc0615c77dd0236e07e1da2769baadcc83f5a714952f16707b6b49a727",
+   "bytes": 518
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Slowbro",
+   "file": "cbd/metadata/slowbro.json",
+   "fetchedAt": "unknown",
+   "sha256": "0b991ef77a43d83e26831211d1b8fc53880fdfa2db7f96ea4863320d7ba33f46",
+   "bytes": 1161
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Slowbro-Galar",
+   "file": "cbd/metadata/slowbrogalar.json",
+   "fetchedAt": "unknown",
+   "sha256": "e381318027042b75378e6aa5bf26bfc606b324f2a7c63715337b7ab0757c14f6",
+   "bytes": 1167
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Slowking",
+   "file": "cbd/metadata/slowking.json",
+   "fetchedAt": "unknown",
+   "sha256": "3623c0567366f7c28d1e4eb5bc3382a282d27aaa74ca7d891595daa9c312739d",
+   "bytes": 880
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Slowking-Galar",
+   "file": "cbd/metadata/slowkinggalar.json",
+   "fetchedAt": "unknown",
+   "sha256": "82f2622f4232557f2fe175907f4358c83f6891163dd56de049a006fa7090aa6b",
+   "bytes": 886
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Slurpuff",
+   "file": "cbd/metadata/slurpuff.json",
+   "fetchedAt": "unknown",
+   "sha256": "8a75bdf76f3f1ffc6c9e8619ab77cf7da2cb9fe34d3ceedb445712e2db487df9",
+   "bytes": 505
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Sneasler",
+   "file": "cbd/metadata/sneasler.json",
+   "fetchedAt": "unknown",
+   "sha256": "b310da043a4e560d6967634fb86fd4d0cc693fdd5f88160eb4dbb98e7288caa1",
+   "bytes": 528
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Snorlax",
+   "file": "cbd/metadata/snorlax.json",
+   "fetchedAt": "unknown",
+   "sha256": "69424063df3ef4c5829a9ff9d68ccfded8e9a3d0565e483a9508ef74658fef0f",
+   "bytes": 511
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Spiritomb",
+   "file": "cbd/metadata/spiritomb.json",
+   "fetchedAt": "unknown",
+   "sha256": "9614480933428497b2dd47a88a9258d08e6c9f15250f884360270211e3df639c",
+   "bytes": 521
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Squawkabilly",
+   "file": "cbd/metadata/squawkabilly.json",
+   "fetchedAt": "unknown",
+   "sha256": "b9f4fecbe0db93b6e7fe218c1ccc25f2aebb6a7d2fc98a0a7a2901e3f23cc6d9",
+   "bytes": 552
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Squawkabilly-Yellow",
+   "file": "cbd/metadata/squawkabillyyellow.json",
+   "fetchedAt": "unknown",
+   "sha256": "53dd40b189d70eb97634806100624f1d994adea912a749822ce1848d2ac85972",
+   "bytes": 559
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Staraptor",
+   "file": "cbd/metadata/staraptor.json",
+   "fetchedAt": "unknown",
+   "sha256": "881244e0fd07a1db4bb28850e462f609f2d628eea1c60b0a319c2db70ed7fe61",
+   "bytes": 825
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Starmie",
+   "file": "cbd/metadata/starmie.json",
+   "fetchedAt": "unknown",
+   "sha256": "f56c654b72eab37f7a5f8dea9e2b69c9b4fa52c211b1836bae5a825f07b654b8",
+   "bytes": 822
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Steelix",
+   "file": "cbd/metadata/steelix.json",
+   "fetchedAt": "unknown",
+   "sha256": "334af3f6695bd0d8db1be05db7cc0b37667db23128eb0a9a0a5172a498603874",
+   "bytes": 813
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Stunfisk",
+   "file": "cbd/metadata/stunfisk.json",
+   "fetchedAt": "unknown",
+   "sha256": "0cca8a9e06e5aa760d22d2bf49545f77990904ee4f50bc13a7e953464b344eac",
+   "bytes": 839
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Stunfisk-Galar",
+   "file": "cbd/metadata/stunfiskgalar.json",
+   "fetchedAt": "unknown",
+   "sha256": "80db9406fa0bffa2b7ab8abdfb2182fa20a58399d8f9e6dd54c816f5858e4a56",
+   "bytes": 845
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Swalot",
+   "file": "cbd/metadata/swalot.json",
+   "fetchedAt": "unknown",
+   "sha256": "5a771e2299d7e3f347af83c75852425eaf21fb470a2d99e03eb4b58025aa4506",
+   "bytes": 509
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Swampert",
+   "file": "cbd/metadata/swampert.json",
+   "fetchedAt": "unknown",
+   "sha256": "aac8b592f9a1ffa0d09cceae0f4b39383a7c77b475ddd774177c16ec6c7964dc",
+   "bytes": 809
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Sylveon",
+   "file": "cbd/metadata/sylveon.json",
+   "fetchedAt": "unknown",
+   "sha256": "982340aeff4003304b75d4a4a2f607ad181192cafb1666a1f17a0f35ad1cc08c",
+   "bytes": 500
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Talonflame",
+   "file": "cbd/metadata/talonflame.json",
+   "fetchedAt": "unknown",
+   "sha256": "b53e18ca70be2f08e18c60bb53684d348b84a09771ff3ca8eba68f9e3ac97246",
+   "bytes": 524
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Tauros",
+   "file": "cbd/metadata/tauros.json",
+   "fetchedAt": "unknown",
+   "sha256": "c2cc6ddd0673fcab02e2f1beff231a0a25d28f75de1d748eb4f498adf2a3f657",
+   "bytes": 1654
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Tauros-Paldea-Aqua",
+   "file": "cbd/metadata/taurospaldeaaqua.json",
+   "fetchedAt": "unknown",
+   "sha256": "03ee7ed9f771e1512ade8692529ed3ef5599f4dcd619b0d0bf44a341c59af153",
+   "bytes": 1666
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Tauros-Paldea-Blaze",
+   "file": "cbd/metadata/taurospaldeablaze.json",
+   "fetchedAt": "unknown",
+   "sha256": "04cb7251058533693161888c14cc6245d367d183c749ca1cb15b25da70e052ba",
+   "bytes": 1667
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Tauros-Paldea-Combat",
+   "file": "cbd/metadata/taurospaldeacombat.json",
+   "fetchedAt": "unknown",
+   "sha256": "a16243c54d7f2d0d32b42d585e04c0897936387e2a862eefa6e9a4661e290ebe",
+   "bytes": 1668
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Thievul",
+   "file": "cbd/metadata/thievul.json",
+   "fetchedAt": "unknown",
+   "sha256": "9d88dc315a2e696cc7ece19cfdd4da338ad793b21f8704a967184e0a92ae60dd",
+   "bytes": 507
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Tinkaton",
+   "file": "cbd/metadata/tinkaton.json",
+   "fetchedAt": "unknown",
+   "sha256": "102b434a208ce4c427dce2a152c6145c957a1c16969aeb644ba54ed394eccddd",
+   "bytes": 527
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Torkoal",
+   "file": "cbd/metadata/torkoal.json",
+   "fetchedAt": "unknown",
+   "sha256": "e6fd7c78cc71793fd41b3f452cc60ae2b08ae5bfaf0b99821961c7e0a6088ab6",
+   "bytes": 513
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Torterra",
+   "file": "cbd/metadata/torterra.json",
+   "fetchedAt": "unknown",
+   "sha256": "70988c6e908bf65c103f1d44cc9398db6af4df003f8a137c4dc1c3cabc16244d",
+   "bytes": 516
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Toucannon",
+   "file": "cbd/metadata/toucannon.json",
+   "fetchedAt": "unknown",
+   "sha256": "a159ef657c1e64741c60d789c1ee41bc358541c04c6f2f876603fe6bdba60c86",
+   "bytes": 531
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Toxapex",
+   "file": "cbd/metadata/toxapex.json",
+   "fetchedAt": "unknown",
+   "sha256": "60f3d75009adada75892c4d083c414b3e67b12b11300f5586447a803dcbe87d8",
+   "bytes": 514
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Toxicroak",
+   "file": "cbd/metadata/toxicroak.json",
+   "fetchedAt": "unknown",
+   "sha256": "96870f825da3279046e5abd5a8b0c007355117bf081145e612d5f9880fe57b4b",
+   "bytes": 538
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Toxtricity",
+   "file": "cbd/metadata/toxtricity.json",
+   "fetchedAt": "unknown",
+   "sha256": "66cfbfdc8af3ffb985cf7a1546001de4530c73dc6f2c53949d0b31c4dec9699a",
+   "bytes": 892
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Toxtricity-Low-Key",
+   "file": "cbd/metadata/toxtricitylowkey.json",
+   "fetchedAt": "unknown",
+   "sha256": "12aa2754f1d74ce6dadcf77c54d95bbe507277530e63562dbbd04369f68d50f8",
+   "bytes": 900
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Trevenant",
+   "file": "cbd/metadata/trevenant.json",
+   "fetchedAt": "unknown",
+   "sha256": "61f9982057d51ae60c0da1ad245a8b834ddeef9a87f6a3dc3454ae52854c922e",
+   "bytes": 526
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Tsareena",
+   "file": "cbd/metadata/tsareena.json",
+   "fetchedAt": "unknown",
+   "sha256": "682c8803c34beb95d73f4d2fb6ada64edc35025694eecac167642236211bfafc",
+   "bytes": 525
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Typhlosion",
+   "file": "cbd/metadata/typhlosion.json",
+   "fetchedAt": "unknown",
+   "sha256": "91ffa8d50d5fbf76a0b27f2901bbff9fa206bc13dc800c889510f815f23099b4",
+   "bytes": 843
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Typhlosion-Hisui",
+   "file": "cbd/metadata/typhlosionhisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "58d7d6572a87b49007d5973e01d43a14de44577b2358fb60db2f1fadb19af3e9",
+   "bytes": 849
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Tyranitar",
+   "file": "cbd/metadata/tyranitar.json",
+   "fetchedAt": "unknown",
+   "sha256": "1bdad945074da60dfb271cd7071d0a5bc634cb813af6fd5d642e0272a5d53bf1",
+   "bytes": 821
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Tyrantrum",
+   "file": "cbd/metadata/tyrantrum.json",
+   "fetchedAt": "unknown",
+   "sha256": "160383aa230433311624b770c72302d64a3cbff3717143e177e3dcfd0ba759d8",
+   "bytes": 520
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Umbreon",
+   "file": "cbd/metadata/umbreon.json",
+   "fetchedAt": "unknown",
+   "sha256": "dd0dca39bcb5e6d64bfa95090aa6e2a5119721537da167bfdb320bbb1ad54b73",
+   "bytes": 503
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Vanilluxe",
+   "file": "cbd/metadata/vanilluxe.json",
+   "fetchedAt": "unknown",
+   "sha256": "5d96a922bba4614ddc60f788fac19f77fe28e453822f7d5e8b56fafe8f43353b",
+   "bytes": 526
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Vaporeon",
+   "file": "cbd/metadata/vaporeon.json",
+   "fetchedAt": "unknown",
+   "sha256": "ac976f01d111f69dfcbed71d555569a4b18604e1dc056b0c44fdc6a918f044bf",
+   "bytes": 509
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Venusaur",
+   "file": "cbd/metadata/venusaur.json",
+   "fetchedAt": "unknown",
+   "sha256": "2f76b99a6ff0a9821081870a6e4c2c186cd1d01ee3503c54a613ef283a00d638",
+   "bytes": 818
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Victreebel",
+   "file": "cbd/metadata/victreebel.json",
+   "fetchedAt": "unknown",
+   "sha256": "8920ec95753e0c8b824bd81c98f5a9fbd8fb813f19ae11bce8b3b264c5e8a7cc",
+   "bytes": 835
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Vileplume",
+   "file": "cbd/metadata/vileplume.json",
+   "fetchedAt": "unknown",
+   "sha256": "084a05014eaffb44289a4937581e003c76c134624cdf4a29121dca3fe7651e0a",
+   "bytes": 524
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Vivillon-Fancy",
+   "file": "cbd/metadata/vivillonfancy.json",
+   "fetchedAt": "unknown",
+   "sha256": "b1b4fbc9c8f5c85498f07d7c5e7d39ca905e4c9277e87779c97554a197762821",
+   "bytes": 586
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Volcarona",
+   "file": "cbd/metadata/volcarona.json",
+   "fetchedAt": "unknown",
+   "sha256": "b0a30144b86cfd702840644b72a1fe03b730e0950cc5e4805f578296f96eefe1",
+   "bytes": 514
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Watchog",
+   "file": "cbd/metadata/watchog.json",
+   "fetchedAt": "unknown",
+   "sha256": "e0d172c26b6bb5a55cdc5a0711101484f62389a181eb821c24a258c08a8c1b94",
+   "bytes": 509
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Weavile",
+   "file": "cbd/metadata/weavile.json",
+   "fetchedAt": "unknown",
+   "sha256": "25509cbebb78dfdc2c4bdc0919aa30b37e3dde4722f5ceb1e569a04841a2ad31",
+   "bytes": 502
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Whimsicott",
+   "file": "cbd/metadata/whimsicott.json",
+   "fetchedAt": "unknown",
+   "sha256": "2e4a1be24938c607a57ce5807ffd27facb5b4ae6dad0f8b048f34373dffaeb6d",
+   "bytes": 538
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Wigglytuff",
+   "file": "cbd/metadata/wigglytuff.json",
+   "fetchedAt": "unknown",
+   "sha256": "6e1e465114c0bcbde32a5456e6205e75b3e8530407ea1b43f980087078e4eaa8",
+   "bytes": 533
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Wyrdeer",
+   "file": "cbd/metadata/wyrdeer.json",
+   "fetchedAt": "unknown",
+   "sha256": "60b94244387ae36d918d239d402073edb97d8b1b6408d684805d7d2e9e316e33",
+   "bytes": 518
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Zoroark",
+   "file": "cbd/metadata/zoroark.json",
+   "fetchedAt": "unknown",
+   "sha256": "f328cf34f2ede55506023bfa628e48c27e6b2f96312fa1a545f71b1016f7fa4e",
+   "bytes": 802
+  },
+  {
+   "url": "https://championsbattledata.com/api/metadata/Zoroark-Hisui",
+   "file": "cbd/metadata/zoroarkhisui.json",
+   "fetchedAt": "unknown",
+   "sha256": "becdde5ae9537ce6ce7f13c8877ae1f3b840293e38938849ace3af8d985a62c2",
+   "bytes": 808
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/abilities.csv",
+   "file": "pokeapi/abilities.csv",
+   "fetchedAt": "unknown",
+   "sha256": "cdbb24eef35c25b60d0b8d11c444e5463b2265625db7dc4e81095ac12b3fdddc",
+   "bytes": 7096
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/ability_names.csv",
+   "file": "pokeapi/ability_names.csv",
+   "fetchedAt": "unknown",
+   "sha256": "3ab56e90e939cc12fb3a351961fa43d7f65339fc812230f8e780af8c689f046c",
+   "bytes": 65918
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/item_names.csv",
+   "file": "pokeapi/item_names.csv",
+   "fetchedAt": "unknown",
+   "sha256": "04f66fe721d603a45a28a3e27007f0e21816f065721e1d5f64acf81784c60458",
+   "bytes": 498800
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/items.csv",
+   "file": "pokeapi/items.csv",
+   "fetchedAt": "unknown",
+   "sha256": "f08cd6dc30b447cb91cbe9232c79052e8521f32f6105bb1489b5bfabf4ca3241",
+   "bytes": 59564
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/languages.csv",
+   "file": "pokeapi/languages.csv",
+   "fetchedAt": "unknown",
+   "sha256": "fbb60019a6a461783d5671a995d5f590db61792a273e90faa0ed630d102a19b8",
+   "bytes": 291
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_names.csv",
+   "file": "pokeapi/move_names.csv",
+   "fetchedAt": "unknown",
+   "sha256": "4c7956f12f3fdbaa6897ac61f8235d2d9ecb78d8428247692b4d56eb486e6ad4",
+   "bytes": 204666
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/moves.csv",
+   "file": "pokeapi/moves.csv",
+   "fetchedAt": "unknown",
+   "sha256": "bda125c910e66d1117e7c9547f981aa137d9fb70fe1cba417d8c85590618d7eb",
+   "bytes": 42366
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/nature_names.csv",
+   "file": "pokeapi/nature_names.csv",
+   "fetchedAt": "unknown",
+   "sha256": "94d7d6adbfe4c8207f7896dd64dc1490f83d3bf7744beac83e6e03cd459ed70b",
+   "bytes": 3667
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/natures.csv",
+   "file": "pokeapi/natures.csv",
+   "fetchedAt": "unknown",
+   "sha256": "3536990f6adeaa1735551a6afe798649d22426e161c937da09d3ae9a5381309c",
+   "bytes": 586
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_form_names.csv",
+   "file": "pokeapi/pokemon_form_names.csv",
+   "fetchedAt": "unknown",
+   "sha256": "611518a329d2eb94f225ca8819aaf43829214d067ada6bf2837641fde0dd3cbe",
+   "bytes": 149263
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_forms.csv",
+   "file": "pokeapi/pokemon_forms.csv",
+   "fetchedAt": "unknown",
+   "sha256": "99bf8f7ad4dc1f2e291357a090cef6a575623ec3cbf9030d0e33656e6e608ae2",
+   "bytes": 63721
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
+   "file": "pokeapi/pokemon_species_names.csv",
+   "fetchedAt": "unknown",
+   "sha256": "dccdc3dfaae50ab69802b97eeeb7418d5aadf00664366d0c91f73c02345850ce",
+   "bytes": 414652
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv",
+   "file": "pokeapi/pokemon_species.csv",
+   "fetchedAt": "unknown",
+   "sha256": "e66e2eeb25fd3836b0ebab6bf87bbf01960aa3c0555e2bac495fa8393c5e0c45",
+   "bytes": 56884
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
+   "file": "pokeapi/pokemon_types.csv",
+   "fetchedAt": "unknown",
+   "sha256": "f1fc4bfd657a034ea3bf6972423b10276424aa068577b304a78a08996425ba05",
+   "bytes": 19058
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv",
+   "file": "pokeapi/pokemon.csv",
+   "fetchedAt": "unknown",
+   "sha256": "eb8a7f59134bf3763a0f3072a7794cb097413e6f6027c380a92dd8d63082ab80",
+   "bytes": 47082
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/type_names.csv",
+   "file": "pokeapi/type_names.csv",
+   "fetchedAt": "unknown",
+   "sha256": "bb92d0439a08b7dae00909a8db6d1af27422959f13f6c5e9ae065b99730cf863",
+   "bytes": 2874
+  },
+  {
+   "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
+   "file": "pokeapi/types.csv",
+   "fetchedAt": "unknown",
+   "sha256": "37f039c8d722f47d51ba1c5c5ecf9b7007235b1a9a1af2827645c777b70307c8",
+   "bytes": 321
+  },
+  {
+   "url": "https://champs.pokedb.tokyo/opendata/s8_single_ranked_teams.json",
+   "file": "pokedb/s8_single_ranked_teams.json",
+   "fetchedAt": "2026-12-13T11:20:45.010Z",
+   "sha256": "1a9a0dcf5facb5c72b2cae3bc62eb803c400158dba6ab74a1a9e6098ebd17068",
+   "bytes": 166653
+  }
+ ]
+}
