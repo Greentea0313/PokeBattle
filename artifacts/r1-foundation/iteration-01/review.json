@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "run_id": "r1-foundation",
+  "iteration": 1,
+  "agent": "Claude Opus (PM self-review, same session as Maker)",
+  "role": "static-review",
+  "base_sha": "4bb6e3f3cd5b96f0aa0ec4ef97f6e19f2efaacb8",
+  "target_sha": "bff0bb5faa18e9666b0d49e49e13591f9a85fa35",
+  "status": "findings",
+  "created_at": "2026-12-13T11:01:30Z",
+  "findings": [
+    {
+      "id": "R1-P3-1",
+      "severity": "P3",
+      "file": "public/sw.js",
+      "line": 21,
+      "evidence": "The fetch handler never stores network responses, so only '/', the manifest and one icon are cached at install; _next/static chunks are not. On a cache miss it falls back to caches.match('/') for every request type, so an offline JS or JSON request receives the HTML shell.",
+      "impact": "Offline launch shows the prerendered HTML without hydration, and SCR-06 (offline notice) cannot run. FR-11-02 is only partially met; acceptance criterion 4 of this Run explicitly defers the cache policy to R5, so this is not a blocker.",
+      "recommendation": "In R5, precache the exported app shell (including _next/static assets and data/*.json), use cache-first for hashed static assets, restrict the '/' fallback to navigation requests, and bump SHELL_CACHE when the policy changes."
+    },
+    {
+      "id": "R1-P4-1",
+      "severity": "P4",
+      "file": "package.json",
+      "line": 15,
+      "evidence": "npm audit --omit=dev reports advisories for next@14.2.35 (Image Optimizer, RSC deserialization, rewrites, next/image cache) and its bundled postcss; the only fix offered is next@16 (major).",
+      "impact": "All listed advisories target the Next.js server runtime or untrusted CSS input. With output: 'export' no Next server runs in production and PostCSS only processes repository CSS at build time, so they are not reachable here.",
+      "recommendation": "Keep 14.2.35 for the MVP (same version proven in ChronoLedger). Revisit a major upgrade after the acceptance review, not inside a feature Run."
+    }
+  ]
+}
