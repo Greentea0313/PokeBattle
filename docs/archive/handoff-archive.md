@@ -2,6 +2,21 @@
 
 > 마감한 Run 기록. 최신이 맨 위.
 
+#### ✅ Run: `argon-cross-review` *(WBS 8.3: R3·R4 PM 구현분 교차 리뷰)* — 2026-12-13 마감
+
+- **브랜치**: `run/8.3-argon-cross-review` · Base `377f5dd` · Target `bac624b`(1회차 리뷰) → `0670589`(2회차 수정, Base `e04a22e`) · 산출물 `2489e98`·`a5eb75a` · `main` 병합 `8f419ff`
+- **결과**: 1회차 P2 3건(V-07 대문자 명칭, Gemini 사고 파트, 프롬프트–V-07 계약) 수정. PM 결정대로 역할 보정(중복 −1·비중복 +0.5·편중 입력 반대 성향 +0.5), 입력별 동시 등장 정규화, `Taunt` 선봉 제외, V-07 배정 세트 기준, 빨강 경고 우선 정렬 반영. SW-04 표 2-6 정합화
+- **검증**: `main`에서 typecheck·lint·Vitest(23파일 109건)·build 통과. 실제 Gemini 호출 미실행(키 미등록)
+- **후속 후보**: `AR2-P3-1`(`thinkingBudget: 0`·출력 2048토큰 실호출 확인, 4096 상향 검토), `AR2-P4-1`~`3`, `AR-P3-4`(세트 백트래킹 배정), R7 P4 2건
+
+| Step | 상태 | 담당 모델 | 역할 | 비고 |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | `✅ DONE (SHA: 2489e98)` | ~~Gemini 4 Argon~~ ➡️ Gemini 4 Neon | Reviewer | 1회차 교차 리뷰 |
+| 2 | `✅ DONE` | Claude Opus | PM 결정 | 점수·역할·V-07 규칙 결정, 2회차 등록 |
+| 3 | `✅ DONE (SHA: 0670589)` | ~~Claude Opus~~ ➡️ Gemini 4 Neon | Maker(2회차) | |
+| 4 | `✅ DONE (SHA: a5eb75a)` | ~~Gemini 4 Argon~~ ➡️ Claude Opus | Reviewer(2회차) | P1·P2 0건 |
+| 5 | `✅ DONE (main 8f419ff)` | Claude Opus | PM 마감 | |
+
 #### ✅ Run: `r7-sets` *(WBS 7.2 후속: SCR-04)* — 2026-12-13 마감
 
 - **브랜치**: `run/7.2-sets` · Base `43628cf` · Target `37e6453`(1회차) → `d8aaef007ee32e7aa3714e95bb01f82f13cedb50`(2회차) · 산출물 `e66d971` · `main` 병합 `13371c0`

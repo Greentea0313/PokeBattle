@@ -4,6 +4,7 @@
 
 ## 2026-12-13
 
+- **R8 마감 (Gemini 4 Neon, PM 마감 대체)**: 자체 리뷰(P1·P2 0건, P3 3·P4 2) 후 `main` `--no-ff` 병합(`78efdad`), `main`에서 typecheck·lint·Vitest(27파일 123건)·build 통과. 남은 P3·P4는 후속 후보로 기록.
 - **R8 등록·Maker 완료 (Gemini 4 Neon, Opus 대체)**: `r8-ops`(브랜치 `run/9-ops`) — Discord 장애 알림(FR-13-02), 요청 제한 단일 KV 키 절감·폴백(R4-P4-2), Gemini `maxOutputTokens` 4096·설정화(`AR2-P3-1`), 용어 도움말(FR-09), 설치 안내(FR-11-04), SW 캐시 버전 자동화 구현. 검사 4종·함수 번들·Vitest 27파일 123건 통과(Target `1333f0b`). 리뷰 대기.
 - **argon-cross-review 마감 (Claude Opus, PM)**: R3·R4 교차 리뷰 2회차까지 완료(P2 3건 수정, 점수·역할 규칙 PM 결정 반영). 남은 P3 1건·P4 3건은 후속 후보. `main` 병합 `8f419ff`.
 - **R7 마감 (Claude Opus, PM)**: 추천 세트 상세·대안 세트·체크 목록. 2회차에서 대안 세트 지닌물건 겹침 확인 추가. `main` 병합 `13371c0`.
