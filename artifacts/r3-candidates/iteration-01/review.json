@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run_id": "r3-candidates",
+  "iteration": 1,
+  "agent": "Claude Opus (PM self-review, same session as Maker; planned reviewer Gemini 4 Argon pending)",
+  "role": "static-review",
+  "base_sha": "377f5dd2a025c5775c039cc3e615788cdeb32260",
+  "target_sha": "67034aac797a73e5c9cbcf9f9610792a4e7c0cf7",
+  "status": "findings",
+  "created_at": "2026-12-13T11:45:00Z",
+  "findings": [
+    {
+      "id": "R3-P3-1",
+      "severity": "P3",
+      "file": "lib/core/roles.ts",
+      "line": 7,
+      "evidence": "Across the 342 snapshot entries the rules yield lead 112, ace 94, cushion 73, breaker 46, support 17. The lead rule fires on any hazard, Fake Out or Taunt among the top four moves, and Taunt is common on bulky and support Pokémon.",
+      "impact": "About a third of the pool is 선봉, so the role term (γ = 0.1) separates candidates less than intended and some walls are labelled 선봉 in the fallback response.",
+      "recommendation": "Revisit with the reviewer: drop Taunt from the lead tools or require a speed/sash signal for it. Changing the rules is a scoring-rule change, so record the decision before editing."
+    },
+    {
+      "id": "R3-P3-2",
+      "severity": "P3",
+      "file": "functions/lib/candidates.ts",
+      "line": 79,
+      "evidence": "For a sparse input the co-occurrence term switches entirely to the CBD teammate rank score (top teammate = 1.0), while the displayed coOccurrence stays at the pokedb ratio, which is 0 for such inputs.",
+      "impact": "Fallback reasons and the evidence bar may show 0% for a candidate that ranked first because of CBD teammate data (EX-07).",
+      "recommendation": "In R4/R5 phrase evidence for sparse candidates with the teammate rank ('함께 자주 쓰이는 포켓몬 n위') instead of a percentage, and show the EX-07 notice."
+    },
+    {
+      "id": "R3-P4-1",
+      "severity": "P4",
+      "file": "functions/lib/candidates.ts",
+      "line": 129,
+      "evidence": "Candidates are kept species-unique, so only the better-scoring of a base form and its mega (e.g. Golisopod vs Mega Golisopod) reaches the list; several different megas can still appear together.",
+      "impact": "Matches V-03 (no two forms of one species). Whether a team may carry several mega stones is not stated in SW-03, so no rule limits it.",
+      "recommendation": "Leave as is for the MVP; add a rule only if the user confirms a one-mega limit."
+    }
+  ]
+}
