@@ -8,7 +8,25 @@
 
 ### 🚦 활성 Run
 
-- 없음
+#### 🚀 Run: `r8-ops` *(WBS 9.x: 운영·편의 권장 기능 및 KV·SW 개선)* — 2026-12-13
+
+- **목표**: Discord 장애 알림(FR-13-02), KV 쓰기 한도 대책(R4-P4-2), 용어 도움말(FR-09), 설치 안내(FR-11-04), SW 캐시 버전 자동화, `AR2-P3-1` 설정화·출력 상한 상향(4096) 구현
+- **브랜치**: `run/9-ops` · Base `1c2f753599c24c72bef5bb04e46270bbb83b2c06`
+- **근거**: SW-03 FR-09·FR-11-03·FR-11-04·FR-13-02·IF-07·CR-03·CR-08, SW-04 표 2-3·그림 2-9·2-10·2-16·표 2-7
+- **수용 기준**:
+  1. `AlertNotifier`: 5분 내 Gemini 5회 연속 실패 시 `DISCORD_WEBHOOK_URL`로 알림 전송, 30분 재알림 방지, 웹훅 실패 시 추천 무영향, 정상 요청 시 KV 쓰기 0
+  2. KV 쓰기 절감: 요청 제한 분·일 카운터를 단일 KV 키로 통합(쓰기 50% 절감), KV 장애 시 인스턴스 메모리 제한으로 폴백 및 `OpsEvent` 기록
+  3. `AR2-P3-1`·`AR2-P4-1`: `GEMINI_MAX_OUTPUT_TOKENS` 기본 4096 상향 및 `GEMINI_THINKING_BUDGET`·`GEMINI_MAX_OUTPUT_TOKENS` 환경 변수 지원, `candidates.test.ts` 단언 보강
+  4. 용어 도움말(`data/glossary.json` + `GlossaryTooltip`): 성격·특성·능력 포인트·역할·타입 배율에 `?` 도움말(성격 오름/내림·특성 한 줄 효과 포함), 키보드·바깥 클릭 닫기
+  5. 설치 안내(`InstallPrompt`): 첫 추천 결과 화면에서만 표시, `beforeinstallprompt` `[설치]` 및 iOS Safari 안내, 닫기 시 7일 숨김, `standalone`·`appinstalled` 숨김
+  6. SW 캐시 버전 자동화: `publish.mjs`가 `data/version.json`·`package.json`·본문 해시로 `public/sw.js` `VERSION` 결정론적 갱신(재빌드 시 diff 없음)
+  7. typecheck·lint·Vitest·build·`git diff --check` 통과
+
+| Step | 상태 | 담당 모델 | 역할 | 비고 |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | `🔄 IN_PROGRESS` | ~~Claude Opus~~ ➡️ Gemini 4 Neon | Maker | 사용자 지시("진행하도록 해")로 대체 착수 |
+| 2 | `⏳ WAITING` | Claude Opus *(대체: Gemini 4 Argon)* | Reviewer | `artifacts/r8-ops/iteration-01/{review,test}.json` 작성 |
+| 3 | `⏳ WAITING` | Claude Opus | PM 마감 | `main` `--no-ff` 병합, `progress`·`changelog`·직전 완료 Run 정리 |
 
 ### 📌 중단 체크포인트
 
@@ -16,9 +34,7 @@
 
 ### 🗂️ 예약 Run 요약 (자동 착수 안 함)
 
-| Run | WBS | 내용 | 계획 담당 | 리뷰 |
-| :--- | :--- | :--- | :--- | :--- |
-| `r8-ops` | 9.x | 장애 알림(Discord, FR-13-02), KV 쓰기 한도 대책(R4-P4-2), 용어 도움말(FR-09), 설치 안내(FR-11-04), SW 캐시 버전 자동화, 첫 실호출 때 `AR2-P3-1` 확인 | Opus | Argon |
+- 없음
 
 ### ✅ 직전 완료 Run
 
