@@ -16,6 +16,8 @@ export interface TeamMember {
   reason: string;
   /** Rank of the set assigned to this member (1~3), or null when the Pokémon has no set data. */
   setRank: number | null;
+  /** Ability of the assigned set, used by the weakness table's ability adjustments (FR-08-02). */
+  ability: { name: string; ko: string } | null;
   /** Evidence for the 펼치기 area (FR-06-04); absent for input members. */
   evidence?: {
     coOccurrence: number;
@@ -46,7 +48,7 @@ export interface RecommendError {
 }
 
 export const FALLBACK_NOTICE =
-  '지금은 AI 상세 설명을 잠시 불러오지 못해, 실제 상위권 데이터로 계산한 추천 팀과 세트를 먼저 보여 드려요.';
+  '지금은 AI 상세 설명을 잠시 불러오지 못해, 실제 상위권 데이터로 계산한 추천 팀을 먼저 보여 드려요.';
 
 export const ROLE_LABELS: Record<Role, { ko: string; description: string }> = {
   lead: { ko: '선봉', description: '먼저 나가서 판을 깔아 주는 역할' },
