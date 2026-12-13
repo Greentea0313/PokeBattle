@@ -88,23 +88,23 @@ describe('POST /api/recommend', () => {
     expect(String(sent.body)).not.toContain(KEY);
     const ids = body.generationConfig.responseSchema.properties.team.items.properties.id.enum;
     expect(ids).toEqual(['primarina', 'garchomp', ...candidates.map((c) => c.id)]);
-    expect(body.generationConfig.thinkingConfig).toEqual({ thinkingBudget: 0 });
+    expect(body.generationConfig.thinkingConfig).toBeUndefined();
     expect(body.generationConfig.maxOutputTokens).toBe(4096);
     expect(body.systemInstruction.parts[0].text).toContain('opponent 30자 이내');
     expect(body.systemInstruction.parts[0].text).toContain('항목당 120자 이내');
   });
 
-  it('supports GEMINI_THINKING_BUDGET=off and custom GEMINI_MAX_OUTPUT_TOKENS overrides (AR2-P3-1)', async () => {
+  it('supports GEMINI_THINKING_BUDGET and custom GEMINI_MAX_OUTPUT_TOKENS overrides (AR2-P3-1)', async () => {
     const { answer } = validAnswer(['garchomp']);
     let sent: RequestInit = {};
     const t = setup({
       reply: (init) => { sent = init; return ok(answer)(); },
-      env: { GEMINI_THINKING_BUDGET: 'off', GEMINI_MAX_OUTPUT_TOKENS: '3072' },
+      env: { GEMINI_THINKING_BUDGET: '0', GEMINI_MAX_OUTPUT_TOKENS: '3072' },
     });
     const res = await t.call({ pokemon: ['garchomp'], dataVersion });
     expect(res.status).toBe(200);
     const body = JSON.parse(String(sent.body));
-    expect(body.generationConfig.thinkingConfig).toBeUndefined();
+    expect(body.generationConfig.thinkingConfig).toEqual({ thinkingBudget: 0 });
     expect(body.generationConfig.maxOutputTokens).toBe(3072);
   });
 

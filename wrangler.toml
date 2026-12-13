@@ -6,10 +6,11 @@ compatibility_date = "2026-12-01"
 # Non-secret settings. GEMINI_API_KEY, RATE_LIMIT_SALT, and DISCORD_WEBHOOK_URL are Secrets:
 # set them in the Cloudflare dashboard (Settings → Variables and Secrets) or in a local .dev.vars file, never here.
 [vars]
-GEMINI_MODEL = "gemini-flash-latest"
-# Optional tuning overrides for the first live call (AR2-P3-1):
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_THINKING_BUDGET = "off"
+# Optional tuning overrides:
 # GEMINI_MAX_OUTPUT_TOKENS = "4096"
-# GEMINI_THINKING_BUDGET = "0"   # Set to "off" to omit thinkingConfig for models without thinking support.
+# Use "0" instead of "off" if switching to a thinking-enabled model such as gemini-3.6-flash.
 
 # Rate limiter and response cache. Create the namespace once with
 #   npx wrangler kv namespace create RECOMMEND_KV

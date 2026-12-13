@@ -3,7 +3,7 @@ import type { Prompt } from './prompt';
 
 export const GEMINI_TIMEOUT_MS = 8000;
 export const GEMINI_MAX_OUTPUT_TOKENS = 4096;
-export const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 export type GeminiFailure = 'no_key' | 'timeout' | 'rate_limited' | 'server_error' | 'client_error' | 'network' | 'empty';
 export type GeminiResult = { ok: true; text: string } | { ok: false; reason: GeminiFailure; status?: number };
@@ -27,7 +27,7 @@ export function parseGeminiTuning(env: {
   const maxOutputTokens = maxParsed >= 256 && maxParsed <= 65536 ? maxParsed : GEMINI_MAX_OUTPUT_TOKENS;
 
   const budgetRaw = env.GEMINI_THINKING_BUDGET?.trim().toLowerCase();
-  let thinkingBudget: number | 'off' = 0;
+  let thinkingBudget: number | 'off' = 'off';
   if (budgetRaw === 'off') thinkingBudget = 'off';
   else if (budgetRaw && /^\d+$/.test(budgetRaw)) thinkingBudget = Number(budgetRaw);
 
@@ -47,7 +47,7 @@ export async function callGemini(prompt: Prompt, options: GeminiOptions): Promis
       responseMimeType: 'application/json',
       responseSchema: prompt.schema,
     };
-    const budget = options.thinkingBudget ?? 0;
+    const budget = options.thinkingBudget ?? 'off';
     if (budget !== 'off') generationConfig.thinkingConfig = { thinkingBudget: budget };
 
     const response = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {

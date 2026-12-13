@@ -21,7 +21,7 @@
   - 배포: Cloudflare 대시보드 → Pages 프로젝트 → Settings → Variables and Secrets → `GEMINI_API_KEY`(Secret)
   - 로컬: `.dev.vars.example`을 `.dev.vars`로 복사해 값 입력(`.dev.vars`는 git 제외)
   - 키가 없으면 추천 API는 항상 대체 응답(데이터 계산 결과)을 돌려줌
-- **모델 및 생성 설정**: `wrangler.toml`의 `GEMINI_MODEL`(기본 `gemini-flash-latest`). 필요하면 `GEMINI_MAX_OUTPUT_TOKENS`(기본 `4096`), `GEMINI_THINKING_BUDGET`(기본 `0`, 미지원 모델은 `off`)을 환경 변수로 조정함
+- **모델 및 생성 설정**: `wrangler.toml`의 `GEMINI_MODEL`(기본 `gemini-3.5-flash-lite`, `GEMINI_THINKING_BUDGET = "off"`). 필요하면 `GEMINI_MAX_OUTPUT_TOKENS`(기본 `4096`), `GEMINI_THINKING_BUDGET`(사고 지원 모델은 `0`)을 환경 변수로 조정함
 - **KV**(요청 제한·응답 캐시): `npx wrangler kv namespace create RECOMMEND_KV` 후 `wrangler.toml`의 `[[kv_namespaces]]` 주석을 풀고 id 입력. 요청 제한은 클라이언트·일 단위 단일 키로 기록해 쓰기를 줄이며, KV 오류 시 인스턴스 메모리 제한으로 폴백함
 - 선택 Secret:
   - `RATE_LIMIT_SALT`: IP 해시용 값(IP 원문 미저장)
