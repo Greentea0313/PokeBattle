@@ -1,0 +1,27 @@
+# dependencies
+/node_modules
+__pycache__/
+.venv/
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+/coverage
+
+# Cloudflare / local secrets (Gemini key lives only in Secret or .dev.vars)
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# raw source snapshots fetched by the data CLI (not redistributed)
+/data/raw/
+
+# misc
+.DS_Store
+npm-debug.log*
