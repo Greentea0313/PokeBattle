@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "run_id": "r6-integration",
+  "iteration": 1,
+  "agent": "Claude Opus (PM self-review, same session as Maker)",
+  "role": "static-review",
+  "base_sha": "ac58b4ee83ead5d6327e98455c7c7459f9863a1a",
+  "target_sha": "3119117a7e8c4b4b6b2de0ea811abb4f2a36c99f",
+  "status": "findings",
+  "created_at": "2026-12-13T12:42:00Z",
+  "findings": [
+    {
+      "id": "R6-P2-1",
+      "severity": "P2",
+      "file": "tests/integration.test.ts",
+      "line": 1,
+      "evidence": "The 30 representative inputs run through the full handler with no key (fallback) and with a mocked Gemini answer. A live Gemini call, KV in Cloudflare, and service-worker caching in a real browser were not exercised (R4-P2-1, R5-P3-1).",
+      "impact": "The MVP is verified on the computed path only; the AI explanation path depends on the model and key the user sets up.",
+      "recommendation": "After the user registers GEMINI_API_KEY and the KV namespace, run npm run preview, request a few teams, and confirm outcome 'ai' in the log and the offline reload in Chrome."
+    },
+    {
+      "id": "R6-P3-1",
+      "severity": "P3",
+      "file": "docs/handoff.md",
+      "line": 1,
+      "evidence": "All Reviewer steps of R2~R6 were self-reviews by Claude Opus in the same session; the planned Gemini 4 Argon cross-review of R3 and R4 is still a reserved row.",
+      "impact": "Review independence planned in collaboration.md §2 has not happened yet.",
+      "recommendation": "Run the argon-cross-review row when the user switches to Gemini."
+    }
+  ]
+}
