@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "run_id": "r8-ops",
+  "iteration": 1,
+  "agent": "Gemini 4 Neon (self-review, same session as Maker; user requested direct Step 3 closeout)",
+  "role": "static-review",
+  "base_sha": "1c2f753599c24c72bef5bb04e46270bbb83b2c06",
+  "target_sha": "1333f0ba89a0b76b823c83220fd0438230701919",
+  "status": "findings",
+  "created_at": "2026-12-13T14:02:00Z",
+  "findings": [
+    {
+      "id": "R8-P3-1",
+      "severity": "P3",
+      "file": "functions/lib/alert.ts",
+      "line": 36,
+      "evidence": "Discord webhook delivery is verified with mocked fetch only because no DISCORD_WEBHOOK_URL secret is configured in this environment. In addition, if KV itself is unavailable during a quota outage, recordGeminiOutcome() catches the KV error and skips alerting.",
+      "impact": "Real Discord payload acceptance and alerting during simultaneous KV + Gemini outages are not live-tested.",
+      "recommendation": "Send one test alert after registering DISCORD_WEBHOOK_URL in Cloudflare Pages Secrets, and optionally fall back to an in-isolate failure streak counter when KV reads fail."
+    },
+    {
+      "id": "R8-P3-2",
+      "severity": "P3",
+      "file": "functions/lib/gemini.ts",
+      "line": 5,
+      "evidence": "GEMINI_MAX_OUTPUT_TOKENS was raised to 4096 and both GEMINI_MAX_OUTPUT_TOKENS and GEMINI_THINKING_BUDGET ('off' supported) are now env-configurable (AR2-P3-1), but no live generateContent call has been run because GEMINI_API_KEY is still unset.",
+      "impact": "First live verification of thinkingBudget: 0 and responseSchema against gemini-flash-latest remains pending until the user sets GEMINI_API_KEY.",
+      "recommendation": "On the first live preview call, confirm outcome 'ai' in the ops log; if the aliased model rejects thinkingConfig, set GEMINI_THINKING_BUDGET=off in wrangler.toml."
+    },
+    {
+      "id": "R8-P3-3",
+      "severity": "P3",
+      "file": "components/GlossaryTooltip.tsx",
+      "line": 65,
+      "evidence": "The tooltip popover uses absolute left-0 w-60 (240 px) anchored to the inline '?' button. When the trigger sits to the right of a long label on a 360 px mobile viewport (for example a nature line inside SetPanel or a role description inside MemberCard), left-0 + 240 px can extend past the right edge of the viewport.",
+      "impact": "On narrow 360 px screens, the right edge of an open glossary popover can clip or trigger horizontal scroll (HR-06).",
+      "recommendation": "Anchor the popover with right-0 or clamp/flip its horizontal offset relative to the card container (or render an inline disclosure block on narrow viewports)."
+    },
+    {
+      "id": "R8-P4-1",
+      "severity": "P4",
+      "file": "functions/lib/rateLimit.ts",
+      "line": 39,
+      "evidence": "Combining minute and daily counters into a single KV key rl:<client>:<day> cuts rate-limit KV writes in half (1 write/request), and KV errors now fall back to per-isolate memory with kvFallback logged. Under Cloudflare free tier (1,000 KV writes/day), sustained traffic above ~500-900 daily requests will still hit the KV write cap and degrade to per-isolate limits.",
+      "impact": "Free-tier KV write headroom is doubled, though high-traffic days still rely on isolate-local rate limiting.",
+      "recommendation": "Monitor kvFallback in Cloudflare Pages logs; migrate counters to Durable Objects or Cloudflare Rate Limiting rules only if traffic outgrows the free KV tier."
+    },
+    {
+      "id": "R8-P4-2",
+      "severity": "P4",
+      "file": "components/InstallPrompt.tsx",
+      "line": 17,
+      "evidence": "InstallPrompt and the automated SW cache version in public/sw.js are verified with jsdom unit tests and build idempotency checks, not in a real mobile browser (Android Chrome beforeinstallprompt / iOS Safari standalone / real SW update activation).",
+      "impact": "Browser-specific install prompt timing and SW update banner behavior remain to be spot-checked after Cloudflare Pages deployment.",
+      "recommendation": "Verify home-screen install and SW cache refresh on a real phone after deploying to Cloudflare Pages (AT-12)."
+    }
+  ]
+}

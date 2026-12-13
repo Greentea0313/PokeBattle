@@ -8,6 +8,7 @@ import { sameSpecies } from '@/lib/client/search';
 import { dataBadge } from '@/lib/core/dataLabel';
 import type { Recommendation } from '@/lib/core/recommendation';
 import type { DataVersion, Pokemon } from '@/lib/core/types';
+import InstallPrompt from './InstallPrompt';
 import OfflineNotice, { useOnline } from './OfflineNotice';
 import PokemonSprite from './PokemonSprite';
 import PopularPicker from './PopularPicker';
@@ -139,6 +140,7 @@ export default function HomeApp() {
           }}
         />
       )}
+      <InstallPrompt visible={phase === 'result' && Boolean(result)} />
       {phase === 'input' && (
         <section className="space-y-6">
           <div className="space-y-2">

@@ -5,6 +5,7 @@ import { ABILITY_EFFECTS } from '@/lib/core/abilityModifier';
 import { TYPE_LABELS } from '@/lib/core/recommendation';
 import type { Pokemon, TypeName } from '@/lib/core/types';
 import { analyzeWeakness, type WeaknessMember } from '@/lib/core/weakness';
+import GlossaryTooltip from './GlossaryTooltip';
 import TypeBadge from './TypeBadge';
 
 export interface WeaknessInput {
@@ -34,8 +35,9 @@ export default function WeaknessTable({ members }: { members: readonly WeaknessI
 
   return (
     <section aria-labelledby="weakness-title" className="space-y-3">
-      <h2 id="weakness-title" className="text-lg font-bold">
-        팀 타입 약점
+      <h2 id="weakness-title" className="flex items-center text-lg font-bold">
+        <span>팀 타입 약점</span>
+        <GlossaryTooltip term="multiplier" />
       </h2>
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="font-medium">주의할 타입</span>

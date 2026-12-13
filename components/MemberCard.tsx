@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { josa } from '@/lib/core/hangul';
 import { ROLE_LABELS, TYPE_LABELS, type TeamMember } from '@/lib/core/recommendation';
 import type { Pokemon } from '@/lib/core/types';
+import GlossaryTooltip from './GlossaryTooltip';
 import PokemonSprite from './PokemonSprite';
 import SetPanel from './SetPanel';
 import TypeBadge from './TypeBadge';
@@ -37,8 +38,9 @@ export default function MemberCard({ member, pokemon, inputNames, context }: { m
         </div>
       </header>
       <p className="mt-3 text-sm">
-        <span className="mr-2 rounded-full bg-content px-2 py-0.5 text-xs font-semibold text-surface">{role.ko}</span>
+        <span className="mr-1.5 rounded-full bg-content px-2 py-0.5 text-xs font-semibold text-surface">{role.ko}</span>
         <span className="text-content-muted">{role.description}</span>
+        <GlossaryTooltip term="role" />
       </p>
       <p className="mt-2 text-sm leading-relaxed">{member.reason}</p>
       <details className="mt-3 text-sm" onToggle={(event) => setSetOpen((event.currentTarget as HTMLDetailsElement).open)}>

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "run_id": "r8-ops",
+  "iteration": 1,
+  "agent": "Gemini 4 Neon (self-review, same session as Maker)",
+  "role": "dynamic-test",
+  "base_sha": "1c2f753599c24c72bef5bb04e46270bbb83b2c06",
+  "target_sha": "1333f0ba89a0b76b823c83220fd0438230701919",
+  "status": "passed",
+  "created_at": "2026-12-13T13:57:10Z",
+  "finished_at": "2026-12-13T13:57:55Z",
+  "sandbox": "unavailable",
+  "redactions_applied": false,
+  "tests": [
+    {
+      "name": "TypeScript",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "exit_code": 0,
+      "log_path": null
+    },
+    {
+      "name": "ESLint",
+      "command": "npm run lint",
+      "status": "passed",
+      "exit_code": 0,
+      "log_path": null
+    },
+    {
+      "name": "Vitest (27 files, 123 tests)",
+      "command": "npm test",
+      "status": "passed",
+      "exit_code": 0,
+      "log_path": null
+    },
+    {
+      "name": "Static export build + SW version idempotency",
+      "command": "npm run build",
+      "status": "passed",
+      "exit_code": 0,
+      "log_path": null
+    },
+    {
+      "name": "Pages Functions bundle",
+      "command": "npx wrangler pages functions build --outdir .wrangler/fn-build",
+      "status": "passed",
+      "exit_code": 0,
+      "log_path": null
+    },
+    {
+      "name": "Whitespace check",
+      "command": "git diff --check 1c2f753 1333f0b",
+      "status": "passed",
+      "exit_code": 0,
+      "log_path": null
+    },
+    {
+      "name": "Live Gemini and Discord webhook calls",
+      "command": "npm run preview + POST /api/recommend",
+      "status": "skipped",
+      "exit_code": null,
+      "log_path": null
+    }
+  ]
+}

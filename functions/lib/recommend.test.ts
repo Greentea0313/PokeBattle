@@ -20,15 +20,22 @@ function post(body: unknown, ip = '203.0.113.7'): Request {
   });
 }
 
-function setup(options: { reply?: (init: RequestInit) => Promise<Response> | Response; key?: string | undefined } = {}) {
+function setup(
+  options: {
+    reply?: (init: RequestInit, url: string) => Promise<Response> | Response;
+    key?: string | undefined;
+    env?: Partial<import('./recommend').RecommendEnv>;
+  } = {},
+) {
   let clock = Date.UTC(2026, 11, 13, 3, 0, 0);
   const kv = new MemoryKv(() => clock);
+  const fallbackKv = new MemoryKv(() => clock);
   const events: OpsEvent[] = [];
-  const fetchImpl = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+  const fetchImpl = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
     if (!options.reply) throw new Error('no reply');
-    return options.reply(init ?? {});
+    return options.reply(init ?? {}, String(url));
   });
-  const env = { GEMINI_API_KEY: 'key' in options ? options.key : KEY, RECOMMEND_KV: kv };
+  const env = { GEMINI_API_KEY: 'key' in options ? options.key : KEY, RECOMMEND_KV: kv, ...options.env };
   const call = async (body: unknown, ip?: string) => {
     const response = await handleRecommend(post(body, ip), env, {
       snapshot,
@@ -36,11 +43,12 @@ function setup(options: { reply?: (init: RequestInit) => Promise<Response> | Res
       now: () => clock,
       log: (e) => events.push(e),
       geminiTimeoutMs: 50,
+      fallbackKv,
     });
     const text = await response.text();
     return { status: response.status, text, body: JSON.parse(text) as Recommendation & RecommendError, headers: response.headers };
   };
-  return { call, kv, events, fetchImpl, advance: (ms: number) => { clock += ms; } };
+  return { call, kv, fallbackKv, events, fetchImpl, advance: (ms: number) => { clock += ms; } };
 }
 
 const ok = (answer: unknown) => () => new Response(geminiBody(answer), { status: 200 });
@@ -81,9 +89,23 @@ describe('POST /api/recommend', () => {
     const ids = body.generationConfig.responseSchema.properties.team.items.properties.id.enum;
     expect(ids).toEqual(['primarina', 'garchomp', ...candidates.map((c) => c.id)]);
     expect(body.generationConfig.thinkingConfig).toEqual({ thinkingBudget: 0 });
-    expect(body.generationConfig.maxOutputTokens).toBe(2048);
+    expect(body.generationConfig.maxOutputTokens).toBe(4096);
     expect(body.systemInstruction.parts[0].text).toContain('opponent 30자 이내');
     expect(body.systemInstruction.parts[0].text).toContain('항목당 120자 이내');
+  });
+
+  it('supports GEMINI_THINKING_BUDGET=off and custom GEMINI_MAX_OUTPUT_TOKENS overrides (AR2-P3-1)', async () => {
+    const { answer } = validAnswer(['garchomp']);
+    let sent: RequestInit = {};
+    const t = setup({
+      reply: (init) => { sent = init; return ok(answer)(); },
+      env: { GEMINI_THINKING_BUDGET: 'off', GEMINI_MAX_OUTPUT_TOKENS: '3072' },
+    });
+    const res = await t.call({ pokemon: ['garchomp'], dataVersion });
+    expect(res.status).toBe(200);
+    const body = JSON.parse(String(sent.body));
+    expect(body.generationConfig.thinkingConfig).toBeUndefined();
+    expect(body.generationConfig.maxOutputTokens).toBe(3072);
   });
 
   it('ignores thought parts returned by thinking-enabled Gemini models (AR-P2-2)', async () => {
@@ -185,14 +207,47 @@ describe('POST /api/recommend', () => {
     expect(daily.body.retryAfter).toBe(11 * 3600 + 50 * 60);
   });
 
-  it('keeps answering when KV fails, e.g. after the daily write limit', async () => {
+  it('uses a single KV write per request for rate limiting and falls back to isolate memory on KV errors (R4-P4-2)', async () => {
     const { answer } = validAnswer(['garchomp']);
-    const t = setup({ reply: ok(answer) });
-    t.kv.get = async () => { throw new Error('KV get failed'); };
-    t.kv.put = async () => { throw new Error('KV put limit exceeded'); };
-    const res = await t.call({ pokemon: ['garchomp'], dataVersion });
-    expect(res.status).toBe(200);
-    expect(res.body.status).toBe('ai');
+    const t = setup({ key: undefined });
+    const putSpy = vi.spyOn(t.kv, 'put');
+    expect((await t.call({ pokemon: ['garchomp'], dataVersion })).status).toBe(200);
+    expect(putSpy).toHaveBeenCalledTimes(1);
+
+    const tFail = setup({ reply: ok(answer) });
+    tFail.kv.get = async () => { throw new Error('KV get failed'); };
+    tFail.kv.put = async () => { throw new Error('KV put limit exceeded'); };
+    for (let i = 0; i < 5; i += 1) {
+      const res = await tFail.call({ pokemon: ['garchomp'], dataVersion });
+      expect(res.status).toBe(200);
+      expect(res.body.status).toBe('ai');
+    }
+    expect(tFail.events[0].kvFallback).toBe(true);
+    // 6th request in the same minute is still rate-limited by isolate fallback memory.
+    const limited = await tFail.call({ pokemon: ['garchomp'], dataVersion });
+    expect(limited.status).toBe(429);
+    expect(tFail.events[5].kvFallback).toBe(true);
+  });
+
+  it('notifies Discord webhook after 5 consecutive Gemini failures without breaking fallback responses (FR-13-02)', async () => {
+    const webhookUrl = 'https://discord.test/api/webhooks/1/tok';
+    const webhookCalls: string[] = [];
+    const t = setup({
+      env: { DISCORD_WEBHOOK_URL: webhookUrl },
+      reply: (_init, url) => {
+        if (url === webhookUrl) {
+          webhookCalls.push(url);
+          return new Response(null, { status: 204 });
+        }
+        return new Response('{}', { status: 500 });
+      },
+    });
+    for (let i = 0; i < 5; i += 1) {
+      const res = await t.call({ pokemon: ['garchomp'], dataVersion }, `203.0.113.${i + 1}`);
+      expect(res.status).toBe(200);
+      expect(res.body.status).toBe('fallback');
+    }
+    expect(webhookCalls).toEqual([webhookUrl]);
   });
 
   it('logs no IP address or key (FR-13-03)', async () => {

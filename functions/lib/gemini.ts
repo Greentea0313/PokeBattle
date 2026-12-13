@@ -2,7 +2,7 @@
 import type { Prompt } from './prompt';
 
 export const GEMINI_TIMEOUT_MS = 8000;
-export const GEMINI_MAX_OUTPUT_TOKENS = 2048;
+export const GEMINI_MAX_OUTPUT_TOKENS = 4096;
 export const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest';
 
 export type GeminiFailure = 'no_key' | 'timeout' | 'rate_limited' | 'server_error' | 'client_error' | 'network' | 'empty';
@@ -13,6 +13,25 @@ export interface GeminiOptions {
   model?: string;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
+  maxOutputTokens?: number;
+  /** Thinking token budget (default 0), or 'off' to omit thinkingConfig for models without it (AR2-P3-1). */
+  thinkingBudget?: number | 'off';
+}
+
+export function parseGeminiTuning(env: {
+  GEMINI_MAX_OUTPUT_TOKENS?: string;
+  GEMINI_THINKING_BUDGET?: string;
+}): Pick<GeminiOptions, 'maxOutputTokens' | 'thinkingBudget'> {
+  const maxRaw = env.GEMINI_MAX_OUTPUT_TOKENS?.trim();
+  const maxParsed = maxRaw && /^\d+$/.test(maxRaw) ? Number(maxRaw) : NaN;
+  const maxOutputTokens = maxParsed >= 256 && maxParsed <= 65536 ? maxParsed : GEMINI_MAX_OUTPUT_TOKENS;
+
+  const budgetRaw = env.GEMINI_THINKING_BUDGET?.trim().toLowerCase();
+  let thinkingBudget: number | 'off' = 0;
+  if (budgetRaw === 'off') thinkingBudget = 'off';
+  else if (budgetRaw && /^\d+$/.test(budgetRaw)) thinkingBudget = Number(budgetRaw);
+
+  return { maxOutputTokens, thinkingBudget };
 }
 
 export async function callGemini(prompt: Prompt, options: GeminiOptions): Promise<GeminiResult> {
@@ -22,6 +41,15 @@ export async function callGemini(prompt: Prompt, options: GeminiOptions): Promis
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? GEMINI_TIMEOUT_MS);
   try {
+    const generationConfig: Record<string, unknown> = {
+      temperature: 0.4,
+      maxOutputTokens: options.maxOutputTokens ?? GEMINI_MAX_OUTPUT_TOKENS,
+      responseMimeType: 'application/json',
+      responseSchema: prompt.schema,
+    };
+    const budget = options.thinkingBudget ?? 0;
+    if (budget !== 'off') generationConfig.thinkingConfig = { thinkingBudget: budget };
+
     const response = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',
       // The key travels only in this header; it is never logged or returned (FR-04-08).
@@ -29,13 +57,7 @@ export async function callGemini(prompt: Prompt, options: GeminiOptions): Promis
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: prompt.system }] },
         contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
-        generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: GEMINI_MAX_OUTPUT_TOKENS,
-          thinkingConfig: { thinkingBudget: 0 },
-          responseMimeType: 'application/json',
-          responseSchema: prompt.schema,
-        },
+        generationConfig,
       }),
       signal: controller.signal,
     });

@@ -68,8 +68,10 @@ describe('CandidateScorer', () => {
     const skewed = scoreCandidates(['garchomp'], data, scoring);
     const nonClashingPhysical = skewed.find((c) => c.role !== 'lead' && c.style === 'physical');
     const nonClashingSpecial = skewed.find((c) => c.role !== 'lead' && c.style === 'special');
-    if (nonClashingPhysical) expect(nonClashingPhysical.roleAdjustment).toBe(0.5);
-    if (nonClashingSpecial) expect(nonClashingSpecial.roleAdjustment).toBe(1);
+    expect(nonClashingPhysical).toBeDefined();
+    expect(nonClashingSpecial).toBeDefined();
+    expect(nonClashingPhysical!.roleAdjustment).toBe(0.5);
+    expect(nonClashingSpecial!.roleAdjustment).toBe(1);
 
     const balanced = scoreCandidates(['garchomp', 'primarina'], data, scoring);
     for (const c of balanced) {

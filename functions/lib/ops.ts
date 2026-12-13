@@ -10,6 +10,8 @@ export interface OpsEvent {
   gemini?: 'ok' | GeminiFailure;
   failedRules?: RuleId[];
   removedSentences?: number;
+  /** True when KV failed and rate limiting fell back to per-isolate memory (R4-P4-2). */
+  kvFallback?: boolean;
   ms: number;
 }
 
