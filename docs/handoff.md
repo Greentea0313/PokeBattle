@@ -25,8 +25,8 @@
 | Step | 상태 | 담당 모델 | 역할 | 비고 |
 | :---: | :---: | :--- | :--- | :--- |
 | 1 | `✅ DONE (SHA: 1333f0ba89a0b76b823c83220fd0438230701919)` | ~~Claude Opus~~ ➡️ Gemini 4 Neon | Maker | 사용자 지시("진행하도록 해")로 대체 수행 완료 |
-| 2 | `▶ READY` | Claude Opus *(대체: Gemini 4 Argon)* | Reviewer | `artifacts/r8-ops/iteration-01/{review,test}.json` 작성 |
-| 3 | `⏳ WAITING` | Claude Opus | PM 마감 | `main` `--no-ff` 병합, `progress`·`changelog`·직전 완료 Run 정리 |
+| 2 | `✅ DONE (SHA: 2e2b6d3)` | ~~Claude Opus~~ ➡️ Gemini 4 Neon | Reviewer | 사용자 지시로 같은 세션 자체 리뷰 수행(P1·P2 0건, P3 3·P4 2) |
+| 3 | `🔄 IN_PROGRESS (main 병합 78efdad)` | ~~Claude Opus~~ ➡️ Gemini 4 Neon | PM 마감 | `main` 병합 완료, `main` 검사 4종 재실행 및 문서 마감 진행 중 |
 
 #### 📝 r8-ops Maker 완료 기록
 
