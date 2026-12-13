@@ -32,8 +32,8 @@
 | 1 | `✅ DONE (SHA: 2489e98)` | ~~Gemini 4 Argon~~ ➡️ Gemini 4 Neon | Reviewer | 사용자 지시로 Argon 역할 대체 수행(제품 소스 무수정) |
 | 2 | `✅ DONE (결정·2회차 등록)` | Claude Opus | PM 마감 | 위 PM 결정 기록, P2 미해소로 병합 보류 → 2회차 등록 |
 | 3 | `✅ DONE (SHA: 0670589e1f21857af9ed70daa82b7949920c3288)` | ~~Claude Opus~~ ➡️ Gemini 4 Neon | Maker(2회차) | 대체 모델(Neon)로 2회차 수용 기준 6건 수행 완료 |
-| 4 | `▶ READY` | Gemini 4 Argon *(대체: Gemini 4 Neon)* | Reviewer(2회차) | 2회차 Maker를 Neon이 수행했으므로 Claude Opus(PM) 또는 Argon 리뷰 권고. `artifacts/argon-cross-review/iteration-02/` 작성 |
-| 5 | `⏳ WAITING` | Claude Opus | PM 마감 | `main` `--no-ff` 병합, `progress`·`changelog`·직전 완료 Run 정리 |
+| 4 | `✅ DONE (SHA: a5eb75a)` | ~~Gemini 4 Argon~~ ➡️ Claude Opus | Reviewer(2회차) | Argon 대체 순서(Opus)로 수행. 2회차 Maker(Neon)와 다른 모델이 리뷰함. P1·P2 0건, P3 1건·P4 3건 |
+| 5 | `▶ READY` | Claude Opus | PM 마감 | `main` `--no-ff` 병합, `progress`·`changelog`·직전 완료 Run 정리. 남은 P3·P4는 후속 후보로 기록 |
 
 **2회차 수용 기준** (Base `e04a22e`, 브랜치 `run/8.3-argon-cross-review` 이어서 사용)
 
@@ -51,7 +51,15 @@
 - **반영 내용**: `AR-P2-1`(V-07 `info.ko` 소문자화 + 대문자 9종 테스트), `AR-P2-2`(`thought: true` 제외·`thinkingBudget: 0`·`maxOutputTokens: 2048` + 사고 파트 테스트), `AR-P2-3`·`AR-P3-1`(팀원 V-07 배정 세트+입력 배정 세트 허용·입력 본인은 본인 배정 세트 유지·`opponent`/`lead` 제한 프롬프트 반영·`opponent` `unmark()`), `AR-P3-2`(역할 중복 −1·비중복 +0.5·편중 입력 반대 성향 +0.5), `AR-P3-3`(입력별 최댓값 정규화 평균·`bestPartner`·`coScore === 0` 동료 문구 제거), `AR-P3-6`(`Taunt` 제외), `AR-P3-5`(빨강 경고 우선), `AR-P4-1`·`AR-P4-2`·SW-04 표 2-6 정합화
 - **결정·가정**: `coScore === 0`이면서 보완 약점도 없는 대체 후보가 1문장만 남지 않도록 비동료 일반 문구(`싱글 배틀에서 자주 쓰이는 포켓몬이에요.`)로 2문장 하한 보장. 입력 포켓몬 2마리 시 입력 본인 `reason`은 기존 `validator.test.ts` V-07 기대와 일치하도록 본인 배정 세트만 허용함
 - **검증 결과**: `npm run typecheck`(exit 0), `npm run lint`(경고·오류 0), `npm test`(23파일 109건 통과), `npm run build`(정적 export + 세트 342건 통과), `git diff --check`(exit 0). 실제 Gemini 호출은 키 미등록으로 미실행
-- **남은 일**: Step 4 Reviewer(2회차) 정적 리뷰 및 `artifacts/argon-cross-review/iteration-02/{review,test}.json` 작성 후 Step 5 PM 마감(`main` `--no-ff` 병합)
+- **남은 일**: Step 5 PM 마감(`main` `--no-ff` 병합)
+
+#### 📝 argon-cross-review Reviewer 완료 기록 (2회차, Claude Opus)
+
+- **범위**: Base `e04a22e` ↔ Target `0670589`. Target이 HEAD의 조상이고 Target 이후 제품 소스 변경 없음을 확인함
+- **판정**: 1회차 P2 3건(`AR-P2-1`~`3`)과 PM 결정 항목(`AR-P3-1`·`2`·`3`·`5`·`6`, `AR-P4-1`·`2`, SW-04 표 2-6) 모두 반영 확인. **P1·P2 0건**
+- **남은 지적**: P3 `AR2-P3-1`(`thinkingBudget: 0` 수용 여부·`maxOutputTokens` 2048 상한 미검증 → 첫 실호출 때 확인, 4096 상향 또는 설정값화 권고), P4 `AR2-P4-1`(조건부 단언 테스트), `AR2-P4-2`(`none` 성향 입력 시 FR-03-07 가산 생략), `AR2-P4-3`(프롬프트 "1순위 세트"와 V-07 "배정 세트" 차이, 운영 로그 관찰)
+- **검사**: typecheck·lint·Vitest(23파일 109건)·build·`git diff --check` 통과. 실제 Gemini 호출 `skipped`(키 미등록)
+- **산출물**: `artifacts/argon-cross-review/iteration-02/{review,test}.json` 스키마 검증 통과, 커밋 `a5eb75a`
 
 ### 📌 중단 체크포인트
 
