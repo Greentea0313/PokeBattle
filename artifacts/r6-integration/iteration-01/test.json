@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "r6-integration",
+  "iteration": 1,
+  "agent": "Claude Opus (PM self-review, same session as Maker)",
+  "role": "dynamic-test",
+  "base_sha": "ac58b4ee83ead5d6327e98455c7c7459f9863a1a",
+  "target_sha": "3119117a7e8c4b4b6b2de0ea811abb4f2a36c99f",
+  "status": "passed",
+  "created_at": "2026-12-13T12:38:00Z",
+  "finished_at": "2026-12-13T12:41:00Z",
+  "sandbox": "unavailable",
+  "redactions_applied": false,
+  "tests": [
+    { "name": "TypeScript", "command": "npm run typecheck", "status": "passed", "exit_code": 0, "log_path": null },
+    { "name": "ESLint", "command": "npm run lint", "status": "passed", "exit_code": 0, "log_path": null },
+    { "name": "Vitest (18 files, 88 tests incl. 30 representative inputs)", "command": "npm test", "status": "passed", "exit_code": 0, "log_path": null },
+    { "name": "Static export build", "command": "npm run build", "status": "passed", "exit_code": 0, "log_path": null }
+  ]
+}

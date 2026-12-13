@@ -43,8 +43,8 @@ export default function ResultView({ result, byId, badge, retryWait, onRetry, on
             <div className="mt-3 space-y-1">
               <h2 className="font-semibold">주요 상대 대응</h2>
               <ul className="list-disc space-y-1 pl-5">
-                {result.tactics.threats.map((t) => (
-                  <li key={t.opponent}>
+                {result.tactics.threats.map((t, i) => (
+                  <li key={`${i}-${t.opponent}`}>
                     <span className="font-medium">{t.opponent}</span>: {t.plan}
                   </li>
                 ))}
