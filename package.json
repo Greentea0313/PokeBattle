@@ -2,13 +2,15 @@
   "name": "pokemon-battle-helper",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "data": "node scripts/data/cli.mts"
   },
   "dependencies": {
     "next": "14.2.35",
