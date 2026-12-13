@@ -2,6 +2,19 @@
 
 > 마감한 Run 기록. 최신이 맨 위.
 
+#### ✅ Run: `r7-sets` *(WBS 7.2 후속: SCR-04)* — 2026-12-13 마감
+
+- **브랜치**: `run/7.2-sets` · Base `43628cf` · Target `37e6453`(1회차) → `d8aaef007ee32e7aa3714e95bb01f82f13cedb50`(2회차) · 산출물 `e66d971` · `main` 병합 `13371c0`
+- **결과**: 카드의 [추천 세트] — 특성 → 성격(↑↓) → 능력 포인트 방향 → 지닌물건 → 기술 4개(타입 배지), 항목별 사용률 막대, 배정 세트 우선·2~3위 대안 세트(팀 지닌물건 겹침 확인), 체크 목록(데이터 버전·입력 조합별 localStorage), 데이터 부족·없음 안내. 세트 파일은 빌드 전에 `public/data/sets/`로 생성(git 제외), 서비스 워커가 캐시. 대체 응답 문구 SW-03 원문 복원. API 팀원에 배정 지닌물건 추가
+- **검증**: typecheck·lint·Vitest(23파일 102건)·build, 로컬 실행으로 세트 패널 확인(375px 넘침 없음)
+- **리뷰**: 1회차 P3 2건(세트 이름 오해 소지, 대안 세트 지닌물건 겹침 미확인) → 2회차 수정 완료, 남은 P4 2건(SW 데이터 캐시 정리, 선언 파일 수동 관리)
+
+| Step | 상태 | 담당 모델 | 역할 | 비고 |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | `✅ DONE (SHA: d8aaef0)` | Claude Sonnet | Maker | 실제 수행: Claude Opus(같은 세션) |
+| 2 | `✅ DONE (SHA: e66d971)` | Claude Opus | Reviewer | |
+| 3 | `✅ DONE (main 13371c0)` | Claude Opus | PM 마감 | |
+
 #### ✅ Run: `r6-integration` *(WBS 8.x)* — 2026-12-13 마감 · **MVP 완료**
 
 - **브랜치**: `run/8-integration` · Base `ac58b4e` · Target `3119117a7e8c4b4b6b2de0ea811abb4f2a36c99f` · 산출물 `d901fa9` · `main` 병합 `2e9a681`
