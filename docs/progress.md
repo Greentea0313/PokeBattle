@@ -4,6 +4,8 @@
 
 ## 2026-12-13
 
+- **R6 등록 (Claude Opus, PM)**: `r6-integration`, 브랜치 `run/8-integration`.
+- **R5 마감 (Claude Opus, PM)**: 검색·결과 카드·약점표·소개·오프라인·서비스 워커. 세트 상세·체크 목록은 MVP 밖. `main` 병합 `ac58b4e`.
 - **R5 등록 (Claude Opus, PM)**: `r5-ui`, 브랜치 `run/7-ui`.
 - **R4 마감 (Claude Opus, PM)**: 추천 API(요청 제한·캐시·Gemini·V-01~V-08·대체 응답). 2회차에서 KV 실패 처리 수정. 실제 Gemini 호출은 키 등록 후 확인 필요. `main` 병합 `65e193a`.
 - **R4 등록 (Claude Opus, PM)**: `r4-recommend-api`, 브랜치 `run/6.2-recommend-api`.

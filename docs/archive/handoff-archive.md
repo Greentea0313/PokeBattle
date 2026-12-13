@@ -2,6 +2,20 @@
 
 > 마감한 Run 기록. 최신이 맨 위.
 
+#### ✅ Run: `r4-recommend-api` *(WBS 6.2·6.3)* — 2026-12-13 마감
+
+- **브랜치**: `run/6.2-recommend-api` · Base `824de77` · Target `76c6c50`(1회차) → `d229acd291d94b6e8bcf69f2c274afa275443146`(2회차) · 산출물 `dfeab7e` · `main` 병합 `65e193a`
+- **결과**: `functions/api/recommend.ts` — 입력 검사(400·409), KV 요청 제한(분 5·일 50, IP 해시)·응답 캐시(AI 응답만 24시간), 후보 ID enum 응답 스키마, Gemini 8초·재시도 없음, V-01~V-08(V-07은 「」 표시 이름으로 문장 삭제), 세트 배정, 대체 응답 문장 틀, 요청당 JSON 로그(IP·키 없음)
+- **검증**: typecheck·lint·Vitest(13파일 71건)·build·함수 번들(2.0MB, gzip 220KB) 통과. **실제 Gemini 호출은 미확인**(키 없음)
+- **리뷰**: 1회차 P2 1·P3 4·P4 1 → KV 실패 시 500(R4-P3-2) 수정 → 2회차 P2 1(실제 Gemini 미확인)·P3 3(짧은 이름 V-07 미검사, KV 미설정 시 메모리 동작, 장애 알림 미구현)·P4 2
+- **사용자 할 일**: `GEMINI_API_KEY` Secret 등록, KV 네임스페이스 생성 후 `wrangler.toml`에 id 입력, `RATE_LIMIT_SALT` Secret(README)
+
+| Step | 상태 | 담당 모델 | 역할 | 비고 |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | `✅ DONE (SHA: d229acd)` | Gemini 4 Neon·Claude Opus | Maker | 실제 수행: Claude Opus(같은 세션) |
+| 2 | `✅ DONE (SHA: dfeab7e)` | Gemini 4 Argon | Reviewer | 실제 수행: Claude Opus 자체 리뷰. Argon 교차 리뷰는 예약 |
+| 3 | `✅ DONE (main 65e193a)` | Claude Opus | PM 마감 | |
+
 #### ✅ Run: `r3-candidates` *(WBS 6.1)* — 2026-12-13 마감
 
 - **브랜치**: `run/6.1-candidates` · Base `377f5dd2a025c5775c039cc3e615788cdeb32260` · Target `67034aac797a73e5c9cbcf9f9610792a4e7c0cf7` · 산출물 `f08621c` · `main` 병합 `824de77`

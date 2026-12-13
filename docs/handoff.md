@@ -8,24 +8,16 @@
 
 ### 🚦 활성 Run
 
-#### 🧩 Run: `r5-ui` *(WBS 7.1 검색·선택, 7.2 결과 카드·세트, 7.3 약점표, 7.4 PWA·오프라인)* · **PM**: Claude Opus
+#### 🧩 Run: `r6-integration` *(WBS 8.x 통합 확인)* · **PM**: Claude Opus
 
-- **목표**: SCR-01~06 화면 — 검색(부분 일치·초성, 최대 8개, 키보드), 칩 2개, 추천 요청(15초 시간 제한·3초 재요청 간격·진행 문구), 결과 카드 6장·역할 배지·근거 막대·상세 전술, 세트(게임 입력 순서·사용률 막대·대안 세트), 타입 약점표, 데이터 기준 배지, 소개·출처, 오프라인 안내, 서비스 워커 캐시(R1-P3 해소)
-- **브랜치**: `run/7-ui` · **Base SHA**: `65e193a` · **Target SHA**: (Maker 완료 시 기록)
-- **설계 근거**: SW-03 SCR-01~06·FR-01·FR-06~FR-11, SW-04 화면 클래스(SearchBox·RecommendController·ResultView·SetPanel·WeaknessTable)
-- **수용 기준**:
-  1. 검색: 공백 무시 부분 일치, 초성 검색, 8개, ↑↓·Enter·Esc, M-C 포켓몬만, 폼·메가 별도 항목(FR-01)
-  2. 결과: 입력 → 추천 순 6장, "내가 고른 포켓몬", 역할 한 줄 설명, 근거는 펼치기, 대체 응답 배너와 [다시 시도], 429 남은 시간(FR-02·FR-06, EX-08·EX-12)
-  3. 세트: 특성 → 성격(↑↓) → 능력 포인트 방향 → 지닌물건 → 기술 4개, 사용률 막대, 배정된 세트, 대안 토글(FR-07)
-  4. 약점표: 18타입 마릿수, 빨강·노랑, 특성 보정 표시, 주의·든든 배지, 막아 줄 팀원(FR-08)
-  5. 배지·푸터 문구는 데이터 버전에서 자동 생성(FR-10), 오프라인 안내·SW 캐시·새 버전 알림(FR-11)
-  6. typecheck·lint·test·build 통과
-- **배정 변경**: 계획상 Claude Sonnet(UI). 이번 세션은 Claude Opus가 같은 세션에서 수행
+- **목표**: 대표 입력 30건을 추천 API 처리 흐름 전체로 돌려 규칙(V-02~V-06·V-08)·응답 크기·처리 시간을 확인하고, MVP 마감 문서(README·handoff·progress·changelog)를 정리
+- **브랜치**: `run/8-integration` · **Base SHA**: `ac58b4e`
+- **수용 기준**: 대표 입력 30건(1마리·2마리, 메가·리전폼·데이터 부족 포함) 모두 6마리·규칙 통과·20KB 이하·대체 응답 경로 1초 이내, typecheck·lint·test·build 통과
 
 | Step | 상태 | 담당 모델 | 역할 | 작업 | 비고 |
 | :---: | :---: | :--- | :--- | :--- | :--- |
-| 1 | `🔄 IN_PROGRESS` | Claude Sonnet | Maker | 화면·컴포넌트·SW·Vitest | 실제 수행: Claude Opus(같은 세션). 허용: `app/**`, `components/**`, `lib/client/**`, `lib/core/**`, `public/**`, `tests/**`, 루트 운영 문서 |
-| 2 | `⏳ WAITING` | Claude Opus | Reviewer | 정적 리뷰·검사 | |
+| 1 | `🔄 IN_PROGRESS` | Claude Opus | Maker | 통합 테스트·문서 | |
+| 2 | `⏳ WAITING` | Claude Opus | Reviewer | 검사 재실행 | |
 | 3 | `⏳ WAITING` | Claude Opus | PM 마감 | 병합·문서 마감 | |
 
 ### 📌 중단 체크포인트
@@ -37,20 +29,19 @@
 | Run | WBS | 내용 | 계획 담당 | 리뷰 |
 | :--- | :--- | :--- | :--- | :--- |
 | `argon-cross-review` | 8.3 | R3·R4(PM 구현분) Gemini 4 Argon 교차 리뷰 — 사용자가 Gemini로 전환해 진행 | Argon | - |
-| `r6-integration` | 8.x·9.x | 통합 리뷰, 대표 입력 30건, 배포 준비 | Opus | Argon |
 
 ### ✅ 직전 완료 Run
 
-#### ✅ Run: `r4-recommend-api` *(WBS 6.2·6.3)* — 2026-12-13 마감
+#### ✅ Run: `r5-ui` *(WBS 7.1~7.4, MVP 범위)* — 2026-12-13 마감
 
-- **브랜치**: `run/6.2-recommend-api` · Base `824de77` · Target `76c6c50`(1회차) → `d229acd291d94b6e8bcf69f2c274afa275443146`(2회차) · 산출물 `dfeab7e` · `main` 병합 `65e193a`
-- **결과**: `functions/api/recommend.ts` — 입력 검사(400·409), KV 요청 제한(분 5·일 50, IP 해시)·응답 캐시(AI 응답만 24시간), 후보 ID enum 응답 스키마, Gemini 8초·재시도 없음, V-01~V-08(V-07은 「」 표시 이름으로 문장 삭제), 세트 배정, 대체 응답 문장 틀, 요청당 JSON 로그(IP·키 없음)
-- **검증**: typecheck·lint·Vitest(13파일 71건)·build·함수 번들(2.0MB, gzip 220KB) 통과. **실제 Gemini 호출은 미확인**(키 없음)
-- **리뷰**: 1회차 P2 1·P3 4·P4 1 → KV 실패 시 500(R4-P3-2) 수정 → 2회차 P2 1(실제 Gemini 미확인)·P3 3(짧은 이름 V-07 미검사, KV 미설정 시 메모리 동작, 장애 알림 미구현)·P4 2
-- **사용자 할 일**: `GEMINI_API_KEY` Secret 등록, KV 네임스페이스 생성 후 `wrangler.toml`에 id 입력, `RATE_LIMIT_SALT` Secret(README)
+- **브랜치**: `run/7-ui` · Base `65e193a` · Target `a097f9e9d5cd81880ea44d7902d7091be6a2e256` · 산출물 `829624c` · `main` 병합 `ac58b4e`
+- **결과**: SCR-01 검색(부분 일치·초성·8개·키보드)·칩 2개·인기 목록과 타입 필터, SCR-02 진행 표시(15초·3초 간격·429 대기), SCR-03 결과(데이터 배지·대체 응답 배너·카드 6장·근거 펼치기·상세 전술·약점표), SCR-05 소개·출처, SCR-06 오프라인 안내, 서비스 워커 캐시·새 버전 알림. API 팀원에 배정 세트 특성 추가
+- **범위 밖(후속)**: SCR-04 세트 상세·체크 목록(FR-07), 용어 도움말(FR-09), 설치 안내(FR-11-04)
+- **검증**: typecheck·lint·Vitest(17파일 85건)·build, wrangler 로컬 실행으로 검색→추천(대체 응답)→약점표·소개(375px) 직접 확인. **서비스 워커 등록은 내장 브라우저에서 거부돼 미확인**
+- **리뷰**: `artifacts/r5-ui/iteration-01/` — P3 3건(SW 미확인, 대체 응답 문구가 SW-03과 다름(세트 미표시), `next dev`에서는 API 없음), P4 2건
 
 | Step | 상태 | 담당 모델 | 역할 | 비고 |
 | :---: | :---: | :--- | :--- | :--- |
-| 1 | `✅ DONE (SHA: d229acd)` | Gemini 4 Neon·Claude Opus | Maker | 실제 수행: Claude Opus(같은 세션) |
-| 2 | `✅ DONE (SHA: dfeab7e)` | Gemini 4 Argon | Reviewer | 실제 수행: Claude Opus 자체 리뷰. Argon 교차 리뷰는 예약 |
-| 3 | `✅ DONE (main 65e193a)` | Claude Opus | PM 마감 | |
+| 1 | `✅ DONE (SHA: a097f9e)` | Claude Sonnet | Maker | 실제 수행: Claude Opus(같은 세션) |
+| 2 | `✅ DONE (SHA: 829624c)` | Claude Opus | Reviewer | |
+| 3 | `✅ DONE (main ac58b4e)` | Claude Opus | PM 마감 | |
