@@ -4,6 +4,8 @@
 
 ## 2026-12-13
 
+- **R4 등록 (Claude Opus, PM)**: `r4-recommend-api`, 브랜치 `run/6.2-recommend-api`.
+- **R3 마감 (Claude Opus, PM)**: 타입 상성·약점 분석·역할 판정·후보 점수. Vitest 44건 통과, 자체 리뷰 P3 2건·P4 1건. `main` 병합 `824de77`.
 - **R3 등록 (Claude Opus, PM)**: `r3-candidates`, 브랜치 `run/6.1-candidates`. PM 구현분이라 Argon 교차 리뷰를 예약 행으로 남김.
 - **R2 마감 (Claude Opus, PM)**: 데이터 CLI·M-C/M8 스냅샷(342항목, 메가 80, pokedb M8 164팀). 이름 누락 0, 규칙 생성 이름 50개는 확인 권장. `main` 병합 `377f5dd`.
 - **R2 등록 (Claude Opus, PM)**: `r2-data` 브랜치 `run/5-data`. CBD `Current`가 M9로 넘어가 `season=M8` 명시 수집으로 정함. pokedb M8 공개 확인 → 사용자 선택으로 동시 등장 비율을 M8로 전환(M7 결정 대체).

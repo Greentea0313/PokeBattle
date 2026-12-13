@@ -2,6 +2,20 @@
 
 > 마감한 Run 기록. 최신이 맨 위.
 
+#### ✅ Run: `r2-data` *(WBS 2.2·5.1·5.2)* — 2026-12-13 마감
+
+- **브랜치**: `run/5-data` · Base `763c27c44b0d45de3e387e2161b20ae118d17c6e` · Target `12dd46401a19c010aded80c58bb05a8c9347484b` · 산출물 `ba1d34c` · `main` 병합 `377f5dd`
+- **결과**: `node scripts/data/cli.mts`(= `npm run data`) — CBD M8(262마리, 1.1초 간격)·pokedb M8(164팀)·PokeAPI CSV 17종 어댑터, 정규화 342항목(메가 80), 세트·동시 등장(순위 가중)·사전·상위 팀·데이터 버전 `M-C.M8.20261201.p8-20261211`, 스프라이트 342개(1.4MB), 매핑 누락 시 실패
+- **결정**: 원본은 `data/raw/`(git 제외, CBD 미러 금지)에 두고 `data/raw-manifest.json`에 URL·SHA-256 기록. 신규 폼 이름 50개는 공식 명명 규칙으로 생성하고 리포트에 "확인 권장"으로 남김
+- **검증**: typecheck·lint·Vitest(7파일 27건)·build·CLI 재실행 통과
+- **리뷰**: `artifacts/r2-data/iteration-01/` — Claude Opus 자체 리뷰, P3 3건(원본 미보관 결정 확인 필요, 규칙 생성 이름 50개 검수 필요, 세트가 항목별 사용률 조합이라는 한계 → R5 표시 문구), P4 1건
+
+| Step | 상태 | 담당 모델 | 역할 | 비고 |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | `✅ DONE (SHA: 12dd464)` | Gemini 4 Hydrogen·Gemini 3.8 Flash | Maker | 실제 수행: Claude Opus(PM, 같은 세션) |
+| 2 | `✅ DONE (SHA: ba1d34c)` | Claude Opus | Reviewer | |
+| 3 | `✅ DONE (main 377f5dd)` | Claude Opus | PM 마감 | |
+
 #### ✅ Run: `r1-foundation` *(WBS 4.1·4.2)* — 2026-12-13 마감
 
 - **브랜치**: `run/4-foundation` · Base `4bb6e3f3cd5b96f0aa0ec4ef97f6e19f2efaacb8` · Target `bff0bb5faa18e9666b0d49e49e13591f9a85fa35` · 산출물 `1ae9bfc` · `main` 병합 `763c27c`
