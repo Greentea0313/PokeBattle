@@ -17,6 +17,7 @@ export default function ResultView({ result, byId, badge, retryWait, onRetry, on
   const members = result.team.filter((m) => byId.has(m.id));
   const inputs = members.filter((m) => m.isInput).map((m) => byId.get(m.id)!.nameKo);
   const inputNames = inputs.join('·');
+  const context = { inputIds: members.filter((m) => m.isInput).map((m) => m.id), dataVersion: result.dataVersion };
   return (
     <section className="space-y-6">
       <p className="inline-block rounded-full bg-surface-2 px-3 py-1 text-xs text-content-muted">{badge}</p>
@@ -33,7 +34,7 @@ export default function ResultView({ result, byId, badge, retryWait, onRetry, on
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {members.map((m) => (
-          <MemberCard key={m.id} member={m} pokemon={byId.get(m.id)!} inputNames={inputNames} />
+          <MemberCard key={m.id} member={m} pokemon={byId.get(m.id)!} inputNames={inputNames} context={context} />
         ))}
       </div>
       {result.tactics && (result.tactics.threats.length > 0 || result.tactics.leads.length > 0) && (

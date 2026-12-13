@@ -48,7 +48,7 @@ export interface RecommendError {
 }
 
 export const FALLBACK_NOTICE =
-  '지금은 AI 상세 설명을 잠시 불러오지 못해, 실제 상위권 데이터로 계산한 추천 팀을 먼저 보여 드려요.';
+  '지금은 AI 상세 설명을 잠시 불러오지 못해, 실제 상위권 데이터로 계산한 추천 팀과 세트를 먼저 보여 드려요.';
 
 export const ROLE_LABELS: Record<Role, { ko: string; description: string }> = {
   lead: { ko: '선봉', description: '먼저 나가서 판을 깔아 주는 역할' },
