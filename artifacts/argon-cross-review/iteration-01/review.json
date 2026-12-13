@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "run_id": "argon-cross-review",
+  "iteration": 1,
+  "agent": "Gemini 4 Neon (substituting for Gemini 4 Argon)",
+  "role": "static-review",
+  "base_sha": "377f5dd2a025c5775c039cc3e615788cdeb32260",
+  "target_sha": "bac624b120238dd4a9cbf0faa154354f40a22bdf",
+  "status": "findings",
+  "created_at": "2026-12-13T13:26:00Z",
+  "findings": [
+    {
+      "id": "AR-P2-1",
+      "severity": "P2",
+      "file": "functions/lib/validator.ts",
+      "line": 98,
+      "evidence": "lookup() indexes Korean dictionary names with exact.set(compact(info.ko), name) without lowercasing, while mentionedNames() at line 125 looks up exact.get(compact(term.toLowerCase())). In data/dictionary.json, nine official Korean names contain uppercase Latin characters (moves: HP회복, DD래리어트, G의힘; items: 한카리아스나이트Z, 리자몽나이트X, 리자몽나이트Y, 루카리오나이트Z, 앱솔나이트Z, 라이츄나이트Y), so all nine resolve to null when marked with 「」.",
+      "impact": "Whenever Gemini follows prompt rule 5 and wraps 「HP회복」 or any X/Y/Z mega stone in 「」, V-07 falsely treats the official name as an invented hallucination, strips that sentence, and rejects the entire AI response if no sentence remains (breaks FR-05-02 / V-07 / AT-04).",
+      "recommendation": "Lowercase info.ko when populating the lookup map: exact.set(compact(info.ko.toLowerCase()), name), and add a Vitest case covering 「HP회복」 and 「한카리아스나이트Z」."
+    },
+    {
+      "id": "AR-P2-2",
+      "severity": "P2",
+      "file": "functions/lib/gemini.ts",
+      "line": 39,
+      "evidence": "callGemini() joins every part.text in candidates[0].content.parts without filtering out parts where part.thought === true, and generationConfig (line 31) sets neither thinkingConfig nor maxOutputTokens while DEFAULT_GEMINI_MODEL is 'gemini-flash-latest' under a strict 8 s timeout (PR-03). Live Gemini calls also remain unverified without an API key (confirming R4-P2-1).",
+      "impact": "On thinking-enabled Flash models, thought parts concatenated into text break JSON.parse (V-01), and unconstrained default thinking can push response time past 8 s, causing silent degradation to fallback on every request.",
+      "recommendation": "Filter out thought parts (parts.filter((p) => !p.thought)), configure low/zero thinking latency and an explicit maxOutputTokens in generationConfig, and verify one real generateContent call against the target Flash model once GEMINI_API_KEY is available."
+    },
+    {
+      "id": "AR-P2-3",
+      "severity": "P2",
+      "file": "functions/lib/prompt.ts",
+      "line": 35,
+      "evidence": "Prompt rule 3 asks Gemini to explain how each member works with the input Pokémon, and rule 5 asks it to wrap every move, item and ability in 「」, but validator.ts:186 validates each member's reason only against that single member's allowedNames(id, ...) (excluding the input Pokémon's set). In addition, prompt.ts:37 omits LIMITS.opponent (30 chars) and LIMITS.lead (120 chars) enforced as hard V-01 rejections at validator.ts:10,57,59, and validator.ts:201 does not run unmark() on tactics.threats[].opponent.",
+      "impact": "Valid synergy sentences that mention an input Pokémon's move, item or ability (e.g., citing the input's 「지진」 or 「눈퍼뜨리기」) are stripped or trigger V-07 rejection; overly long lead/opponent strings trigger V-01 rejection; marked opponent names can leak raw 「」 brackets into the UI.",
+      "recommendation": "Align the prompt and validator: either instruct Gemini to name only that member's own move/item/ability inside its reason (or allow the input Pokémon's allowedNames in teammate reasons), state the 30-char opponent and 120-char lead limits in prompt rule 7, and apply unmark() to tactics.threats[].opponent."
+    },
+    {
+      "id": "AR-P3-1",
+      "severity": "P3",
+      "file": "functions/lib/validator.ts",
+      "line": 144,
+      "evidence": "allowedNames() includes both set.rank === 1 and set.rank === rank. Because buildPrompt() sends only the rank-1 set and 261 of 341 multi-set entries in data/sets.json change held items between rank 1 and rank 2, a member reassigned to rank 2 or 3 by assignSets() still passes V-07 when its reason names the rank-1 held item.",
+      "impact": "When V-06 item-clash resolution moves a teammate to its rank-2 set, the card's explanation can refer to the rank-1 item while the assigned set panel displays a different held item, confusing users.",
+      "recommendation": "Restrict allowedNames() to set.rank === rank when rank !== null (so V-07 strips mismatched rank-1 item sentences while keeping non-item sentences), or instruct Gemini not to name a teammate's held item when it duplicates another team member's rank-1 item."
+    },
+    {
+      "id": "AR-P3-2",
+      "severity": "P3",
+      "file": "functions/lib/candidates.ts",
+      "line": 96,
+      "evidence": "roleAdjustment starts at +1 for candidates whose role differs from all inputs (line 94), then line 97 applies Math.min(1, roleAdjustment + 0.5). For every non-clashing role (~70-85% of the pool), the +0.5 physical/special balance bonus (FR-03-07) clamps back to 1 and has zero effect. For balanced 2-input pairs (one physical, one special), styles contains both 'physical' and 'special', so the bonus triggers for both styles rather than treating the pair as already balanced.",
+      "impact": "FR-03-07 physical/special balancing only differentiates candidates that already clash on role, and still adds a bonus to both styles when two inputs are already balanced.",
+      "recommendation": "Revisit the roleAdjustment scale with PM approval (scoring rule change per collaboration.md §3): e.g. reserve headroom below 1 for the style bonus (0.5 base + 0.5 style match) and apply the style bonus only when inputs are skewed to one style."
+    },
+    {
+      "id": "AR-P3-3",
+      "severity": "P3",
+      "file": "functions/lib/candidates.ts",
+      "line": 79,
+      "evidence": "For mixed 2-input pairs combining one popular Pokémon (weight >= 6, pokedb ratio typically 0.02-0.29, e.g. garchomp max 0.289) and one sparse Pokémon (weight < 6, CBD teammate score in 0.1-1.0 peaking at 1.0; 262/342 entries are sparse), coRaw averages raw part.ratio and part.teammate directly without per-input normalization. In addition, functions/lib/fallback.ts:40-42 hardcodes partner = inputIds[0] whenever candidate.sparse is true, even if inputIds[0] was the popular Pokémon or the candidate was an EX-07 usage-rank filler (coScore === 0).",
+      "impact": "On mixed [popular, sparse] pairs, the sparse input's CBD teammate rank gets ~3.5x more weight than the popular input's top-team co-occurrence ratio, and fallback copy can attribute a teammate relationship to the wrong input or to an EX-07 usage-rank filler.",
+      "recommendation": "Normalize each input's co-occurrence vector to [0, 1] before averaging across two inputs (PM decision required as a scoring change), and in fallback.ts pick the input that actually lists the candidate in teammates (or use usage-rank wording when coScore === 0)."
+    },
+    {
+      "id": "AR-P3-4",
+      "severity": "P3",
+      "file": "functions/lib/sets.ts",
+      "line": 24,
+      "evidence": "assignSets() greedily assigns each member's first unused item in array order without backtracking. If an earlier member has [ItemA, ItemB] and a later member has only [ItemA], assignSets() fails with V-06 even though [ItemB, ItemA] is valid. Note also a minor spec drift: SW-04 Table 2-6 says an unresolved item clash swaps that member to the next candidate, while validator.ts:180 rejects to full fallback (matching SW-03 FR-05-01).",
+      "impact": "Solvable held-item clashes on AI-selected teams can cause unnecessary V-06 rejections and fallbacks.",
+      "recommendation": "Use bounded backtracking across the 6 members (<= 3 sets each, worst case 3^6 = 729 states, prioritizing earlier members' higher ranks) to solve all valid item assignments, and align SW-04 Table 2-6 wording with SW-03 FR-05-01."
+    },
+    {
+      "id": "AR-P3-5",
+      "severity": "P3",
+      "file": "lib/core/weakness.ts",
+      "line": 77,
+      "evidence": "warnings are sorted by danger = (quad * 2 + double) * 10 - (half + quarter + immune) without giving highlight === 'red' (3+ weak and 0 resist, FR-08-03) precedence over 'yellow'. A 'yellow' type with two 4x weaknesses and two resists scores 38, outranking a 'red' unresisted type with three 2x weaknesses (score 30).",
+      "impact": "An unresisted critical weakness ('red') can appear behind 'yellow' types or be truncated out of the top-3 warnings badges (FR-08-04).",
+      "recommendation": "Sort highlight === 'red' before 'yellow' ahead of the danger tie-breaker."
+    },
+    {
+      "id": "AR-P3-6",
+      "severity": "P3",
+      "file": "lib/core/roles.ts",
+      "line": 7,
+      "evidence": "Confirming PM's prior finding R3-P3-1: LEAD_TOOLS includes 'Taunt', causing 112 of 342 entries (~33%) in the M8 snapshot to classify as 'lead', including bulky walls and support Pokémon.",
+      "impact": "Over-classification of 'lead' weakens the γ = 0.1 role adjustment signal and labels defensive walls as 선봉 in fallback reasons.",
+      "recommendation": "With PM sign-off (scoring rule change), drop 'Taunt' from LEAD_TOOLS or require Focus Sash / speed focus alongside Taunt."
+    },
+    {
+      "id": "AR-P4-1",
+      "severity": "P4",
+      "file": "lib/core/typeChart.ts",
+      "line": 2,
+      "evidence": "Value import TYPES is unused in lib/core/typeChart.ts (only type TypeName is referenced); Next's default ESLint config did not flag it.",
+      "impact": "No runtime impact; minor dead import in shared core module.",
+      "recommendation": "Remove the unused TYPES import when next touching lib/core/typeChart.ts."
+    },
+    {
+      "id": "AR-P4-2",
+      "severity": "P4",
+      "file": "functions/lib/fallback.ts",
+      "line": 72,
+      "evidence": "teamSummary() builds WeaknessMember entries via weaknessMember(), which always reads snapshot.sets[id].sets[0].ability instead of the assigned setRank's ability. Currently identical because all ranked sets in M8 share rank-1 ability, but coupled to that data assumption.",
+      "impact": "No current mismatch in the M8 snapshot; could diverge from WeaknessTable if a future snapshot gives rank-2/3 sets a different ability.",
+      "recommendation": "Pass the assigned setRank (or resolved ability) from buildFallback() into teamSummary()."
+    }
+  ]
+}
