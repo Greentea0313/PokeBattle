@@ -32,9 +32,9 @@ export function buildPrompt(inputIds: readonly string[], candidates: readonly Ca
     `2. 역할은 ${roleList} 중 하나.`,
     `3. reason은 포켓몬마다 2~3문장, ${LIMITS.reason}자 이내, 해요체. 입력 포켓몬과 어떻게 맞는지 쓰기.`,
     '4. 사이클·기점·확정 2타 같은 설명 없는 전문 용어와 H252 같은 능력치 약호는 쓰지 않아.',
-    '5. 기술·지닌물건·특성은 새로 만들지 말고, 각 포켓몬의 1순위 세트에 있는 이름만 써. 이름은 꼭 「지진」처럼 「」로 감싸.',
+    '5. 기술·지닌물건·특성은 새로 만들지 말고, 해당 포켓몬(팀원은 입력 포켓몬 포함)의 1순위 세트에 있는 이름만 써. 이름은 꼭 「지진」처럼 「」로 감싸.',
     `6. summary는 팀 요약 1문단(${LIMITS.summary}자 이내).`,
-    `7. tactics.threats는 주요 상대 2~3마리와 대응법(plan ${LIMITS.plan}자 이내), tactics.leads는 기본 3마리 선출 패턴 1~2개.`,
+    `7. tactics.threats는 주요 상대 2~3마리(opponent ${LIMITS.opponent}자 이내)와 대응법(plan ${LIMITS.plan}자 이내), tactics.leads는 기본 3마리 선출 패턴 1~2개(항목당 ${LIMITS.lead}자 이내).`,
     '8. 근거 수치는 상위권 팀 데이터이니, 수치를 지어내지 말고 받은 값만 참고해.',
   ].join('\n');
   const user = [

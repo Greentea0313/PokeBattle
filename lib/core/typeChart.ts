@@ -1,5 +1,5 @@
 // TypeChart (SW-04 그림 2-3, FR-08-01): standard 18-type chart. Only non-neutral pairs are listed.
-import { TYPES, type TypeName } from './types';
+import type { TypeName } from './types';
 
 const CHART: Record<TypeName, Partial<Record<TypeName, number>>> = {
   normal: { rock: 0.5, ghost: 0, steel: 0.5 },

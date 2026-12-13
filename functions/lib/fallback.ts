@@ -13,9 +13,10 @@ export interface FallbackTeam {
   summary: string;
 }
 
-export function weaknessMember(id: string, snapshot: Snapshot): WeaknessMember {
+export function weaknessMember(id: string, snapshot: Snapshot, setRank?: number | null): WeaknessMember {
   const entry = snapshot.byId.get(id)!;
-  const ability = snapshot.sets[id]?.sets[0]?.ability.name ?? entry.abilities[0] ?? null;
+  const set = setRank != null ? snapshot.sets[id]?.sets.find((s) => s.rank === setRank) : snapshot.sets[id]?.sets[0];
+  const ability = set?.ability.name ?? entry.abilities[0] ?? null;
   return { id, types: entry.types, ability };
 }
 
@@ -37,12 +38,13 @@ function inputReason(id: string, role: Role, snapshot: Snapshot): string {
 function candidateReason(candidate: Candidate, inputIds: readonly string[], snapshot: Snapshot): string {
   const name = (id: string) => snapshot.byId.get(id)!.nameKo;
   const sentences: string[] = [];
-  const partner = inputIds[0];
-  if (candidate.sparse) {
-    sentences.push(`${name(partner)}${josa(name(partner), '와', '과')} 같은 팀에 자주 들어가는 포켓몬이에요.`);
-  } else if (candidate.coOccurrence > 0) {
-    const best = [...inputIds].sort((a, b) => coShare(b, candidate.id, snapshot) - coShare(a, candidate.id, snapshot))[0];
-    sentences.push(`상위권 팀에서 ${name(best)}${josa(name(best), '와', '과')} 자주 함께 쓰여요.`);
+  if (candidate.coScore > 0 && candidate.bestPartner) {
+    const { inputId, sparse } = candidate.bestPartner;
+    if (sparse) {
+      sentences.push(`${name(inputId)}${josa(name(inputId), '와', '과')} 같은 팀에 자주 들어가는 포켓몬이에요.`);
+    } else {
+      sentences.push(`상위권 팀에서 ${name(inputId)}${josa(name(inputId), '와', '과')} 자주 함께 쓰여요.`);
+    }
   }
   const covered = firstCovered(candidate, inputIds, snapshot);
   if (covered) {
@@ -50,12 +52,8 @@ function candidateReason(candidate: Candidate, inputIds: readonly string[], snap
     sentences.push(`${name(covered.input)}의 약점인 ${type} 타입 공격을 막아 줘요.`);
   }
   sentences.push(`팀에서 ${roleText(candidate.role)} 맡아요.`);
+  if (sentences.length < 2) sentences.unshift('싱글 배틀에서 자주 쓰이는 포켓몬이에요.');
   return sentences.slice(0, 3).join(' ');
-}
-
-function coShare(inputId: string, candidateId: string, snapshot: Snapshot): number {
-  const weight = snapshot.cooccurrence.weight[inputId] ?? 0;
-  return weight > 0 ? (snapshot.cooccurrence.partners[inputId]?.[candidateId] ?? 0) / weight : 0;
 }
 
 function firstCovered(candidate: Candidate, inputIds: readonly string[], snapshot: Snapshot): { input: string; type: TypeName } | null {
@@ -66,10 +64,15 @@ function firstCovered(candidate: Candidate, inputIds: readonly string[], snapsho
   return null;
 }
 
-export function teamSummary(memberIds: readonly string[], inputIds: readonly string[], snapshot: Snapshot): string {
+export function teamSummary(
+  memberIds: readonly string[],
+  inputIds: readonly string[],
+  snapshot: Snapshot,
+  setRanks?: ReadonlyMap<string, number | null>,
+): string {
   const names = inputIds.map((id) => snapshot.byId.get(id)!.nameKo);
   const lead = names.join('·');
-  const summary = analyzeWeakness(memberIds.map((id) => weaknessMember(id, snapshot)));
+  const summary = analyzeWeakness(memberIds.map((id) => weaknessMember(id, snapshot, setRanks?.get(id))));
   const parts = [`${lead}${josa(names[names.length - 1], '를', '을')} 중심으로, 상위권 팀에서 함께 많이 쓰인 포켓몬과 약점을 메워 주는 포켓몬을 모았어요.`];
   if (summary.warnings.length) parts.push(`팀 전체로는 ${summary.warnings.map((t) => TYPE_LABELS[t]).join('·')} 타입 공격을 조심해야 해요.`);
   if (summary.solid.length) parts.push(`${summary.solid.map((t) => TYPE_LABELS[t]).join('·')} 타입 공격에는 든든해요.`);
@@ -114,5 +117,5 @@ export function buildFallback(inputIds: readonly string[], candidates: readonly 
       evidence: { coOccurrence: c.coOccurrence, covers: c.covers, sparse: c.sparse },
     })),
   ];
-  return { team, summary: teamSummary(order, inputIds, snapshot) };
+  return { team, summary: teamSummary(order, inputIds, snapshot, assignment.ranks) };
 }

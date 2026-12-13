@@ -25,6 +25,8 @@ export interface Candidate {
   style: AttackStyle;
   /** True when the input had too little top-team data and CBD teammate ranks were used (EX-07). */
   sparse: boolean;
+  /** Input with the highest normalized co-occurrence for this candidate; null when unseen with all inputs. */
+  bestPartner?: { inputId: string; sparse: boolean } | null;
 }
 
 export interface ScoringData {
@@ -70,13 +72,34 @@ export function scoreCandidates(inputIds: readonly string[], data: ScoringData, 
   }
   const totalWeak = [...weakWeight.values()].reduce((a, b) => a + b, 0) || 1;
   const styles = new Set(inputRoles.map((r) => r.style));
+  const skewedStyle: 'physical' | 'special' | null =
+    styles.size === 1 && (styles.has('physical') || styles.has('special'))
+      ? styles.has('physical')
+        ? 'physical'
+        : 'special'
+      : null;
 
   const pool = data.pokemon.filter((p) => !inputDex.has(p.dex));
-  const raw = pool.map((candidate) => {
-    const parts = inputs.map((input) => coOccurrenceWith(input.id, candidate.id, data));
-    const sparse = parts.some((part) => part.sparse);
-    const coOccurrence = parts.reduce((sum, part) => sum + part.ratio, 0) / parts.length;
-    const coRaw = parts.reduce((sum, part) => sum + (part.sparse ? part.teammate : part.ratio), 0) / parts.length;
+  // Normalize each input's co-occurrence vector by its max across the pool before averaging across inputs.
+  const perInput = inputs.map((input) => {
+    const parts = pool.map((candidate) => coOccurrenceWith(input.id, candidate.id, data));
+    const maxRaw = Math.max(0, ...parts.map((part) => (part.sparse ? part.teammate : part.ratio)));
+    return { input, parts, maxRaw };
+  });
+  const raw = pool.map((candidate, idx) => {
+    const entries = perInput.map(({ input, parts, maxRaw }) => {
+      const part = parts[idx];
+      const value = part.sparse ? part.teammate : part.ratio;
+      const norm = maxRaw > 0 ? value / maxRaw : 0;
+      return { inputId: input.id, part, norm };
+    });
+    const sparse = entries.some((entry) => entry.part.sparse);
+    const coOccurrence = entries.reduce((sum, entry) => sum + entry.part.ratio, 0) / entries.length;
+    const coRaw = entries.reduce((sum, entry) => sum + entry.norm, 0) / entries.length;
+    const topPartner = [...entries]
+      .filter((entry) => entry.norm > 0)
+      .sort((a, b) => b.norm - a.norm || a.inputId.localeCompare(b.inputId))[0];
+    const bestPartner = topPartner ? { inputId: topPartner.inputId, sparse: topPartner.part.sparse } : null;
     const member = memberOf(candidate, data.sets);
     let cover = 0;
     let stack = 0;
@@ -91,12 +114,12 @@ export function scoreCandidates(inputIds: readonly string[], data: ScoringData, 
     }
     const typeComplement = (cover - stack) / totalWeak;
     const { role, style } = classifyRole(candidate, data.sets[candidate.id]?.sets[0], data.dictionary);
-    let roleAdjustment = inputRoles.some((r) => r.role === role) ? -1 : 1;
-    // FR-03-07: prefer a physical attacker next to special inputs and vice versa.
-    if ((styles.has('physical') && style === 'special') || (styles.has('special') && style === 'physical')) {
-      roleAdjustment = Math.min(1, roleAdjustment + 0.5);
+    let roleAdjustment = inputRoles.some((r) => r.role === role) ? -1 : 0.5;
+    // FR-03-07: add +0.5 for the opposite attack style only when inputs lean to one style.
+    if ((skewedStyle === 'physical' && style === 'special') || (skewedStyle === 'special' && style === 'physical')) {
+      roleAdjustment += 0.5;
     }
-    return { candidate, coRaw, coOccurrence, typeComplement, roleAdjustment, covers, role, style, sparse };
+    return { candidate, coRaw, coOccurrence, typeComplement, roleAdjustment, covers, role, style, sparse, bestPartner };
   });
 
   const maxCo = Math.max(0, ...raw.map((r) => r.coRaw));
@@ -115,6 +138,7 @@ export function scoreCandidates(inputIds: readonly string[], data: ScoringData, 
       role: r.role,
       style: r.style,
       sparse: r.sparse,
+      bestPartner: r.bestPartner,
     };
   });
   const usage = new Map(data.pokemon.map((p) => [p.id, p.usageRank]));

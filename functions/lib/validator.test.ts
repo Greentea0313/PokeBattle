@@ -91,6 +91,85 @@ describe('ResponseValidator V-01~V-08 (AT-04)', () => {
     expect(mentionedNames('한카리아스가 먼저 나가요.', snapshot)).toEqual([]);
   });
 
+  it('V-07 matches all nine official Korean dictionary names containing uppercase Latin letters (AR-P2-1)', () => {
+    const cases: [string, string][] = [
+      ['HP회복', 'Recover'],
+      ['DD래리어트', 'Darkest Lariat'],
+      ['G의힘', 'Grav Apple'],
+      ['한카리아스나이트Z', 'Garchompite Z'],
+      ['리자몽나이트X', 'Charizardite X'],
+      ['리자몽나이트Y', 'Charizardite Y'],
+      ['루카리오나이트Z', 'Lucarionite Z'],
+      ['앱솔나이트Z', 'Absolite Z'],
+      ['라이츄나이트Y', 'Raichunite Y'],
+    ];
+    for (const [ko, en] of cases) {
+      expect(mentionedNames(`「${ko}」를 활용해요.`, snapshot), ko).toEqual([en]);
+    }
+  });
+
+  it('V-07 keeps teammate reasons citing input moves, strips reassigned rank-1 items, and unmarks opponent (AR-P2-3, AR-P3-1)', () => {
+    const { answer, candidates } = base();
+    // Teammate mentions Garchomp's (input) rank-1 move 「지진」: allowed.
+    const garchompMove = snapshot.sets.garchomp.sets[0].moves[0].ko;
+    answer.team[2].reason = `${answer.team[2].reason} 한카리아스의 「${garchompMove}」과 잘 맞아요.`;
+    answer.tactics.threats[0].opponent = '「누리레느」';
+    const kept = validateAnswer(JSON.stringify(answer), inputs, candidates, snapshot);
+    expect(kept.ok).toBe(true);
+    if (!kept.ok) return;
+    expect(kept.failed).toEqual([]);
+    expect(kept.answer.team[2].reason).toContain(garchompMove);
+    expect(kept.answer.tactics.threats[0].opponent).toBe('누리레느');
+
+    // Force a non-mega teammate onto rank-2 set by having an earlier non-mega teammate take its rank-1 item.
+    const single = structuredClone(validAnswer(['garchomp'], snapshot));
+    const nonMegas = single.candidates.filter((c) => !snapshot.byId.get(c.id)?.mega && (snapshot.sets[c.id]?.sets.length ?? 0) > 0);
+    const earlierId = nonMegas[0].id;
+    const targetId = nonMegas[1].id;
+    const fillerIds = single.candidates
+      .filter((c) => c.id !== earlierId && c.id !== targetId)
+      .slice(0, 3)
+      .map((c) => c.id);
+    const teamIds = ['garchomp', earlierId, targetId, ...fillerIds];
+    const usedItems = new Set(teamIds.map((id) => snapshot.sets[id]?.sets[0]?.item.name).filter(Boolean));
+    const freeItems = Object.entries(snapshot.dictionary.items).filter(([name]) => !usedItems.has(name));
+    const clashItem = { name: freeItems[0][0], ko: freeItems[0][1].ko, pct: 30 };
+    const altItem = { name: freeItems[1][0], ko: freeItems[1][1].ko, pct: 20 };
+    const setsWithClash: Snapshot = {
+      ...snapshot,
+      sets: {
+        ...snapshot.sets,
+        [earlierId]: {
+          ...snapshot.sets[earlierId],
+          sets: [{ ...snapshot.sets[earlierId].sets[0], rank: 1, item: clashItem }],
+        },
+        [targetId]: {
+          ...snapshot.sets[targetId],
+          sets: [
+            { ...snapshot.sets[targetId].sets[0], rank: 1, item: clashItem },
+            { ...snapshot.sets[targetId].sets[0], rank: 2, item: altItem },
+          ],
+        },
+      },
+    };
+    const clashAnswer = {
+      ...single.answer,
+      team: teamIds.map((id) => ({
+        id,
+        role: 'ace',
+        reason: id === targetId ? `튼튼하게 팀을 받쳐 줘요. 「${clashItem.ko}」로 공격을 막아요.` : '팀과 잘 맞아요.',
+      })),
+    };
+    const res = validateAnswer(JSON.stringify(clashAnswer), ['garchomp'], single.candidates, setsWithClash);
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.answer.setRanks.get(targetId)).toBe(2);
+    expect(res.failed).toEqual(['V-07']);
+    const member = res.answer.team.find((m) => m.id === targetId)!;
+    expect(member.reason).not.toContain(clashItem.ko);
+    expect(member.reason).toContain('튼튼하게');
+  });
+
   it('V-08 rejects an unknown role and a mega without its stone', () => {
     reject((a) => { (a.team[1] as { role: string }).role = 'tank'; }, 'V-08');
     const mega = snapshot.pokemon.find((p) => p.mega && snapshot.sets[p.id]?.sets.length)!;
@@ -146,5 +225,21 @@ describe('FallbackBuilder (FR-05-03, FR-05-06)', () => {
       expect(member.reason.split(/(?<=요\.)\s/).length).toBeGreaterThanOrEqual(2);
     }
     expect(summary).toMatch(/^한카리아스를 중심으로/);
+  });
+
+  it('omits teammate wording for EX-07 usage-rank fillers with coScore === 0 (AR-P3-3)', () => {
+    const ids = ['garchomp'];
+    const candidates = scoreCandidates(ids, snapshot, snapshot.scoring).map((c) => ({
+      ...c,
+      coOccurrence: 0,
+      coScore: 0,
+      bestPartner: null,
+    }));
+    const { team } = buildFallback(ids, candidates, snapshot);
+    for (const member of team.slice(1)) {
+      expect(member.reason).not.toContain('자주 함께 쓰여요');
+      expect(member.reason).not.toContain('같은 팀에 자주 들어가는');
+      expect(member.reason.split(/(?<=요\.)\s/).length).toBeGreaterThanOrEqual(2);
+    }
   });
 });

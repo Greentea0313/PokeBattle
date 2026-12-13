@@ -24,8 +24,10 @@ function set(moves: string[], item: string, focus: PokemonSet['spread']['focus']
 describe('RoleClassifier', () => {
   const garchomp = byId.get('garchomp')!;
 
-  it('applies the role rules in order', () => {
+  it('applies the role rules in order and does not treat Taunt alone as lead (AR-P3-6)', () => {
     expect(classifyRole(garchomp, set(['Stealth Rock', 'Earthquake', 'Outrage', 'Fire Fang'], 'Choice Scarf', ['atk', 'spe']), dict).role).toBe('lead');
+    expect(classifyRole(garchomp, set(['Taunt', 'Earthquake', 'Outrage', 'Iron Head'], 'Leftovers', ['hp', 'def']), dict).role).toBe('cushion');
+    expect(classifyRole(garchomp, set(['Taunt', 'Will-O-Wisp', 'Earthquake', 'Iron Head'], 'Leftovers', ['atk', 'spe']), dict).role).toBe('support');
     expect(classifyRole(garchomp, set(['Earthquake', 'Outrage', 'Iron Head', 'Fire Fang'], 'Leftovers', ['hp', 'def']), dict).role).toBe('cushion');
     expect(classifyRole(garchomp, set(['Earthquake', 'Outrage', 'Iron Head', 'Fire Fang'], 'Choice Band', ['atk', 'spe']), dict).role).toBe('breaker');
     expect(classifyRole(garchomp, set(['Earthquake', 'Outrage', 'Swords Dance', 'Fire Fang'], 'Leftovers', ['atk', 'spe']), dict).role).toBe('ace');

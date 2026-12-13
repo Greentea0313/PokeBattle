@@ -95,7 +95,7 @@ function lookup(snapshot: Snapshot): Lookup {
   const { moves, items, abilities } = snapshot.dictionary;
   for (const table of [moves, items, abilities] as Record<string, { ko: string }>[]) {
     for (const [name, info] of Object.entries(table)) {
-      exact.set(compact(info.ko), name);
+      exact.set(compact(info.ko.toLowerCase()), name);
       exact.set(compact(name.toLowerCase()), name);
       if (info.ko.length >= UNMARKED_MIN_LENGTH) long.push({ term: info.ko, name });
     }
@@ -141,7 +141,7 @@ export function unmark(text: string): string {
 
 function allowedNames(id: string, rank: number | null, snapshot: Snapshot): Set<string> {
   const sets = snapshot.sets[id]?.sets ?? [];
-  const chosen = sets.filter((set) => set.rank === 1 || set.rank === rank);
+  const chosen = rank === null ? [] : sets.filter((set) => set.rank === rank);
   const names = new Set<string>();
   for (const set of chosen) {
     names.add(set.ability.name);
@@ -179,11 +179,16 @@ export function validateAnswer(raw: unknown, inputIds: readonly string[], candid
   const assignment = assignSets(order, snapshot);
   if (!assignment.ok) return { ok: false, failed: [assignment.rule] };
 
+  const inputAllowed = new Set(
+    inputIds.flatMap((id) => [...allowedNames(id, assignment.ranks.get(id) ?? null, snapshot)]),
+  );
   let removed = 0;
   const team: AiMember[] = [];
   for (const id of order) {
     const member = parsed.team.find((m) => m.id === id)!;
-    const result = keepValid(member.reason, allowedNames(id, assignment.ranks.get(id) ?? null, snapshot), snapshot);
+    const memberAllowed = allowedNames(id, assignment.ranks.get(id) ?? null, snapshot);
+    const allowed = inputIds.includes(id) ? memberAllowed : new Set([...memberAllowed, ...inputAllowed]);
+    const result = keepValid(member.reason, allowed, snapshot);
     removed += result.removed;
     if (!result.text) return { ok: false, failed: ['V-07'] };
     team.push({ id, role: member.role as Role, reason: result.text });
@@ -198,7 +203,7 @@ export function validateAnswer(raw: unknown, inputIds: readonly string[], candid
     .map((t) => {
       const plan = keepValid(t.plan, anyName, snapshot);
       removed += plan.removed;
-      return { opponent: t.opponent, plan: plan.text };
+      return { opponent: unmark(t.opponent), plan: plan.text };
     })
     .filter((t) => t.plan);
   const leads = parsed.tactics.leads

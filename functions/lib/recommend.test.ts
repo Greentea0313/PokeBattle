@@ -80,6 +80,31 @@ describe('POST /api/recommend', () => {
     expect(String(sent.body)).not.toContain(KEY);
     const ids = body.generationConfig.responseSchema.properties.team.items.properties.id.enum;
     expect(ids).toEqual(['primarina', 'garchomp', ...candidates.map((c) => c.id)]);
+    expect(body.generationConfig.thinkingConfig).toEqual({ thinkingBudget: 0 });
+    expect(body.generationConfig.maxOutputTokens).toBe(2048);
+    expect(body.systemInstruction.parts[0].text).toContain('opponent 30자 이내');
+    expect(body.systemInstruction.parts[0].text).toContain('항목당 120자 이내');
+  });
+
+  it('ignores thought parts returned by thinking-enabled Gemini models (AR-P2-2)', async () => {
+    const { answer } = validAnswer(['garchomp']);
+    const withThought = JSON.stringify({
+      candidates: [
+        {
+          content: {
+            parts: [
+              { text: '먼저 후보의 타입 상성을 생각해 보자...', thought: true },
+              { text: JSON.stringify(answer) },
+            ],
+          },
+        },
+      ],
+    });
+    const t = setup({ reply: () => new Response(withThought, { status: 200 }) });
+    const res = await t.call({ pokemon: ['garchomp'], dataVersion });
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe('ai');
+    expect(res.body.team).toHaveLength(6);
   });
 
   it('keeps the cached answer for either input order', async () => {

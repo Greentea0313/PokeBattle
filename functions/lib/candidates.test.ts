@@ -63,6 +63,34 @@ describe('CandidateScorer', () => {
     expect(result.slice(0, 3).some((c) => teammates.has(c.id))).toBe(true);
   });
 
+  it('applies FR-03-07 style bonus only for skewed inputs and keeps headroom below +1 (AR-P3-2)', () => {
+    // garchomp is physical; primarina is special.
+    const skewed = scoreCandidates(['garchomp'], data, scoring);
+    const nonClashingPhysical = skewed.find((c) => c.role !== 'lead' && c.style === 'physical');
+    const nonClashingSpecial = skewed.find((c) => c.role !== 'lead' && c.style === 'special');
+    if (nonClashingPhysical) expect(nonClashingPhysical.roleAdjustment).toBe(0.5);
+    if (nonClashingSpecial) expect(nonClashingSpecial.roleAdjustment).toBe(1);
+
+    const balanced = scoreCandidates(['garchomp', 'primarina'], data, scoring);
+    for (const c of balanced) {
+      expect([-1, 0.5]).toContain(c.roleAdjustment);
+    }
+  });
+
+  it('normalizes each input co-occurrence before averaging mixed [popular, sparse] pairs (AR-P3-3)', () => {
+    const popular = data.pokemon.find((p) => (data.cooccurrence.weight[p.id] ?? 0) >= 50)!;
+    const sparse = data.pokemon.find((p) => p.dex !== popular.dex && (data.cooccurrence.weight[p.id] ?? 0) === 0 && (data.sets[p.id]?.teammates.length ?? 0) >= 5)!;
+    const a = scoreCandidates([popular.id, sparse.id], data, scoring);
+    const b = scoreCandidates([sparse.id, popular.id], data, scoring);
+    expect(a).toEqual(b);
+    // Popular input's top pokedb partner should remain competitive after per-input normalization.
+    const topPopularPartner = Object.entries(data.cooccurrence.partners[popular.id] ?? {}).sort((x, y) => y[1] - x[1])[0][0];
+    expect(a.some((c) => c.id === topPopularPartner)).toBe(true);
+    const popularPick = a.find((c) => c.id === topPopularPartner)!;
+    expect(popularPick.bestPartner?.inputId).toBe(popular.id);
+    expect(popularPick.bestPartner?.sparse).toBe(false);
+  });
+
   it('finishes within 50 ms per request on warm data (PR-04)', () => {
     scoreCandidates(['garchomp'], data, scoring);
     const started = performance.now();
