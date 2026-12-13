@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "run_id": "r5-ui",
+  "iteration": 1,
+  "agent": "Claude Opus (PM self-review, same session as Maker)",
+  "role": "static-review",
+  "base_sha": "65e193aa037f923168a958096ee34d0148bcebe6",
+  "target_sha": "a097f9e9d5cd81880ea44d7902d7091be6a2e256",
+  "status": "findings",
+  "created_at": "2026-12-13T12:30:00Z",
+  "findings": [
+    {
+      "id": "R5-P3-1",
+      "severity": "P3",
+      "file": "lib/client/registerServiceWorker.ts",
+      "line": 8,
+      "evidence": "In the built-in browser of the Claude desktop app, register('/sw.js') fails with 'An unknown error occurred when fetching the script' although GET /sw.js returns 200 application/javascript and node --check passes. Offline caching, the SCR-06 flow after a reload and the update notice were therefore not observed in a browser.",
+      "impact": "FR-11-02 and FR-11-03 are implemented but unverified; a caching mistake would only show up on a phone.",
+      "recommendation": "In R6, open the deployed or wrangler preview site in Chrome, check Application → Service Workers, go offline and reload."
+    },
+    {
+      "id": "R5-P3-2",
+      "severity": "P3",
+      "file": "lib/core/recommendation.ts",
+      "line": 50,
+      "evidence": "The fallback notice reads '…계산한 추천 팀을 먼저 보여 드려요' instead of SW-03 (표 2-3) '…추천 팀과 세트를 먼저…', because the MVP chosen by the user leaves SCR-04 set details, the checklist (FR-07), term help (FR-09) and the install guide (FR-11-04) for later.",
+      "impact": "The wording differs from the requirements text until sets are shown; FR-07 필수 items (set order, nature arrows, usage bars) are not on screen yet.",
+      "recommendation": "Restore the SW-03 sentence in the sets Run that adds SCR-04."
+    },
+    {
+      "id": "R5-P3-3",
+      "severity": "P3",
+      "file": "components/HomeApp.tsx",
+      "line": 97,
+      "evidence": "The screen calls /api/recommend, which exists only under wrangler (npm run preview) or on Cloudflare Pages. Under npm run dev the request returns 404 and the screen shows the generic error.",
+      "impact": "Developers using next dev may think the API is broken.",
+      "recommendation": "README already lists npm run preview; mention in the dev section that recommendations need it."
+    },
+    {
+      "id": "R5-P4-1",
+      "severity": "P4",
+      "file": "public/sw.js",
+      "line": 2,
+      "evidence": "Cache names carry a hand-edited VERSION; hashed /_next/static files from older builds stay in static-v2 until VERSION changes.",
+      "impact": "The cache grows slowly across deployments.",
+      "recommendation": "Generate VERSION from the build id in a later Run, or prune entries not referenced by the current pages."
+    },
+    {
+      "id": "R5-P4-2",
+      "severity": "P4",
+      "file": "components/ResultView.tsx",
+      "line": 47,
+      "evidence": "Threat list items use the opponent name as React key; Gemini may name the same opponent twice.",
+      "impact": "A duplicate key only produces a console warning.",
+      "recommendation": "Use the index together with the name as key."
+    }
+  ]
+}
