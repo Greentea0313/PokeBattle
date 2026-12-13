@@ -11,7 +11,7 @@
 | :--- | :--- |
 | `npm run dev` | 개발 서버(화면만. 추천 API는 없으므로 추천까지 보려면 `npm run preview`) |
 | `npm run typecheck` / `npm run lint` / `npm test` | 타입 검사 / ESLint / Vitest |
-| `npm run build` | 정적 export(`out/`) |
+| `npm run build` | 정적 export(`out/`). 먼저 `public/data/sets/` 세트 파일을 만듦 |
 | `npm run data` | 데이터 수집·정규화(CBD M8·pokedb M8·PokeAPI). 시즌당 1회만 |
 | `npm run preview` | 빌드 후 `wrangler pages dev`로 화면과 `/api/recommend`를 함께 실행 |
 
@@ -27,8 +27,8 @@
 
 ## 현재 범위 (MVP)
 
-- 포함: 검색·선택, 추천 API(후보 계산·Gemini·검증·대체 응답), 결과 카드, 타입 약점표, 소개·출처, 기본 PWA
-- 후속: 세트 상세 화면(SCR-04)·체크 목록, 용어 도움말, 설치 안내, 장애 알림(Discord), Argon 교차 리뷰
+- 포함: 검색·선택, 추천 API(후보 계산·Gemini·검증·대체 응답), 결과 카드, 추천 세트 상세·체크 목록, 타입 약점표, 소개·출처, 기본 PWA
+- 후속: 용어 도움말, 설치 안내, 장애 알림(Discord), Argon 교차 리뷰
 
 ## 데이터 출처
 

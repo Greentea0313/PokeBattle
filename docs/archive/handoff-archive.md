@@ -2,6 +2,19 @@
 
 > 마감한 Run 기록. 최신이 맨 위.
 
+#### ✅ Run: `r6-integration` *(WBS 8.x)* — 2026-12-13 마감 · **MVP 완료**
+
+- **브랜치**: `run/8-integration` · Base `ac58b4e` · Target `3119117a7e8c4b4b6b2de0ea811abb4f2a36c99f` · 산출물 `d901fa9` · `main` 병합 `2e9a681`
+- **결과**: 대표 입력 30건(1마리 10·메가 5·폼 5·데이터 부족 3·2마리 7)을 추천 처리 흐름 전체로 확인 — 대체 응답·AI 응답 모두 규칙 통과, 20KB 이하, 대체 응답 1초 이내. README에 MVP 범위·실행 방법 정리
+- **검증**: typecheck·lint·Vitest(18파일 88건)·build 통과
+- **남은 확인(사용자 환경 필요)**: 실제 Gemini 호출(키 등록 후), Cloudflare KV, 실제 브라우저의 서비스 워커·오프라인
+
+| Step | 상태 | 담당 모델 | 역할 | 비고 |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | `✅ DONE (SHA: 3119117)` | Claude Opus | Maker | |
+| 2 | `✅ DONE (SHA: d901fa9)` | Claude Opus | Reviewer | |
+| 3 | `✅ DONE (main 2e9a681)` | Claude Opus | PM 마감 | |
+
 #### ✅ Run: `r5-ui` *(WBS 7.1~7.4, MVP 범위)* — 2026-12-13 마감
 
 - **브랜치**: `run/7-ui` · Base `65e193a` · Target `a097f9e9d5cd81880ea44d7902d7091be6a2e256` · 산출물 `829624c` · `main` 병합 `ac58b4e`
