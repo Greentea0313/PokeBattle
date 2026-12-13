@@ -22,6 +22,9 @@ next-env.d.ts
 # raw source snapshots fetched by the data CLI (not redistributed)
 /data/raw/
 
+# per-Pokémon set files generated from data/sets.json before dev/build
+/public/data/
+
 # misc
 .DS_Store
 npm-debug.log*

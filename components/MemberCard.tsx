@@ -1,11 +1,23 @@
+'use client';
+
+import { useState } from 'react';
 import { josa } from '@/lib/core/hangul';
 import { ROLE_LABELS, TYPE_LABELS, type TeamMember } from '@/lib/core/recommendation';
 import type { Pokemon } from '@/lib/core/types';
 import PokemonSprite from './PokemonSprite';
+import SetPanel from './SetPanel';
 import TypeBadge from './TypeBadge';
 
 /** One of the six result cards (UC-06, FR-06-01~04). Evidence numbers stay inside 자세히 보기. */
-export default function MemberCard({ member, pokemon, inputNames }: { member: TeamMember; pokemon: Pokemon; inputNames: string }) {
+export interface CardContext {
+  inputIds: readonly string[];
+  dataVersion: string;
+  /** Assigned held items of the whole team, with the holder's Korean name. */
+  teamItems: readonly { id: string; item: string; by: string }[];
+}
+
+export default function MemberCard({ member, pokemon, inputNames, context }: { member: TeamMember; pokemon: Pokemon; inputNames: string; context: CardContext }) {
+  const [setOpen, setSetOpen] = useState(false);
   const role = ROLE_LABELS[member.role];
   const share = member.evidence ? Math.round(member.evidence.coOccurrence * 100) : 0;
   return (
@@ -29,9 +41,17 @@ export default function MemberCard({ member, pokemon, inputNames }: { member: Te
         <span className="text-content-muted">{role.description}</span>
       </p>
       <p className="mt-2 text-sm leading-relaxed">{member.reason}</p>
+      <details className="mt-3 text-sm" onToggle={(event) => setSetOpen((event.currentTarget as HTMLDetailsElement).open)}>
+        <summary className="cursor-pointer font-medium text-primary">추천 세트</summary>
+        <div className="mt-2">
+          {setOpen && (
+            <SetPanel memberId={member.id} setRank={member.setRank} inputIds={context.inputIds} dataVersion={context.dataVersion} megaItem={pokemon.mega?.item ?? null} takenItems={context.teamItems.filter((t) => t.id !== member.id)} />
+          )}
+        </div>
+      </details>
       {!member.isInput && member.evidence && (
         <details className="mt-3 text-sm">
-          <summary className="cursor-pointer text-primary">자세히 보기</summary>
+          <summary className="cursor-pointer text-primary">자세히 보기(근거)</summary>
           <div className="mt-2 space-y-2">
             {member.evidence.sparse ? (
               <p>{inputNames}의 상위권 팀 자료가 적어서, 함께 자주 쓰이는 포켓몬 순위로 골랐어요.</p>

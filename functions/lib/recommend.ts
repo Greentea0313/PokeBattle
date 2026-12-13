@@ -10,7 +10,7 @@ import { MemoryKv, type KvStore } from './kv';
 import { consoleSink, type OpsEvent, type OpsSink } from './ops';
 import { buildPrompt } from './prompt';
 import { checkRateLimit, clientKey } from './rateLimit';
-import { setAbility } from './sets';
+import { setAbility, setItem } from './sets';
 import { validateAnswer } from './validator';
 
 export interface RecommendEnv {
@@ -121,6 +121,7 @@ export async function handleRecommend(request: Request, env: RecommendEnv, deps:
         reason: member.reason,
         setRank: answer.setRanks.get(member.id) ?? null,
         ability: setAbility(member.id, answer.setRanks.get(member.id) ?? null, snapshot),
+        item: setItem(member.id, answer.setRanks.get(member.id) ?? null, snapshot),
         ...(candidate ? { evidence: { coOccurrence: candidate.coOccurrence, covers: candidate.covers, sparse: candidate.sparse } } : {}),
       };
     });

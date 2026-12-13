@@ -1,10 +1,12 @@
 // Service worker (FR-11-02, FR-11-03). Bump VERSION when the caching rules change.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL_CACHE = `shell-${VERSION}`;
 const STATIC_CACHE = `static-${VERSION}`;
 const SPRITE_CACHE = 'sprites-v1';
+// Set files carry ?v=<dataVersion> in the URL, so a new data version never reads an old file.
+const DATA_CACHE = `data-${VERSION}`;
 const SHELL_URLS = ['/', '/about/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
-const KEEP = [SHELL_CACHE, STATIC_CACHE, SPRITE_CACHE];
+const KEEP = [SHELL_CACHE, STATIC_CACHE, SPRITE_CACHE, DATA_CACHE];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -51,6 +53,8 @@ self.addEventListener('fetch', (event) => {
   // Hashed build files (JS chunks carry the normalized Pokémon data) never change, so cache them for good.
   if (url.pathname.startsWith('/_next/static/')) {
     event.respondWith(cacheFirst(STATIC_CACHE, request));
+  } else if (url.pathname.startsWith('/data/')) {
+    event.respondWith(cacheFirst(DATA_CACHE, request));
   } else if (url.pathname.startsWith('/sprites/') || url.pathname.startsWith('/icons/')) {
     event.respondWith(cacheFirst(SPRITE_CACHE, request));
   } else {

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "run_id": "r7-sets",
+  "iteration": 1,
+  "agent": "Claude Opus (PM self-review, same session as Maker)",
+  "role": "static-review",
+  "base_sha": "43628cfec63e1fdf8cd2bb339c2e0d631a05a6a5",
+  "target_sha": "37e6453e721802149576f4d68c76537c2f1b202f",
+  "status": "findings",
+  "created_at": "2026-12-13T13:05:00Z",
+  "findings": [
+    {
+      "id": "R7-P3-1",
+      "severity": "P3",
+      "file": "components/SetPanel.tsx",
+      "line": 100,
+      "evidence": "Buttons read '1위 세트', '2위 세트', but each set combines the most used choice of every category (R2-P3-3); a mega form also shows its base form's moves and natures because CBD merges them.",
+      "impact": "Users may read a set as one that a top player used exactly as shown.",
+      "recommendation": "Add one line under the buttons such as '항목마다 가장 많이 쓰는 선택을 모은 세트예요', or have the user decide on the wording."
+    },
+    {
+      "id": "R7-P3-2",
+      "severity": "P3",
+      "file": "components/SetPanel.tsx",
+      "line": 105,
+      "evidence": "Only the assigned set is checked for held-item clashes; switching to another rank shows a warning instead of checking the other five members' items.",
+      "impact": "A user who copies an alternative set may end up with two members holding the same item, which the game does not allow.",
+      "recommendation": "Pass the team's assigned items to SetPanel and name the clashing member when an alternative uses one of them."
+    },
+    {
+      "id": "R7-P4-1",
+      "severity": "P4",
+      "file": "public/sw.js",
+      "line": 7,
+      "evidence": "Set files from an older data version stay in data-v3 until the service worker VERSION changes.",
+      "impact": "About 0.8 MB per old data version can stay cached on a device.",
+      "recommendation": "Fold into the r8-ops item that derives VERSION from the build."
+    },
+    {
+      "id": "R7-P4-2",
+      "severity": "P4",
+      "file": "scripts/data/publish.d.mts",
+      "line": 5,
+      "evidence": "publish.mjs is plain JavaScript (so the hosting build needs no TypeScript support) and its types live in a hand-written declaration.",
+      "impact": "The declaration can drift from the script; publish.test.ts and SetPanel.test.tsx exercise the real output, which limits the risk.",
+      "recommendation": "Keep the two files together when editing."
+    }
+  ]
+}

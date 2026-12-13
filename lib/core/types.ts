@@ -120,3 +120,18 @@ export interface TopTeam {
   rank: number;
   members: string[];
 }
+
+/** A move usage with its type, for the set panel's type badges. */
+export interface MoveUsage extends Usage {
+  type: TypeName | null;
+}
+
+/** public/data/sets/<id>.json: what the set panel needs for one Pokémon (SCR-04, UC-07). */
+export interface ClientSetFile {
+  id: string;
+  sparse: boolean;
+  sets: (Omit<PokemonSet, 'moves'> & { moves: MoveUsage[] })[];
+  /** Top moves and items, shown alone when the data is too thin for full sets (UC-07 2a). */
+  moves: MoveUsage[];
+  items: Usage[];
+}

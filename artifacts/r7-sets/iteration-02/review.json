@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run_id": "r7-sets",
+  "iteration": 2,
+  "agent": "Claude Opus (PM self-review, same session as Maker)",
+  "role": "static-review",
+  "base_sha": "43628cfec63e1fdf8cd2bb339c2e0d631a05a6a5",
+  "target_sha": "d8aaef007ee32e7aa3714e95bb01f82f13cedb50",
+  "status": "findings",
+  "created_at": "2026-12-13T13:15:00Z",
+  "findings": [
+    {
+      "id": "R7-P4-3",
+      "severity": "P4",
+      "file": "components/SetPanel.tsx",
+      "line": 1,
+      "evidence": "Iteration 1 findings are fixed: the panel explains that sets combine the most used choice per category and how ranks are ordered (R7-P3-1), and the API now returns each member's assigned item so an alternative set that clashes names the member holding that item (R7-P3-2).",
+      "impact": "None left for these items; the clash check covers held items only, which is the only per-team limit on sets.",
+      "recommendation": "No action."
+    },
+    {
+      "id": "R7-P4-1",
+      "severity": "P4",
+      "file": "public/sw.js",
+      "line": 7,
+      "evidence": "Set files from an older data version stay in data-v3 until the service worker VERSION changes.",
+      "impact": "About 0.8 MB per old data version can stay cached on a device.",
+      "recommendation": "Fold into the r8-ops item that derives VERSION from the build."
+    },
+    {
+      "id": "R7-P4-2",
+      "severity": "P4",
+      "file": "scripts/data/publish.d.mts",
+      "line": 5,
+      "evidence": "publish.mjs is plain JavaScript (so the hosting build needs no TypeScript support) and its types live in a hand-written declaration.",
+      "impact": "The declaration can drift from the script; publish.test.ts and SetPanel.test.tsx exercise the real output, which limits the risk.",
+      "recommendation": "Keep the two files together when editing."
+    }
+  ]
+}
