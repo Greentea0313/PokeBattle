@@ -6,7 +6,7 @@ import type { Role, TypeName } from '../../lib/core/types';
 import { analyzeWeakness, memberMultiplier, type WeaknessMember } from '../../lib/core/weakness';
 import type { Candidate } from './candidates';
 import type { Snapshot } from './data';
-import { assignSets } from './sets';
+import { assignSets, setAbility } from './sets';
 
 export interface FallbackTeam {
   team: TeamMember[];
@@ -102,13 +102,14 @@ export function buildFallback(inputIds: readonly string[], candidates: readonly 
   const assignment = assignSets(order, snapshot);
   if (!assignment.ok) throw new Error('fallback set assignment failed');
   const team: TeamMember[] = [
-    ...inputIds.map((id, i) => ({ id, isInput: true, role: inputRoles[i], reason: inputReason(id, inputRoles[i], snapshot), setRank: assignment.ranks.get(id) ?? null })),
+    ...inputIds.map((id, i) => ({ id, isInput: true, role: inputRoles[i], reason: inputReason(id, inputRoles[i], snapshot), setRank: assignment.ranks.get(id) ?? null, ability: setAbility(id, assignment.ranks.get(id) ?? null, snapshot) })),
     ...picked.map((c) => ({
       id: c.id,
       isInput: false,
       role: c.role,
       reason: candidateReason(c, inputIds, snapshot),
       setRank: assignment.ranks.get(c.id) ?? null,
+      ability: setAbility(c.id, assignment.ranks.get(c.id) ?? null, snapshot),
       evidence: { coOccurrence: c.coOccurrence, covers: c.covers, sparse: c.sparse },
     })),
   ];

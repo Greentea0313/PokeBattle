@@ -5,6 +5,12 @@ export type SetAssignment =
   | { ok: true; ranks: Map<string, number | null>; items: Map<string, string | null> }
   | { ok: false; rule: 'V-06' | 'V-08'; id: string };
 
+/** Ability of the member's assigned set (every ranked set uses the most common ability). */
+export function setAbility(id: string, rank: number | null, snapshot: Snapshot): { name: string; ko: string } | null {
+  const set = snapshot.sets[id]?.sets.find((s) => s.rank === rank);
+  return set ? { name: set.ability.name, ko: set.ability.ko } : null;
+}
+
 /**
  * Members are assigned in order (inputs first), so an earlier member keeps its preferred set.
  * A Pokémon without set data holds no known item (setRank null). A mega must end up holding its stone.

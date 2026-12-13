@@ -53,7 +53,7 @@ describe('POST /api/recommend', () => {
     expect(first.status).toBe(200);
     expect(first.body.status).toBe('ai');
     expect(first.body.team).toHaveLength(6);
-    expect(first.body.team[0]).toMatchObject({ id: 'garchomp', isInput: true, setRank: 1 });
+    expect(first.body.team[0]).toMatchObject({ id: 'garchomp', isInput: true, setRank: 1, ability: { name: 'Rough Skin', ko: '까칠한피부' } });
     expect(first.body.team[1].evidence).toBeDefined();
     expect(first.body.tactics?.threats.length).toBeGreaterThanOrEqual(2);
     expect(first.text.length).toBeLessThan(MAX_RESPONSE_BYTES);
