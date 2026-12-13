@@ -8,7 +8,19 @@
 
 ### 🚦 활성 Run
 
-_진행 중인 Run 없음. 다음 후보는 아래 예약 표 참고._
+#### 🔍 Run: `argon-cross-review` *(WBS 8.3: R3·R4 PM 구현분 교차 리뷰)* — 2026-12-13
+
+- **목표**: PM(Claude Opus)이 구현한 R3(후보 계산·타입 상성·약점 분석·역할 판정)와 R4(추천 API·프롬프트·검증 규칙 V-01~V-08·대체 응답)를 읽기 전용으로 교차 정적 리뷰하고, 검사 4종 재실행 및 스키마 유효 산출물 작성
+- **브랜치**: `run/8.3-argon-cross-review` · Base `377f5dd2a025c5775c039cc3e615788cdeb32260` · Target `bac624b120238dd4a9cbf0faa154354f40a22bdf`
+- **근거**: SW-03 FR-02~05·FR-08·FR-13·PR-03·PR-04·CR-06·CR-08, SW-04 표 2-3·그림 2-3·2-4·2-8·2-9·2-15, `.agents/rules/collaboration.md`
+- **수용 기준**: 제품 소스 무수정, 보안·금지 사항 감사(키·외부 호출·`lib/core` 순수성), `review.json`·`test.json` 스키마 검증 통과, P1·P2 발견 시 PM에게 다음 iteration Maker 등록 인계
+- **산출물**: `artifacts/argon-cross-review/iteration-01/review.json`, `artifacts/argon-cross-review/iteration-01/test.json`, `docs/reviews/2026-12-13_argon-cross-review.md`
+- **결과 요약**: P1 0건, **P2 3건**(`AR-P2-1` V-07 대문자 한국어 9종 오탐, `AR-P2-2` Gemini `thought` 파트 미제외·`thinkingConfig` 미설정, `AR-P2-3` 프롬프트–V-07/V-01 계약 불일치), P3 6건(점수·역할 규칙 PM 결정 3건 포함), P4 2건. 검사 4종(typecheck·lint·Vitest 23파일 102건·build) 통과, 실호출은 `skipped`
+
+| Step | 상태 | 담당 모델 | 역할 | 비고 |
+| :---: | :---: | :--- | :--- | :--- |
+| 1 | `✅ DONE (SHA: 2489e98)` | ~~Gemini 4 Argon~~ ➡️ Gemini 4 Neon | Reviewer | 사용자 지시로 Argon 역할 대체 수행(제품 소스 무수정) |
+| 2 | `▶ READY` | Claude Opus | PM 마감 | P2 3건 수정용 Maker 행(2회차) 등록 및 점수·역할 규칙(`AR-P3-2`·`3`·`6`) 결정 후 병합 |
 
 ### 📌 중단 체크포인트
 
@@ -18,7 +30,6 @@ _진행 중인 Run 없음. 다음 후보는 아래 예약 표 참고._
 
 | Run | WBS | 내용 | 계획 담당 | 리뷰 |
 | :--- | :--- | :--- | :--- | :--- |
-| `argon-cross-review` | 8.3 | R3·R4(PM 구현분) Gemini 4 Argon 교차 리뷰 — 사용자가 Gemini로 전환해 진행 | Argon | - |
 | `r8-ops` | 9.x | 장애 알림(Discord, FR-13-02), KV 쓰기 한도 대책(R4-P4-2), 용어 도움말(FR-09), 설치 안내(FR-11-04), SW 캐시 버전 자동화 | Opus | Argon |
 
 ### ✅ 직전 완료 Run
