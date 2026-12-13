@@ -17,10 +17,32 @@
 - **산출물**: `artifacts/argon-cross-review/iteration-01/review.json`, `artifacts/argon-cross-review/iteration-01/test.json`, `docs/reviews/2026-12-13_argon-cross-review.md`
 - **결과 요약**: P1 0건, **P2 3건**(`AR-P2-1` V-07 대문자 한국어 9종 오탐, `AR-P2-2` Gemini `thought` 파트 미제외·`thinkingConfig` 미설정, `AR-P2-3` 프롬프트–V-07/V-01 계약 불일치), P3 6건(점수·역할 규칙 PM 결정 3건 포함), P4 2건. 검사 4종(typecheck·lint·Vitest 23파일 102건·build) 통과, 실호출은 `skipped`
 
+**PM 결정 (2026-12-13, Claude Opus, `collaboration.md` §3)**
+
+- `AR-P2-3` V-07 범위: 팀원 `reason`은 **본인 배정 세트 + 입력 포켓몬의 배정 세트** 이름을 허용함(프롬프트 규칙 3 "입력 포켓몬과의 궁합"과 일치). 프롬프트에 `opponent` 30자·`lead` 120자 제한을 넣고 `threats[].opponent`에도 `unmark()` 적용
+- `AR-P3-1`: V-07은 1순위가 아니라 **배정된 세트**만 허용함(카드와 설명 일치 우선)
+- `AR-P3-2` 역할 보정(FR-03-07): 역할 중복 −1, 비중복 +0.5, **입력이 한쪽 성향(물리만·특수만)일 때만** 반대 성향 후보 +0.5(범위 −1~+1). 균형·혼합 입력에는 성향 가산 없음. 가중치(α 0.6·β 0.3·γ 0.1)는 그대로
+- `AR-P3-3` 혼합 입력: 입력 포켓몬마다 동시 등장 값을 후보 전체 최댓값으로 **먼저 정규화한 뒤 평균**함. 대체 응답의 동료 문구는 정규화 값이 가장 큰 입력을 근거로 쓰고, 동시 등장 0인 보충 후보에는 동료 문구를 넣지 않음
+- `AR-P3-6`: `LEAD_TOOLS`에서 `Taunt` 제외(선봉 = 설치기·속이다·기합의띠). `Taunt`는 변화기 수 계산에만 남음
+- `AR-P3-4`: 기준은 SW-03 FR-05-01(충돌 시 전체 대체 응답) 유지, SW-04 표 2-6 문구를 이에 맞춤. 백트래킹 배정은 후속 후보로 미룸
+- `AR-P3-5`·`AR-P4-1`·`AR-P4-2`: 저위험이라 2회차에 함께 정리함
+
 | Step | 상태 | 담당 모델 | 역할 | 비고 |
 | :---: | :---: | :--- | :--- | :--- |
 | 1 | `✅ DONE (SHA: 2489e98)` | ~~Gemini 4 Argon~~ ➡️ Gemini 4 Neon | Reviewer | 사용자 지시로 Argon 역할 대체 수행(제품 소스 무수정) |
-| 2 | `▶ READY` | Claude Opus | PM 마감 | P2 3건 수정용 Maker 행(2회차) 등록 및 점수·역할 규칙(`AR-P3-2`·`3`·`6`) 결정 후 병합 |
+| 2 | `✅ DONE (결정·2회차 등록)` | Claude Opus | PM 마감 | 위 PM 결정 기록, P2 미해소로 병합 보류 → 2회차 등록 |
+| 3 | `▶ READY` | Claude Opus *(대체: Gemini 4 Neon)* | Maker(2회차) | 아래 **2회차 수용 기준** 수행. 허용 파일: `functions/lib/{validator,prompt,gemini,candidates,fallback}.ts`, `lib/core/{roles,weakness,typeChart}.ts`와 각 `*.test.ts`, `docs/spec/SW-04_소프트웨어상세설계서.md`(표 2-6·역할 보정 규칙 문구), `docs/handoff.md` |
+| 4 | `⏳ WAITING` | Gemini 4 Argon *(대체: Gemini 4 Neon)* | Reviewer(2회차) | PM 구현분이므로 Argon 계열이 리뷰. `artifacts/argon-cross-review/iteration-02/` 작성 |
+| 5 | `⏳ WAITING` | Claude Opus | PM 마감 | `main` `--no-ff` 병합, `progress`·`changelog`·직전 완료 Run 정리 |
+
+**2회차 수용 기준** (Base `e04a22e`, 브랜치 `run/8.3-argon-cross-review` 이어서 사용)
+
+1. `AR-P2-1`: V-07 사전이 대문자 포함 한국어 명칭 9종을 찾음. 9종 회귀 테스트 추가
+2. `AR-P2-2`: `thought: true` 파트 제외, `generationConfig`에 `thinkingConfig`(사고 예산 최소)·`maxOutputTokens` 지정. 단위 테스트로 사고 파트 섞인 응답 파싱 확인(실호출은 키 등록 전까지 `skipped`)
+3. `AR-P2-3`·`AR-P3-1`: 위 PM 결정대로 V-07 허용 범위·프롬프트 제한·`opponent` 표기 제거. 입력 포켓몬 기술을 언급한 팀원 문장이 남는지, 배정 밖 1순위 아이템 문장이 지워지는지 테스트
+4. `AR-P3-2`·`AR-P3-3`·`AR-P3-6`: 위 규칙대로 점수·역할·대체 문구 수정. 고정 데이터 단위 테스트로 결정론(FR-03-05)과 새 규칙 확인
+5. `AR-P3-5`(빨강 경고 우선 정렬), `AR-P4-1`·`AR-P4-2` 정리, SW-04 표 2-6 문구 정합화
+6. typecheck·lint·Vitest·build 통과, `git diff --check` 통과, Target SHA를 이 블록과 Step 3 행에 기록
 
 ### 📌 중단 체크포인트
 
