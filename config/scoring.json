@@ -1,0 +1,9 @@
+{
+  "weights": { "coOccurrence": 0.6, "typeComplement": 0.3, "roleAdjustment": 0.1 },
+  "candidateCount": 15,
+  "rankWeights": [
+    { "maxRank": 100, "weight": 3.0 },
+    { "maxRank": 500, "weight": 2.0 },
+    { "maxRank": null, "weight": 1.0 }
+  ]
+}

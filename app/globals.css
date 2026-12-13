@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 248 250 252;
+  --surface: 255 255 255;
+  --surface-2: 241 245 249;
+  --border: 226 232 240;
+  --text: 15 23 42;
+  --text-muted: 100 116 139;
+  --primary: 79 70 229;
+  --primary-foreground: 255 255 255;
+  --danger: 220 38 38;
+  --warning: 217 119 6;
+  --success: 22 163 74;
+}
+
+body {
+  @apply bg-app text-content antialiased;
+}
