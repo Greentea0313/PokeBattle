@@ -19,3 +19,20 @@ describe('hangul helpers', () => {
     expect(normalizeSearchText(' 메가 한카리아스Ｚ ')).toBe('메가한카리아스z');
   });
 });
+
+describe('josa', () => {
+  it('picks the particle from the last syllable', async () => {
+    const { josa } = await import('./hangul');
+    expect(josa('한카리아스', '와', '과')).toBe('와');
+    expect(josa('누리레느', '와', '과')).toBe('와');
+    expect(josa('아머까오', '를', '을')).toBe('를');
+    expect(josa('블래키', '는', '은')).toBe('는');
+    expect(josa('킬가르도', '와', '과')).toBe('와');
+    expect(josa('따라큐', '와', '과')).toBe('와');
+    expect(josa('타부자고', '와', '과')).toBe('와');
+    expect(josa('윈디(히스이의 모습)', '와', '과')).toBe('와');
+    expect(josa('메가한카리아스Z', '와', '과')).toBe('와');
+    expect(josa('대검귀(히스이의 모습)', '와', '과')).toBe('와');
+    expect(josa('하마돈', '와', '과')).toBe('과');
+  });
+});

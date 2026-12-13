@@ -1,0 +1,3 @@
+# Copy to .dev.vars (git-ignored) for `npm run preview`. Do not commit real values.
+GEMINI_API_KEY=
+RATE_LIMIT_SALT=

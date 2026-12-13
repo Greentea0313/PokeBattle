@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "data": "node scripts/data/cli.mts"
+    "data": "node scripts/data/cli.mts",
+    "preview": "npm run build && wrangler pages dev"
   },
   "dependencies": {
     "next": "14.2.35",
@@ -32,6 +33,7 @@
     "postcss": "^8.5.35",
     "tailwindcss": "3.4",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
   }
 }

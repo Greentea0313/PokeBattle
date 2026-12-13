@@ -1,0 +1,16 @@
+# Cloudflare Pages project (static export in out/ + Pages Functions in functions/).
+name = "pokemon-battle-helper"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-01"
+
+# Non-secret settings. GEMINI_API_KEY is a Secret: set it in the Cloudflare dashboard
+# (Settings → Variables and Secrets) or in a local .dev.vars file, never here.
+[vars]
+GEMINI_MODEL = "gemini-flash-latest"
+
+# Rate limiter and response cache. Create the namespace once with
+#   npx wrangler kv namespace create RECOMMEND_KV
+# and put the id it prints below, then uncomment. Without it each isolate keeps its own in-memory counters.
+# [[kv_namespaces]]
+# binding = "RECOMMEND_KV"
+# id = "<namespace id>"
