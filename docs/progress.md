@@ -4,6 +4,8 @@
 
 ## 2026-12-13
 
+- **R2 등록 (Claude Opus, PM)**: `r2-data` 브랜치 `run/5-data`. CBD `Current`가 M9로 넘어가 `season=M8` 명시 수집으로 정함. pokedb M8 공개 확인 → 사용자 선택으로 동시 등장 비율을 M8로 전환(M7 결정 대체).
+- **R1 마감 (Claude Opus, PM)**: 협업 체계 이식·Next.js 정적 export·Tailwind·Vitest·PWA 골격. 검사 4종 통과, 자체 리뷰 P3 1건(서비스 워커 캐시 → R5), P4 1건. `main` 병합 `763c27c`.
 - **R1 시작 (Claude Opus, PM)**: 사용자 지시로 구현 착수. 범위 = MVP 먼저, 데이터 = M-C·M8 고정, 방식 = 협업 파이프라인 이식, Git = 로컬 `git init`만(원격 없음).
 - 역할 확인: Claude Opus(High) — 범위 안(PM의 Run 등록·협업 체계 구성, 계획상 Maker 작업은 사용자 지시로 PM이 대행하고 handoff 비고에 기록).
 - `main` 첫 커밋 `4bb6e3f`(기획 문서), Run 브랜치 `run/4-foundation` 생성.
